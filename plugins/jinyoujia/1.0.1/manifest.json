@@ -1,0 +1,93 @@
+{
+  "id": "jinyoujia",
+  "name": "劲友家 · 我的礼品",
+  "version": "1.0.1",
+  "minAppVersion": "1.0.29",
+  "description": "读取「劲友家·我的礼品」任务日志，按账号汇总实物与红包条数、本次新增与临期数量。只展示日志里真实存在的字段。",
+  "author": "无名氏",
+  "icon": "劲",
+  "category": "礼品",
+  "entry": "view/index.html",
+  "changelog": "1.0.1：概览指标补充单位与顺序，明细列宽自适应。",
+  "dataProvider": {
+    "provider": "task-log-fields",
+    "script": "jichun29/劲友家_我的礼品_yybgo.js",
+    "timezone": "Asia/Shanghai",
+    "blockStart": "^---- \\[\\d+/\\d+\\] 账号 ref (\\d+) ----$",
+    "accountName": "登录成功 昵称:(\\S+)",
+    "fields": {
+      "gifts": {
+        "rx": "📦 \\[\\d+\\] 实物: 共 (\\d+) 条",
+        "type": "int"
+      },
+      "redpack": {
+        "rx": "🧧 \\[\\d+\\] 红包: 共 (\\d+) 条",
+        "type": "int"
+      },
+      "newone": {
+        "rx": "📋 \\[\\d+\\] 新增 (\\d+) 条",
+        "type": "int"
+      },
+      "expiring": {
+        "rx": "将过期 (\\d+) 条",
+        "type": "int"
+      }
+    },
+    "columns": [
+      {
+        "key": "name",
+        "label": "账号"
+      },
+      {
+        "key": "gifts",
+        "label": "实物"
+      },
+      {
+        "key": "redpack",
+        "label": "红包"
+      },
+      {
+        "key": "newone",
+        "label": "新增"
+      },
+      {
+        "key": "expiring",
+        "label": "临期"
+      }
+    ],
+    "metrics": [
+      {
+        "key": "gifts_sum",
+        "label": "实物合计",
+        "field": "gifts",
+        "agg": "sum",
+        "unit": "件"
+      },
+      {
+        "key": "redpack_sum",
+        "label": "红包合计",
+        "field": "redpack",
+        "agg": "sum",
+        "unit": "个"
+      },
+      {
+        "key": "new_sum",
+        "label": "新增合计",
+        "field": "newone",
+        "agg": "sum",
+        "unit": "条"
+      },
+      {
+        "key": "accounts",
+        "label": "账号数",
+        "agg": "count",
+        "unit": "个"
+      }
+    ],
+    "emptyReason": [
+      {
+        "rx": "^(.+?账号.*(?:失败|为空|未解析).*)$"
+      }
+    ]
+  }
+}
