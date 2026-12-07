@@ -1,0 +1,15 @@
+{
+  "id": "sf-express",
+  "name": "顺丰速运",
+  "summary": "当前积分、今日累计积分与成功/失败账号。",
+  "description": "读取「顺丰速运日常任务(yyb-go版)」日志，按账号汇总当前积分，并从脚本报表块取累计积分与成败账号数。",
+  "author": "无名氏",
+  "icon": "顺",
+  "category": "签到",
+  "official": true,
+  "adapts": "jichun29/shunfeng.py",
+  "updated": "2026-12-07",
+  "changelogs": {
+    "1.0.0": "首个版本：按该脚本真实日志字段解析。"
+  }
+}
