@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "updated": "2026-12-07 22:50",
+  "plugins": [
+    {
+      "id": "xijiu",
+      "name": "习酒·酒谷之旅",
+      "summary": "每日收获 / 种植 / 出酒量一览，多账号自动汇总。",
+      "description": "读取「习酒酒谷之旅」脚本的运行日志，按天汇总每个账号的收获块数、种植块数、今日出酒量与本月累计酿酒。一天多次运行会合并计算，跨天按 Asia/Shanghai 切日；当天还没跑或日志格式变化时会明确提示，不会用 0 冒充成功。",
+      "author": "无名氏",
+      "icon": "酒",
+      "category": "农场",
+      "official": true,
+      "adapts": "jichun29/xijiu_plus_yybgo_v2.js",
+      "installs": 0,
+      "updated": "2026-12-07",
+      "minAppVersion": "1.0.23",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "url": "dist/xijiu-1.0.0.zip.b64",
+          "sha256": "46713acf5e7315a96977469c989ac1c64e00634785af73e8bccbf12d61a21982",
+          "size": 4715,
+          "encoding": "base64",
+          "minAppVersion": "1.0.23",
+          "changelog": "首个版本：今日收获 / 今日种植 / 在跑账号 / 今日酿酒四项概览，账号明细表，本月累计酿酒；支持日报优先与按运行记录汇总两种口径。"
+        }
+      ]
+    }
+  ]
+}
