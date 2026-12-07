@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-08 00:32",
+  "updated": "2026-12-08 00:36",
   "plugins": [
     {
       "id": "jinyoujia",
@@ -16,6 +16,15 @@
       "updated": "2026-12-07",
       "minAppVersion": "1.0.29",
       "versions": [
+        {
+          "version": "1.0.1",
+          "url": "dist/jinyoujia-1.0.1.zip.b64",
+          "sha256": "0acf96ddb4179e4ce9a37b5bc2889b593637fea42ec676b09bfe52a0569623b1",
+          "size": 4114,
+          "encoding": "base64",
+          "minAppVersion": "1.0.29",
+          "changelog": "概览指标补充单位与顺序，明细列宽自适应。"
+        },
         {
           "version": "1.0.0",
           "url": "dist/jinyoujia-1.0.0.zip.b64",
@@ -42,6 +51,15 @@
       "minAppVersion": "1.0.29",
       "versions": [
         {
+          "version": "1.0.1",
+          "url": "dist/maopu-1.0.1.zip.b64",
+          "sha256": "21f8828797321b1000f5f33a80ec3530074ee358037909e6ed7c912f99d13561",
+          "size": 4099,
+          "encoding": "base64",
+          "minAppVersion": "1.0.29",
+          "changelog": "概览指标补充单位与顺序，明细列宽自适应。"
+        },
+        {
           "version": "1.0.0",
           "url": "dist/maopu-1.0.0.zip.b64",
           "sha256": "5262a2ae6ee1345b4df218b77df46febf2d35872d212d2259a4223acff9a1aa0",
@@ -67,6 +85,15 @@
       "minAppVersion": "1.0.29",
       "versions": [
         {
+          "version": "1.0.1",
+          "url": "dist/qiehuang-1.0.1.zip.b64",
+          "sha256": "a157e873225d5f7ee927d73cc53c980c062fa423c2e16babd3ba284b36b0743a",
+          "size": 3914,
+          "encoding": "base64",
+          "minAppVersion": "1.0.29",
+          "changelog": "概览指标补充单位与顺序，明细列宽自适应。"
+        },
+        {
           "version": "1.0.0",
           "url": "dist/qiehuang-1.0.0.zip.b64",
           "sha256": "400e90dc5a0203722e5e084252d1ac373cdba48fccea6e093e46a1c303c53e3d",
@@ -91,6 +118,15 @@
       "updated": "2026-12-07",
       "minAppVersion": "1.0.29",
       "versions": [
+        {
+          "version": "1.0.1",
+          "url": "dist/sf-express-1.0.1.zip.b64",
+          "sha256": "90473723803ea7f319933881870c97965f06bea66a17929a611968ea866d1346",
+          "size": 4005,
+          "encoding": "base64",
+          "minAppVersion": "1.0.29",
+          "changelog": "概览指标补充单位与顺序，明细列宽自适应。"
+        },
         {
           "version": "1.0.0",
           "url": "dist/sf-express-1.0.0.zip.b64",
