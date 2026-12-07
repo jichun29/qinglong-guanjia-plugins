@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+  :root{
+    --ink:#1f2937; --ink2:#374151; --muted:#8b95a5; --line:#eceef2;
+    --green:#0f9d6b; --blue:#1677ff; --warn:#b45309; --bad:#c0392b;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:transparent}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    color:var(--ink);-webkit-font-smoothing:antialiased}
+  .panel{background:#fff}
+  /* 标题带 */
+  .hd{padding:16px 20px 15px;color:#fff;
+    background:linear-gradient(104deg,#575f6d 0%,#6f7987 52%,#8b95a3 100%)}
+  .hd h1{margin:0;font-size:19px;font-weight:650;letter-spacing:.2px;line-height:1.25}
+  .hd .dt{margin-top:6px;font-size:13px;color:rgba(255,255,255,.86);letter-spacing:.3px}
+  .body{padding:18px 20px 4px}
+  /* 概览 2×2 */
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:20px 34px;margin-bottom:20px}
+  .st .v{font-size:20px;font-weight:680;letter-spacing:-.2px;line-height:1.2;color:var(--ink)}
+  .st .v small{font-size:13px;font-weight:600;margin-left:2px;letter-spacing:0}
+  .st .k{font-size:13px;color:var(--muted);margin-top:4px}
+  .st.brew .v{color:var(--blue)}
+  /* 明细表 */
+  .tb{margin-top:2px}
+  .tr{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);
+    align-items:center;gap:8px;padding:9px 0;font-size:14px}
+  .tr.head{font-size:13px;color:var(--muted);padding-bottom:6px}
+  .tr.head span:not(:first-child),.tr.row span:not(:first-child){text-align:right}
+  .tr.row .nm{display:flex;align-items:center;gap:7px;min-width:0}
+  .tr.row .nm i{width:6px;height:6px;border-radius:50%;flex:0 0 6px;background:#c7cdd6}
+  .tr.row .nm span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .tr.row .hv{color:var(--green);font-weight:560}
+  .tr.row .pv{color:var(--ink2)}
+  .tr.row .bv{color:var(--blue);font-weight:560}
+  .tr.row .zero{color:#b9c0ca;font-weight:400}
+  .tr.row.fail .nm span{color:var(--muted)}
+  .tag{font-size:10.5px;color:var(--blue);background:rgba(22,119,255,.08);border-radius:5px;padding:1px 5px;margin-left:6px;white-space:nowrap}
+  /* 底部说明 */
+  .ft{padding:12px 20px 15px;font-size:12px;color:var(--muted);line-height:1.65;border-top:1px solid var(--line);margin-top:6px}
+  .ft b{color:var(--ink2);font-weight:600}
+  /* 状态条 */
+  .note{margin:14px 20px 0;padding:9px 12px;border-radius:9px;font-size:12.5px;line-height:1.6;
+    background:#f4f6f9;color:var(--ink2)}
+  .note.warn{background:#fdf6e9;color:var(--warn)}
+  .note.bad{background:#fdeeec;color:var(--bad)}
+  .note.blue{background:#eef5ff;color:var(--blue)}
+  .note .h{margin-top:3px;color:var(--muted);font-size:11.5px}
+  .empty{margin:26px 20px 30px;padding:22px 16px;text-align:center;color:var(--muted);font-size:12.5px;
+    border:1px dashed #dfe3e9;border-radius:10px;line-height:1.7}
+  .sk{padding:16px 20px}
+  .sk i{display:block;border-radius:6px;background:linear-gradient(90deg,#eef0f3,#f7f8fa,#eef0f3);
+    background-size:200% 100%;animation:skm 1.3s linear infinite}
+  .sk .a{height:18px;width:52%;margin-bottom:8px}
+  .sk .b{height:12px;width:32%}
+  .sk .g{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px}
+  .sk .g i{height:44px}
+  @keyframes skm{from{background-position:200% 0}to{background-position:-200% 0}}
+  @media (max-width:420px){
+    .hd{padding:14px 16px}
+    .body{padding:16px 16px 2px}
+    .stats{gap:18px 24px}
+    .tr{font-size:13.5px}
+    .ft{padding:11px 16px 14px}
+  }
+</style>
+</head>
+<body>
+<div class="panel" id="panel">
+  <div class="sk" id="sk"><i class="a"></i><i class="b"></i><div class="g"><i></i><i></i><i></i><i></i></div></div>
+  <div id="app" hidden></div>
+</div>
+<script>
+(function(){
+  var $ = function(s){ return document.querySelector(s); };
+  var esc = function(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
+  var fmt = function(n){ return (Math.round(n*10)/10); };
+
+  function post(msg){ try{ parent.postMessage(msg,'*'); }catch(e){} }
+  function height(){
+    var h = Math.ceil($('#panel').getBoundingClientRect().height);
+    post({type:'wool:height', h:h});
+  }
+
+  function noteCls(st){
+    if(st==='parse_failed'||st==='error') return 'bad';
+    if(st==='running') return 'blue';
+    return 'warn';
+  }
+
+  function render(p){
+    if (!p) return;
+    $('#sk').hidden = true;
+    var app = $('#app'); app.hidden = false;
+    var stats = p.stats || {};
+    var accs = p.accounts || [];
+    var st = p.status || 'ok';
+    var dt = (p.date || '').slice(5) + ' ' + (p.weekday || '');
+    var html = '';
+
+    html += '<div class="hd"><h1>' + esc(p.name || '收益面板') + '</h1>'
+         + '<div class="dt">' + esc(dt) + '</div></div>';
+
+    if (st !== 'ok' && p.message){
+      html += '<div class="note ' + noteCls(st) + '">' + esc(p.message)
+           + (st === 'parse_failed' ? '<div class="h">已降级展示原始关键行，等脚本输出恢复后会自动变好</div>' : '')
+           + (st === 'not_run_today' ? '<div class="h">数据日期是最近一次运行的那天，不是今天</div>' : '')
+           + '</div>';
+    }
+
+    if (!accs.length){
+      html += '<div class="empty">今天还没有可显示的收益数据<br>'
+           + (st === 'no_logs' ? '没有找到任务日志，先确认任务已经运行过' : '等任务跑完后再刷新即可') + '</div>'
+           + '<div class="ft">收获 / 种植取今日农场统计；酿酒 = 今日出酒量（1L = 1 积分折算）</div>';
+      app.innerHTML = html; height(); return;
+    }
+
+    html += '<div class="body">';
+    html += '<div class="stats">'
+         + '<div class="st"><div class="v">' + fmt(stats.harvest||0) + '<small>块</small></div><div class="k">今日收获</div></div>'
+         + '<div class="st"><div class="v">' + fmt(stats.plant||0) + '<small>块</small></div><div class="k">今日种植</div></div>'
+         + '<div class="st"><div class="v">' + (stats.accounts_running||0) + '<small>/' + (stats.accounts_total||accs.length) + '</small></div><div class="k">在跑账号</div></div>'
+         + '<div class="st brew"><div class="v">' + fmt(stats.brew_today||0) + '<small>L</small></div><div class="k">今日酿酒</div></div>'
+         + '</div>';
+
+    html += '<div class="tb"><div class="tr head"><span>账号</span><span>收获</span><span>种植</span><span>酿酒</span></div>';
+    accs.forEach(function(a,i){
+      var dot = ['#0f9d6b','#7b8794','#8b6ab5','#1677ff','#c08a2e'][i % 5];
+      var hv = a.harvest ? ('+' + a.harvest) : '0';
+      var bv = a.brew ? ('+' + fmt(a.brew)) : '0';
+      html += '<div class="tr row' + (a.failed ? ' fail' : '') + '">'
+           + '<span class="nm"><i style="background:' + dot + '"></i><span>' + esc(a.name) + '</span>'
+           + (a.brewing_at ? '<span class="tag">' + esc(a.brewing_at) + '</span>' : '') + '</span>'
+           + '<span class="' + (a.harvest ? 'hv' : 'zero') + '">' + hv + '</span>'
+           + '<span class="' + (a.plant ? 'pv' : 'zero') + '">' + (a.plant || 0) + '</span>'
+           + '<span class="' + (a.brew ? 'bv' : 'zero') + '">' + bv + '</span>'
+           + '</div>';
+    });
+    html += '</div></div>';
+
+    html += '<div class="ft">收获 / 种植取今日农场统计；酿酒 = 今日出酒量（1L = 1 积分折算）'
+         + '<b> · 本月酿酒 ' + fmt(stats.brew_month||0) + 'L</b>'
+         + (p.source_label ? '<br>数据来源：' + esc(p.source_label)
+            + (p.runs_today ? ' · 今日 ' + p.runs_today + ' 次运行' : '') : '')
+         + '</div>';
+
+    app.innerHTML = html;
+    height();
+    // 字体加载完成后高度可能变化，再报一次
+    setTimeout(height, 120);
+  }
+
+  window.addEventListener('message', function(ev){
+    var m = ev.data || {};
+    if (m.type === 'wool:data'){ try{ render(m.payload); }catch(e){ post({type:'wool:error', message:String(e)}); } }
+  });
+  post({type:'wool:ready'});
+  window.addEventListener('resize', height);
+})();
+</script>
+</body>
+</html>
