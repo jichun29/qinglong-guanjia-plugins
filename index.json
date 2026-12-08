@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-08 11:40",
+ "updated": "2026-12-08 12:31",
  "plugins": [
   {
    "id": "xijiu",
@@ -17,9 +17,18 @@
    "minAppVersion": "1.0.23",
    "versions": [
     {
+     "version": "1.0.6",
+     "url": "dist/xijiu-1.0.6.zip.b64",
+     "sha256": "fb31bd48ae010e1a33c9a36605f405c0e86ac38feb5610c7f6411eeae7979db7",
+     "size": 5820,
+     "encoding": "base64",
+     "minAppVersion": "1.0.23",
+     "changelog": "支持浅色/深色主题：宿主通过 postMessage 下发当前主题，插件视图用两套 CSS 变量即时切换（深色为深底 + 白/绿文字，绿色强调数字），不再出现外层深色、插件内白底。"
+    },
+    {
      "version": "1.0.5",
      "url": "dist/xijiu-1.0.5.zip.b64",
-     "sha256": "d3ab85f3c2720f1ababd00afa4823eaaa45f7aa7b796a562ff0ec15642c20a52",
+     "sha256": "5d1ae361426e6e26a6ddca85a2e12f5f532e35529b454bbfedbf65840d840e41",
      "size": 5012,
      "encoding": "base64",
      "minAppVersion": "1.0.23",
@@ -28,7 +37,7 @@
     {
      "version": "1.0.4",
      "url": "dist/xijiu-1.0.4.zip.b64",
-     "sha256": "776885080c089d4a0fda93c4230cf0a5a7109ad8f4c8a8cd164360ee25e79735",
+     "sha256": "b59d31ee05c7fe152c96771a28e7ea84a936ae03a72860110ccca85e0a545cf6",
      "size": 4874,
      "encoding": "base64",
      "minAppVersion": "1.0.23",
@@ -37,7 +46,7 @@
     {
      "version": "1.0.3",
      "url": "dist/xijiu-1.0.3.zip.b64",
-     "sha256": "bd94c86471e0209a63cdc720728e5da9b338badf9a727b74828debf63321469e",
+     "sha256": "afad75c33864e06199f0ecfdc980aee218c00aa84d608c5a809304953bbe9e22",
      "size": 4877,
      "encoding": "base64",
      "minAppVersion": "1.0.23",
@@ -46,7 +55,7 @@
     {
      "version": "1.0.2",
      "url": "dist/xijiu-1.0.2.zip.b64",
-     "sha256": "daa2c72942d0ffd90c3bfbf93c68406bb2c174a668f53c5b31a948ce38905902",
+     "sha256": "bf556c750f086206b781ef51f7c3390faeb6f9dd4f0d3c676068ede5d2b55495",
      "size": 4909,
      "encoding": "base64",
      "minAppVersion": "1.0.23",
@@ -55,7 +64,7 @@
     {
      "version": "1.0.1",
      "url": "dist/xijiu-1.0.1.zip.b64",
-     "sha256": "9da99662f56c376e66c9d6666d35560722aa8dba5688dc454cf5497654f35b05",
+     "sha256": "60145aa9053e2a7982acc92e8cafc32bbf8e3de8f46142c1f5472dc27f6280f3",
      "size": 4475,
      "encoding": "base64",
      "minAppVersion": "1.0.23",
@@ -64,7 +73,7 @@
     {
      "version": "1.0.0",
      "url": "dist/xijiu-1.0.0.zip.b64",
-     "sha256": "46713acf5e7315a96977469c989ac1c64e00634785af73e8bccbf12d61a21982",
+     "sha256": "994a9e200bf58039f3afbd19abebdb29b694638d7ced8b3d242666b1dbdfbc2d",
      "size": 4715,
      "encoding": "base64",
      "minAppVersion": "1.0.23",
@@ -87,9 +96,18 @@
    "minAppVersion": "1.0.38",
    "versions": [
     {
+     "version": "1.0.8",
+     "url": "dist/maopu-1.0.8.zip.b64",
+     "sha256": "3c8642457ac10a73c9827ee83057e085dd569a8f026ea3eaa23da9ce95c29c8d",
+     "size": 5864,
+     "encoding": "base64",
+     "minAppVersion": "1.0.38",
+     "changelog": "支持浅色/深色主题：宿主通过 postMessage 下发当前主题，插件视图用两套 CSS 变量即时切换（深色为深底 + 白/绿文字，绿色强调数字），不再出现外层深色、插件内白底。"
+    },
+    {
      "version": "1.0.7",
      "url": "dist/maopu-1.0.7.zip.b64",
-     "sha256": "7e12267cfc45533c826b55415084bf91ff579cc38f07f9b7c83ba239e6d92667",
+     "sha256": "226a5edbb1f0a40ed294d925d98e823e3a6087bb5c5c6d772656e3be9ce5f95f",
      "size": 5119,
      "encoding": "base64",
      "minAppVersion": "1.0.38",
@@ -98,7 +116,7 @@
     {
      "version": "1.0.6",
      "url": "dist/maopu-1.0.6.zip.b64",
-     "sha256": "1fefa2efb340bcba4923341af0afafcc17c730d6fe456e8c38a546029856df87",
+     "sha256": "983c5010dab318cf67e383921aecae0172561137d13a095d6776db5751a36b03",
      "size": 5253,
      "encoding": "base64",
      "minAppVersion": "1.0.38",
@@ -107,55 +125,55 @@
     {
      "version": "1.0.5",
      "url": "dist/maopu-1.0.5.zip.b64",
-     "sha256": "13167652a467ab57756c08eba8c1974e3be356afad067cd558254c909ede170f",
+     "sha256": "25ca7f66687463ea48292a4d9a7c773200db0f9ab966030e3ae85e0a87d03774",
      "size": 4712,
      "encoding": "base64",
-     "minAppVersion": "1.0.29",
+     "minAppVersion": "1.0.38",
      "changelog": "图标字形再放大一档（48/64），四周留白收到 12%，卡内更饱满。"
     },
     {
      "version": "1.0.4",
      "url": "dist/maopu-1.0.4.zip.b64",
-     "sha256": "3302fdb4c0b46116c40ea52599222235ef587f50d09d5a240956ce4bc3cfc109",
+     "sha256": "2fb985859259e75d648fc32a5b013201f281880616d45854d647e86b002e7103",
      "size": 4713,
      "encoding": "base64",
-     "minAppVersion": "1.0.29",
+     "minAppVersion": "1.0.38",
      "changelog": "图标重绘：字形放大到铺满图标块（原留白过大，卡内显得偏小）。"
     },
     {
      "version": "1.0.3",
      "url": "dist/maopu-1.0.3.zip.b64",
-     "sha256": "66dcb39ec741d5e22c8b35eadbba3c39afb77dc78d74c79bbedfc3c8e46357d5",
+     "sha256": "1705b9a4b122a39b75add6c9cc03a30b1ec1b15a92a9f4c2e25c01f9b8eb637f",
      "size": 4751,
      "encoding": "base64",
-     "minAppVersion": "1.0.29",
+     "minAppVersion": "1.0.38",
      "changelog": "加品牌图标（控制台卡片 + 插件页 favicon）；卡片支持折线/柱状/数字/明细模板。"
     },
     {
      "version": "1.0.2",
      "url": "dist/maopu-1.0.2.zip.b64",
-     "sha256": "a6d81a1a5b60dd2dac61af0d8244860b3c09d01a5d3af9806d613c75992110eb",
+     "sha256": "a38041386052d3287fbac6594620650343cacf4e728e61bc950aa844aa1c3fc2",
      "size": 4302,
      "encoding": "base64",
-     "minAppVersion": "1.0.29",
+     "minAppVersion": "1.0.38",
      "changelog": "控制台卡改为「积分条形榜」：总积分主数字 + 今日新增徽标，每账号一条相对进度条与签到状态点，账号行默认 3 行可展开。"
     },
     {
      "version": "1.0.1",
      "url": "dist/maopu-1.0.1.zip.b64",
-     "sha256": "21f8828797321b1000f5f33a80ec3530074ee358037909e6ed7c912f99d13561",
+     "sha256": "c3df7a89a0b7a73ab5613de7879ca4e91781613382380eb32b6d99be51b725ef",
      "size": 4099,
      "encoding": "base64",
-     "minAppVersion": "1.0.29",
+     "minAppVersion": "1.0.38",
      "changelog": "概览指标补充单位与顺序，明细列宽自适应。"
     },
     {
      "version": "1.0.0",
      "url": "dist/maopu-1.0.0.zip.b64",
-     "sha256": "5262a2ae6ee1345b4df218b77df46febf2d35872d212d2259a4223acff9a1aa0",
+     "sha256": "1078a11ae2e09a5086dd4c1a4054a1ec13b853a7a1ebabdb9bf4528e22e7ead4",
      "size": 4177,
      "encoding": "base64",
-     "minAppVersion": "1.0.29",
+     "minAppVersion": "1.0.38",
      "changelog": "首个版本：按该脚本真实日志字段解析。"
     }
    ]
@@ -175,9 +193,18 @@
    "minAppVersion": "1.0.29",
    "versions": [
     {
+     "version": "1.0.7",
+     "url": "dist/jinyoujia-1.0.7.zip.b64",
+     "sha256": "c7b13081a8506b4562d83fcc552c7e371e9ba4fcd637f41dfd259e45c3d3959d",
+     "size": 5487,
+     "encoding": "base64",
+     "minAppVersion": "1.0.29",
+     "changelog": "支持浅色/深色主题：宿主通过 postMessage 下发当前主题，插件视图用两套 CSS 变量即时切换（深色为深底 + 白/绿文字，绿色强调数字），不再出现外层深色、插件内白底。"
+    },
+    {
      "version": "1.0.6",
      "url": "dist/jinyoujia-1.0.6.zip.b64",
-     "sha256": "a924e8ea6d88a176a36b6288127435c177d4878ab042f5f5051df9e5d8effb97",
+     "sha256": "4d271462e6d99d22a221406fcf63fb35b5146e818a3814c3b56437f717feb5f0",
      "size": 4717,
      "encoding": "base64",
      "minAppVersion": "1.0.29",
@@ -186,7 +213,7 @@
     {
      "version": "1.0.5",
      "url": "dist/jinyoujia-1.0.5.zip.b64",
-     "sha256": "1901b1f3da1f473a0c212c973291d1f8b2e9dbf75775c1c24936d9dc96f7809c",
+     "sha256": "0e842a8c6acfdcb49dafd6c398cbf24b110b91c15b70b8484450e8ebde6b4f1c",
      "size": 4591,
      "encoding": "base64",
      "minAppVersion": "1.0.29",
@@ -195,7 +222,7 @@
     {
      "version": "1.0.4",
      "url": "dist/jinyoujia-1.0.4.zip.b64",
-     "sha256": "e9dbde06b989d90569a92628b2b204d56cdaf3409332dbe921b21afc1161633e",
+     "sha256": "7af042cfacd02359683cf75eff4526e158c540971169adf80f149be630f7a03b",
      "size": 4599,
      "encoding": "base64",
      "minAppVersion": "1.0.29",
@@ -204,7 +231,7 @@
     {
      "version": "1.0.3",
      "url": "dist/jinyoujia-1.0.3.zip.b64",
-     "sha256": "1934685d40fe50e44fbe6f0c8587f562ee1e845f36f72c31956cfedceb04853a",
+     "sha256": "630f089cddb45a4f08ecbf715fabf1cfe48a2dca64ef1401a27d2704edeebfa6",
      "size": 4604,
      "encoding": "base64",
      "minAppVersion": "1.0.29",
@@ -213,7 +240,7 @@
     {
      "version": "1.0.2",
      "url": "dist/jinyoujia-1.0.2.zip.b64",
-     "sha256": "6f2c82726be50127e53536e7f9e7ac62a98ec09fd238d5d194254cd3ee120959",
+     "sha256": "077c14d3b81fcceca32c0037ea34ab9027301f273b0106064de4db9dd4d512d3",
      "size": 4141,
      "encoding": "base64",
      "minAppVersion": "1.0.29",
@@ -222,7 +249,7 @@
     {
      "version": "1.0.1",
      "url": "dist/jinyoujia-1.0.1.zip.b64",
-     "sha256": "0acf96ddb4179e4ce9a37b5bc2889b593637fea42ec676b09bfe52a0569623b1",
+     "sha256": "b4acce875f3d700f285b38d9ad30b3b81f69e3f1935210021bd56a8950e20b68",
      "size": 4114,
      "encoding": "base64",
      "minAppVersion": "1.0.29",
@@ -231,7 +258,7 @@
     {
      "version": "1.0.0",
      "url": "dist/jinyoujia-1.0.0.zip.b64",
-     "sha256": "4deed553a068f881b2f3db44491bec13d51a55de998ee5be941ea37f9a9a390f",
+     "sha256": "621594b787a95c2938811b2c367be6cd9bb6475e843ec076d7c9fd8d50c7b4fe",
      "size": 4181,
      "encoding": "base64",
      "minAppVersion": "1.0.29",
@@ -242,8 +269,8 @@
   {
    "id": "sf-express",
    "name": "顺丰速运",
-   "summary": "当前积分、今日累计积分与成功/失败账号。",
-   "description": "读取「顺丰速运日常任务(yyb-go版)」日志，按账号汇总当前积分，并从脚本报表块取累计积分与成败账号数。",
+   "summary": "按账号汇总当前积分，失败重跑不会盖掉成功结果。",
+   "description": "读取「顺丰速运日常任务(yyb-go版)」日志，按账号汇总当前积分，并从报表块取累计积分与成败账号数；账号按 SF_REFS 顺序显示微信昵称。",
    "author": "无名氏",
    "icon": "顺",
    "category": "签到",
@@ -254,9 +281,18 @@
    "minAppVersion": "1.0.29",
    "versions": [
     {
+     "version": "1.0.7",
+     "url": "dist/sf-express-1.0.7.zip.b64",
+     "sha256": "3feb3a8194dcee1263988bde1a79fc28d1c3a32439727a2084c50939c2db8b0b",
+     "size": 259003,
+     "encoding": "base64",
+     "minAppVersion": "1.0.29",
+     "changelog": "支持浅色/深色主题：宿主通过 postMessage 下发当前主题，插件视图用两套 CSS 变量即时切换（深色为深底 + 白/绿文字，绿色强调数字），不再出现外层深色、插件内白底。"
+    },
+    {
      "version": "1.0.6",
      "url": "dist/sf-express-1.0.6.zip.b64",
-     "sha256": "0219544031755e40ccd15f7417559fb3fefbc99d7d18c0843d57589799b3839a",
+     "sha256": "1cc6794a03cb27aae9c522facebc142f5a72d4f86bbcce53eca4075859988397",
      "size": 258226,
      "encoding": "base64",
      "minAppVersion": "1.0.29",
@@ -265,16 +301,16 @@
     {
      "version": "1.0.5",
      "url": "dist/sf-express-1.0.5.zip.b64",
-     "sha256": "ecedf4197e7362b995607549a0618ce39ac49d38d3ca85159ab176d9621ac4a7",
+     "sha256": "d5a21e7af3b92508000688bf34fde9634f83f818b6b26f292d16d108085b75b9",
      "size": 258256,
      "encoding": "base64",
      "minAppVersion": "1.0.29",
-     "changelog": "账号序号按 SF_REFS 的 ref 顺序还原成真实账号，卡片显示微信昵称而不是 1/2/3/4。"
+     "changelog": "manifest 增加 refEnv=SF_REFS，账号序号还原成真实 ref 后显示微信昵称。"
     },
     {
      "version": "1.0.4",
      "url": "dist/sf-express-1.0.4.zip.b64",
-     "sha256": "d8045c117cfbd49b8c64f5c6e7e5e6b5f91f402f796c73ac785818f5cfe0b154",
+     "sha256": "39517ebed4dbee138211b35d4e83d36d9ed89388c7d5e366c47e4ffd03c3b455",
      "size": 258128,
      "encoding": "base64",
      "minAppVersion": "1.0.29",
@@ -283,7 +319,7 @@
     {
      "version": "1.0.3",
      "url": "dist/sf-express-1.0.3.zip.b64",
-     "sha256": "357a6a83e9bfda508d4f19373a5f1c5a008192aede3f9a773e066a3d14d02b33",
+     "sha256": "6791c526b5bc1e5bc2c67bb4be43cba3aee4e8461dc7395d83e70f2a03e9c309",
      "size": 299010,
      "encoding": "base64",
      "minAppVersion": "1.0.29",
@@ -292,7 +328,7 @@
     {
      "version": "1.0.2",
      "url": "dist/sf-express-1.0.2.zip.b64",
-     "sha256": "0ff538ae3970f50bc394b0816f0c2d93aa09edcbad6a01617d06d3096e2b9596",
+     "sha256": "aac68c205c4459be245c8db84bbb1fb57bf246a180d05cdadd678ed05620ecc3",
      "size": 4039,
      "encoding": "base64",
      "minAppVersion": "1.0.29",
@@ -301,7 +337,7 @@
     {
      "version": "1.0.1",
      "url": "dist/sf-express-1.0.1.zip.b64",
-     "sha256": "90473723803ea7f319933881870c97965f06bea66a17929a611968ea866d1346",
+     "sha256": "f391b6a257edaaf39c5f80e1e92a7fe94aa57f391ed12605343ea2c2a561b574",
      "size": 4005,
      "encoding": "base64",
      "minAppVersion": "1.0.29",
@@ -310,7 +346,7 @@
     {
      "version": "1.0.0",
      "url": "dist/sf-express-1.0.0.zip.b64",
-     "sha256": "b10cb76259fa8d3424bd1fe124ee9e171c13a3019e2440ec1b2901ba7d5b3298",
+     "sha256": "efc69895ad9ab6b12ad816ffcf1a1a51836644c6ece618478e7730561b07c24b",
      "size": 4076,
      "encoding": "base64",
      "minAppVersion": "1.0.29",
@@ -321,8 +357,8 @@
   {
    "id": "qiehuang",
    "name": "茄皇 · 唐达人",
-   "summary": "账号未配置时明确提示，不显示假数据。",
-   "description": "读取「茄皇(合并版·tyqh_v5_merged.py)」任务日志，按账号显示微信昵称、成长阶段与番茄数，汇总账号数与番茄合计。",
+   "summary": "按账号显示昵称、成长阶段与番茄数。",
+   "description": "读取「茄皇(合并版·tyqh_v5_merged.py)」任务日志：每个账号取登录昵称、最终状态里的成长阶段与番茄数，概览给番茄合计与账号数。脚本没读到账号时给原因与下一步。",
    "author": "无名氏",
    "icon": "茄",
    "category": "农场",
@@ -333,9 +369,18 @@
    "minAppVersion": "1.0.29",
    "versions": [
     {
+     "version": "1.0.9",
+     "url": "dist/qiehuang-1.0.9.zip.b64",
+     "sha256": "ee52fd600a5450a397e3178517403850f63efedfb5bc3e4fcefc07bf8f8c75fc",
+     "size": 4876,
+     "encoding": "base64",
+     "minAppVersion": "1.0.29",
+     "changelog": "支持浅色/深色主题：宿主通过 postMessage 下发当前主题，插件视图用两套 CSS 变量即时切换（深色为深底 + 白/绿文字，绿色强调数字），不再出现外层深色、插件内白底。"
+    },
+    {
      "version": "1.0.8",
      "url": "dist/qiehuang-1.0.8.zip.b64",
-     "sha256": "77cc525b96cf1401b0961f18988eba9a48bbb5d637885515fdc4d64eb33ee93d",
+     "sha256": "00e246f1a959418cf7eaf81d418e2383ec5ef043219fb65c8f407add02faf3dc",
      "size": 4065,
      "encoding": "base64",
      "minAppVersion": "1.0.29",
@@ -344,25 +389,25 @@
     {
      "version": "1.0.7",
      "url": "dist/qiehuang-1.0.7.zip.b64",
-     "sha256": "1fcda72b56dc7cf5f9b844515a61efa4314e9369509220de120cdbb7e7e220ef",
+     "sha256": "1f9a82b01bcd9e75cab77e69dea4656628321a65496e277ae267255c5e7ce79f",
      "size": 3993,
      "encoding": "base64",
      "minAppVersion": "1.0.29",
-     "changelog": "账号行显示成长阶段（阶段文本走卡片通用 status 徽标），番茄数与合计口径不变。"
+     "changelog": "账号行显示成长阶段；番茄数与合计口径不变。"
     },
     {
      "version": "1.0.6",
      "url": "dist/qiehuang-1.0.6.zip.b64",
-     "sha256": "20d5fe1a98431b79684aa5ca9aca9c1849ea7b15f5c12290cf8902ec920e1c69",
+     "sha256": "d37769656b2b673d780fe7b3611edbea684fc586bee9a0c784461ad99d9420e1",
      "size": 4167,
      "encoding": "base64",
      "minAppVersion": "1.0.29",
-     "changelog": "按真实日志解析：账号块=「开始处理账号 N」，取登录昵称、最终状态阶段/番茄、本次完成任务数；标题改为可解释的统计口径。"
+     "changelog": "按真实日志解析账号块（开始处理账号 N），取登录昵称/最终阶段/番茄/完成任务数；概览改番茄合计与账号数。"
     },
     {
      "version": "1.0.5",
      "url": "dist/qiehuang-1.0.5.zip.b64",
-     "sha256": "a20e3514af9d669b3107ce1a7005cbdc0188cc07259cd611dd7c513419f0261b",
+     "sha256": "b0548ce5c101f926a20617e53ef9a9af38674c65e5f60f4cbb051c536b92739e",
      "size": 3823,
      "encoding": "base64",
      "minAppVersion": "1.0.29",
@@ -371,7 +416,7 @@
     {
      "version": "1.0.4",
      "url": "dist/qiehuang-1.0.4.zip.b64",
-     "sha256": "b3d50f175e68b19096a85777bbcb931745eda296cfc45cd666f6ecdc321ff87d",
+     "sha256": "5a453f8d3e3e739c5c1d46a7c01205fcd8fd4509a532730903e023488e780967",
      "size": 3831,
      "encoding": "base64",
      "minAppVersion": "1.0.29",
@@ -380,7 +425,7 @@
     {
      "version": "1.0.3",
      "url": "dist/qiehuang-1.0.3.zip.b64",
-     "sha256": "8b71fee83403e258aad8f3eece4fdf838eafc4044d5ed8b3220213ba849ed04c",
+     "sha256": "db65e31b8570d7e5377c5832db970934efba11193d69404c2b9ea6ddcf2494d3",
      "size": 3837,
      "encoding": "base64",
      "minAppVersion": "1.0.29",
@@ -389,7 +434,7 @@
     {
      "version": "1.0.2",
      "url": "dist/qiehuang-1.0.2.zip.b64",
-     "sha256": "440a28e048d21a17c4e810fa75f323b21035751d8cf27e700b819f66fb5ba0bc",
+     "sha256": "4164d619e87535b4aa8b822c83a06184cfbc10f0b965a12de8a61554400d905b",
      "size": 3356,
      "encoding": "base64",
      "minAppVersion": "1.0.29",
@@ -398,7 +443,7 @@
     {
      "version": "1.0.1",
      "url": "dist/qiehuang-1.0.1.zip.b64",
-     "sha256": "a157e873225d5f7ee927d73cc53c980c062fa423c2e16babd3ba284b36b0743a",
+     "sha256": "8769303363d050e0eefa7e90ba4e640af533644af804b4b33e4bb1de22e48cb8",
      "size": 3914,
      "encoding": "base64",
      "minAppVersion": "1.0.29",
@@ -407,7 +452,7 @@
     {
      "version": "1.0.0",
      "url": "dist/qiehuang-1.0.0.zip.b64",
-     "sha256": "400e90dc5a0203722e5e084252d1ac373cdba48fccea6e093e46a1c303c53e3d",
+     "sha256": "afa9d82d4dc1e756c44c96fd3fad36315d30dfffcf416b7c82acc23790f4a6af",
      "size": 3989,
      "encoding": "base64",
      "minAppVersion": "1.0.29",
@@ -430,9 +475,18 @@
    "minAppVersion": "1.0.29",
    "versions": [
     {
+     "version": "1.0.6",
+     "url": "dist/mmy-1.0.6.zip.b64",
+     "sha256": "10f932ab166d8bc3643e9c794b4ccc57925cbb8e91dcd0035126bf3e281f5be9",
+     "size": 36964,
+     "encoding": "base64",
+     "minAppVersion": "1.0.29",
+     "changelog": "支持浅色/深色主题：宿主通过 postMessage 下发当前主题，插件视图用两套 CSS 变量即时切换（深色为深底 + 白/绿文字，绿色强调数字），不再出现外层深色、插件内白底。"
+    },
+    {
      "version": "1.0.5",
      "url": "dist/mmy-1.0.5.zip.b64",
-     "sha256": "296a77a38b53e9b907a76261dc8b99caad5be6dec0dadc5a7debe17f9576e46c",
+     "sha256": "3e346cfff75bd77b006bfa86e848739b90cbc7ecfe8594f432219fc6cdb91bcb",
      "size": 36202,
      "encoding": "base64",
      "minAppVersion": "1.0.29",
@@ -445,7 +499,7 @@
      "size": 36145,
      "encoding": "base64",
      "minAppVersion": "1.0.29",
-     "changelog": "账号块起点前移，卡上显示「金币 · ¥现金」"
+     "changelog": "账号块起点前移到「今日已做」行，使「已登录 金币/现金」行落进块内；卡上直接显示「金币 24276 · ¥2.43」。"
     },
     {
      "version": "1.0.3",
@@ -454,7 +508,7 @@
      "size": 36111,
      "encoding": "base64",
      "minAppVersion": "1.0.29",
-     "changelog": "账号行补 status 文本（金币 · 现金），控制台卡片直接显示余额。"
+     "changelog": "账号行补一个 status 文本（金币 · 现金），控制台卡片直接显示余额，不再只有账号名。"
     },
     {
      "version": "1.0.2",
@@ -468,7 +522,7 @@
     {
      "version": "1.0.1",
      "url": "dist/mmy-1.0.1.zip.b64",
-     "sha256": "4a311aafd01f1b464e0d723a03ca5b9cc56bd9c8fb67d5ec5e71067a5dc57ce6",
+     "sha256": "94e3872186e5667c1809f35f38659bebfe74620e8e3dc4cb3a4aeff904684cd4",
      "size": 36111,
      "encoding": "base64",
      "minAppVersion": "1.0.29",
@@ -477,7 +531,7 @@
     {
      "version": "1.0.0",
      "url": "dist/mmy-1.0.0.zip.b64",
-     "sha256": "d91fe0e031a0f2c95c1114866592e1ae83e1d85003e3bbd96ed9a9a7c7042a54",
+     "sha256": "15d6e6641f2f04f421066530d2bd89769fffc3316d55d86945eaae11dd813f1f",
      "size": 36042,
      "encoding": "base64",
      "minAppVersion": "1.0.29",
@@ -500,9 +554,18 @@
    "minAppVersion": "1.0.29",
    "versions": [
     {
+     "version": "1.0.4",
+     "url": "dist/jd-bean-report-1.0.4.zip.b64",
+     "sha256": "d081716d9963354e185325fcd84f83278f8c55afcc64df2b80cc7d84081d23b7",
+     "size": 22756,
+     "encoding": "base64",
+     "minAppVersion": "1.0.29",
+     "changelog": "支持浅色/深色主题：宿主通过 postMessage 下发当前主题，插件视图用两套 CSS 变量即时切换（深色为深底 + 白/绿文字，绿色强调数字），不再出现外层深色、插件内白底。"
+    },
+    {
      "version": "1.0.3",
      "url": "dist/jd-bean-report-1.0.3.zip.b64",
-     "sha256": "136e58271b12a6d34fad191bc1989384baa3091acc3ddc0b6b5e6d371a923938",
+     "sha256": "929eb6f1268f843889bcd5630ed66822b7ef14730464d4f715b7127d6bd97109",
      "size": 21982,
      "encoding": "base64",
      "minAppVersion": "1.0.29",
@@ -515,7 +578,7 @@
      "size": 21848,
      "encoding": "base64",
      "minAppVersion": "1.0.29",
-     "changelog": "status 只取带数据的月份行"
+     "changelog": "status 只取带数据的月份行（🥔 开头），不再取到空行的「-」。"
     },
     {
      "version": "1.0.1",
@@ -524,12 +587,12 @@
      "size": 21873,
      "encoding": "base64",
      "minAppVersion": "1.0.29",
-     "changelog": "账号行补 status（本月京豆/红包/水滴行原文），控制台卡片直接显示数字。"
+     "changelog": "账号行补 status（本月京豆/红包/水滴汇总行原文），控制台卡片直接显示数字。"
     },
     {
      "version": "1.0.0",
      "url": "dist/jd-bean-report-1.0.0.zip.b64",
-     "sha256": "b7405668b2ae41e4aa68686f65dd4713a495fe8f391a1ec684fa33c7162811c7",
+     "sha256": "8fbbaa62fab0c801e1be43e6040961b405360f4d4d0204e8c3dc9c2778c1e734",
      "size": 21799,
      "encoding": "base64",
      "minAppVersion": "1.0.29",
@@ -552,9 +615,18 @@
    "minAppVersion": "1.0.29",
    "versions": [
     {
+     "version": "1.0.2",
+     "url": "dist/unicom-1.0.2.zip.b64",
+     "sha256": "726cd6d53c46822960d00d25c1da737c7ec6ac67829e22d2d5ef3d193179dfe3",
+     "size": 16682,
+     "encoding": "base64",
+     "minAppVersion": "1.0.29",
+     "changelog": "支持浅色/深色主题：宿主通过 postMessage 下发当前主题，插件视图用两套 CSS 变量即时切换（深色为深底 + 白/绿文字，绿色强调数字），不再出现外层深色、插件内白底。"
+    },
+    {
      "version": "1.0.1",
      "url": "dist/unicom-1.0.1.zip.b64",
-     "sha256": "5a75526acb39934232e06062ddf9b1af33cd8c22fb071932d5b1d18e728a53c2",
+     "sha256": "cdd685edfab95aef0990cf07f97f6ce4323adf171da05bdddca080d387ea9de1",
      "size": 15920,
      "encoding": "base64",
      "minAppVersion": "1.0.29",
@@ -563,7 +635,7 @@
     {
      "version": "1.0.0",
      "url": "dist/unicom-1.0.0.zip.b64",
-     "sha256": "088ecdf34a6f1c9f27ce991547eb27c2ad462bce116b89e270ab51d79395ebf7",
+     "sha256": "c4d5d6ef9947e61720132ce932ba0bba919c2cfd5193adaf2a81f305243b5691",
      "size": 15775,
      "encoding": "base64",
      "minAppVersion": "1.0.29",
@@ -586,9 +658,18 @@
    "minAppVersion": "1.0.29",
    "versions": [
     {
+     "version": "1.0.2",
+     "url": "dist/eleme-1.0.2.zip.b64",
+     "sha256": "2eeb58031e93d496423da0b3b04085426176446ba57ce5a148a259ca6a227f05",
+     "size": 18787,
+     "encoding": "base64",
+     "minAppVersion": "1.0.29",
+     "changelog": "支持浅色/深色主题：宿主通过 postMessage 下发当前主题，插件视图用两套 CSS 变量即时切换（深色为深底 + 白/绿文字，绿色强调数字），不再出现外层深色、插件内白底。"
+    },
+    {
      "version": "1.0.1",
      "url": "dist/eleme-1.0.1.zip.b64",
-     "sha256": "c5c4f512f874e9ec815f87af48769410a447a11659000f578f8045effc75941e",
+     "sha256": "0744098e054cb88804c6fce74e52674e570c8620e23758851cb255d636ae38b5",
      "size": 18016,
      "encoding": "base64",
      "minAppVersion": "1.0.29",
@@ -597,7 +678,7 @@
     {
      "version": "1.0.0",
      "url": "dist/eleme-1.0.0.zip.b64",
-     "sha256": "6967a84c59d12ebad1f8e1d00c5d9d2ea99c884508701406ec1201f09e246dc9",
+     "sha256": "505dc8d643cf76866ec2f49c6d79f796b15baa2aaf83dd7b4b6e4fdca54ef5ab",
      "size": 17870,
      "encoding": "base64",
      "minAppVersion": "1.0.29",
@@ -620,9 +701,18 @@
    "minAppVersion": "1.0.29",
    "versions": [
     {
+     "version": "1.0.2",
+     "url": "dist/zeeho-1.0.2.zip.b64",
+     "sha256": "088083c815fd26bb62b36868a9ef2d527e0d5ecdfb53671f5d130367f2ba6d72",
+     "size": 7092,
+     "encoding": "base64",
+     "minAppVersion": "1.0.29",
+     "changelog": "支持浅色/深色主题：宿主通过 postMessage 下发当前主题，插件视图用两套 CSS 变量即时切换（深色为深底 + 白/绿文字，绿色强调数字），不再出现外层深色、插件内白底。"
+    },
+    {
      "version": "1.0.1",
      "url": "dist/zeeho-1.0.1.zip.b64",
-     "sha256": "1f1c2530e0e45498f080c23462a7cde14bdf6f97e5f863f18f902ba0d5191fd4",
+     "sha256": "16e128bfddb3151de70a045f8d1fcd2ca30f512b6033cd21c06d04cea190d9d9",
      "size": 6334,
      "encoding": "base64",
      "minAppVersion": "1.0.29",
@@ -631,7 +721,7 @@
     {
      "version": "1.0.0",
      "url": "dist/zeeho-1.0.0.zip.b64",
-     "sha256": "707d1bb170bfd5ec99bbff09db97de18b491504cd3a5f139d10c8d2d5753fbce",
+     "sha256": "33eb1cb45a3cb70bdee36c8eb6f9f72cd461f4c8ca0d3da7cfed637eb4ab1f66",
      "size": 6192,
      "encoding": "base64",
      "minAppVersion": "1.0.29",

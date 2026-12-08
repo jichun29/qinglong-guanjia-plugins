@@ -1,0 +1,100 @@
+{
+  "id": "unicom",
+  "name": "中国联通",
+  "version": "1.0.2",
+  "minAppVersion": "1.0.29",
+  "description": "读取联通一体化脚本任务日志：当前积分、今日已赚、阅读红包、王卡拾光豆。",
+  "author": "无名氏",
+  "icon": "联",
+  "category": "签到",
+  "entry": "view/index.html",
+  "changelog": "支持浅色/深色主题：宿主通过 postMessage 下发当前主题，插件视图用两套 CSS 变量即时切换（深色为深底 + 白/绿文字，绿色强调数字），不再出现外层深色、插件内白底。",
+  "dataProvider": {
+    "provider": "task-log-fields",
+    "script": "jichun29/chinaUnicom_jcmerge.py",
+    "timezone": "Asia/Shanghai",
+    "blockStart": "^🔄 正在初始化账号\\[(\\d+)\\]",
+    "fields": {
+      "points": {
+        "rx": "当前积分：(\\d+)",
+        "type": "int"
+      },
+      "today": {
+        "rx": "今日已赚 (\\d+)",
+        "type": "int"
+      },
+      "listen": {
+        "rx": "当前余额 (\\d+)",
+        "type": "int"
+      },
+      "red": {
+        "rx": "资产-阅读红包\\] 余额: ([\\d.]+)元",
+        "type": "float"
+      },
+      "beans": {
+        "rx": "拾光豆 (\\d+)",
+        "type": "int"
+      }
+    },
+    "columns": [
+      {
+        "key": "name",
+        "label": "账号"
+      },
+      {
+        "key": "points",
+        "label": "积分"
+      },
+      {
+        "key": "today",
+        "label": "今日"
+      },
+      {
+        "key": "red",
+        "label": "阅读红包"
+      }
+    ],
+    "metrics": [
+      {
+        "key": "points_sum",
+        "label": "积分合计",
+        "field": "points",
+        "agg": "sum",
+        "unit": "分"
+      },
+      {
+        "key": "today_sum",
+        "label": "今日已赚",
+        "field": "today",
+        "agg": "sum",
+        "unit": "分"
+      },
+      {
+        "key": "accounts",
+        "label": "账号数",
+        "agg": "count",
+        "unit": "个"
+      }
+    ],
+    "emptyReason": [
+      {
+        "rx": "(未在环境变量 chinaUnicomCookie 中找到配置[^\\n]*)"
+      }
+    ]
+  },
+  "accountFields": [
+    "name",
+    "raw"
+  ],
+  "nicknameFields": [
+    "nickname",
+    "remark"
+  ],
+  "maskFields": [
+    "phone",
+    "email",
+    "openid",
+    "wxid",
+    "alias"
+  ]
+}

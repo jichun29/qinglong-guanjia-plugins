@@ -16,6 +16,7 @@
     "1.0.3": "加顺丰品牌图标（PNG/ICO）；无账号时给出上次成功时间与失败原因。",
     "1.0.4": "图标裁掉四周留白（原 1024 画布里 logo 只占 68%），并修正 favicon 的 MIME 类型。",
     "1.0.5": "manifest 增加 refEnv=SF_REFS，账号序号还原成真实 ref 后显示微信昵称。",
-    "1.0.6": "支持账号脱敏：manifest 声明 accountFields/nicknameFields/maskFields，宿主开启脱敏时这些字段统一下发掩码。"
+    "1.0.6": "支持账号脱敏：manifest 声明 accountFields/nicknameFields/maskFields，宿主开启脱敏时这些字段统一下发掩码。",
+    "1.0.7": "支持浅色/深色主题：宿主通过 postMessage 下发当前主题，插件视图用两套 CSS 变量即时切换（深色为深底 + 白/绿文字，绿色强调数字），不再出现外层深色、插件内白底。"
   }
 }

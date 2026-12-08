@@ -10,7 +10,8 @@
   "adapts": "jichun29/chinaUnicom.py",
   "changelogs": {
     "1.0.0": "首个版本：按联通日志「当前积分/今日已赚/阅读红包/拾光豆」解析。",
-    "1.0.1": "支持账号脱敏：manifest 声明 accountFields/nicknameFields/maskFields，宿主开启脱敏时这些字段统一下发掩码。"
+    "1.0.1": "支持账号脱敏：manifest 声明 accountFields/nicknameFields/maskFields，宿主开启脱敏时这些字段统一下发掩码。",
+    "1.0.2": "支持浅色/深色主题：宿主通过 postMessage 下发当前主题，插件视图用两套 CSS 变量即时切换（深色为深底 + 白/绿文字，绿色强调数字），不再出现外层深色、插件内白底。"
   },
   "updated": "2026-12-08"
 }
