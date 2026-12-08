@@ -1,0 +1,85 @@
+{
+  "id": "zeeho",
+  "name": "极核 ZEEHO",
+  "version": "1.0.0",
+  "minAppVersion": "1.0.29",
+  "description": "读取极核ZEEHO签到任务日志：签到状态、今日积分、当前积分、连续签到天数。",
+  "author": "无名氏",
+  "icon": "极",
+  "category": "签到",
+  "entry": "view/index.html",
+  "changelog": "首个版本：按极核日志「签到任务/今日获取积分/当前积分/连续签到」解析。",
+  "dataProvider": {
+    "provider": "task-log-fields",
+    "script": "jichun29/zeeho_checkin.py",
+    "timezone": "Asia/Shanghai",
+    "blockStart": "^🔷账号(\\d+) >> Start work",
+    "fields": {
+      "sign": {
+        "rx": "签到任务: ([^\\n]+)",
+        "type": "text"
+      },
+      "streak": {
+        "rx": "连续签到(\\d+)天",
+        "type": "int"
+      },
+      "today_gain": {
+        "rx": "今日获取积分(\\d+)分",
+        "type": "int"
+      },
+      "today_sign": {
+        "rx": "今日积分(\\d+)",
+        "type": "int"
+      },
+      "points": {
+        "rx": "当前积分: (\\d+)",
+        "type": "int"
+      }
+    },
+    "columns": [
+      {
+        "key": "name",
+        "label": "账号"
+      },
+      {
+        "key": "today_gain",
+        "label": "今日"
+      },
+      {
+        "key": "points",
+        "label": "当前积分"
+      },
+      {
+        "key": "streak",
+        "label": "连签"
+      }
+    ],
+    "metrics": [
+      {
+        "key": "today_gain_sum",
+        "label": "今日积分合计",
+        "field": "today_gain",
+        "agg": "sum",
+        "unit": "分"
+      },
+      {
+        "key": "points_sum",
+        "label": "当前积分合计",
+        "field": "points",
+        "agg": "sum",
+        "unit": "分"
+      },
+      {
+        "key": "accounts",
+        "label": "账号数",
+        "agg": "count",
+        "unit": "个"
+      }
+    ],
+    "emptyReason": [
+      {
+        "rx": "(缺少极核账号环境变量[^\\n]*)"
+      }
+    ]
+  }
+}

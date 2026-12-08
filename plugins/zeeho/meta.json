@@ -1,0 +1,15 @@
+{
+  "id": "zeeho",
+  "name": "极核 ZEEHO",
+  "summary": "签到状态、今日积分、当前积分与连续签到天数。",
+  "description": "读取「极核ZEEHO签到」（jichun29/zeeho_checkin.py）任务日志：签到结果、今日获取积分、当前积分、连续签到天数与盲盒/动态任务结果。数字全部来自脚本当次运行的打印。",
+  "author": "无名氏",
+  "icon": "极",
+  "category": "签到",
+  "official": true,
+  "adapts": "jichun29/zeeho_checkin.py",
+  "changelogs": {
+    "1.0.0": "首个版本：按极核日志「签到任务/今日获取积分/当前积分/连续签到」解析。"
+  },
+  "updated": "2026-12-08"
+}

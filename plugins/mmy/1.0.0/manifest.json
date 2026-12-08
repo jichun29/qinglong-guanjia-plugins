@@ -1,0 +1,89 @@
+{
+  "id": "mmy",
+  "name": "面米油百科",
+  "version": "1.0.0",
+  "minAppVersion": "1.0.29",
+  "description": "读取「米面油百科 · 收益助手」任务日志：金币余额、现金余额、本次刷量与新增金币。",
+  "author": "无名氏",
+  "icon": "米",
+  "category": "看广告",
+  "entry": "view/index.html",
+  "changelog": "首个版本：按 mmy_earnings.js 真实日志字段解析（金币/现金/本次刷量）。",
+  "dataProvider": {
+    "provider": "task-log-fields",
+    "script": "xigua/mmy_earnings.js",
+    "timezone": "Asia/Shanghai",
+    "blockStart": "^【([^】]+)】已登录",
+    "fields": {
+      "nickname": {
+        "rx": "已登录 ([^·\\n]+?)\\s*·",
+        "type": "text"
+      },
+      "coin": {
+        "rx": "金币 (-?\\d+)",
+        "type": "int"
+      },
+      "cash": {
+        "rx": "¥([\\d.]+)",
+        "type": "float"
+      },
+      "ads": {
+        "rx": "刷 (\\d+) 次",
+        "type": "int"
+      },
+      "gain": {
+        "rx": "次 \\+(-?\\d+) 金币",
+        "type": "int"
+      },
+      "quota": {
+        "rx": "今日剩余额度: ([^\\n]+)",
+        "type": "text"
+      }
+    },
+    "columns": [
+      {
+        "key": "name",
+        "label": "账号"
+      },
+      {
+        "key": "coin",
+        "label": "金币"
+      },
+      {
+        "key": "cash",
+        "label": "现金"
+      },
+      {
+        "key": "ads",
+        "label": "本次"
+      }
+    ],
+    "metrics": [
+      {
+        "key": "coin_sum",
+        "label": "金币合计",
+        "field": "coin",
+        "agg": "sum",
+        "unit": "金币"
+      },
+      {
+        "key": "cash_sum",
+        "label": "现金合计",
+        "field": "cash",
+        "agg": "sum",
+        "unit": "元"
+      },
+      {
+        "key": "accounts",
+        "label": "账号数",
+        "agg": "count",
+        "unit": "个"
+      }
+    ],
+    "emptyReason": [
+      {
+        "rx": "(变量 MMY_TOKEN 为空[^\\n]*)"
+      }
+    ]
+  }
+}

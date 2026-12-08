@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-08 10:52",
+ "updated": "2026-12-08 10:55",
  "plugins": [
   {
    "id": "xijiu",
@@ -358,6 +358,131 @@
      "encoding": "base64",
      "minAppVersion": "1.0.29",
      "changelog": "首个版本：按该脚本真实日志字段解析。"
+    }
+   ]
+  },
+  {
+   "id": "mmy",
+   "name": "面米油百科",
+   "summary": "金币余额、现金余额与本次刷量一览（多账号）。",
+   "description": "读取「米面油百科 · 收益助手」（xigua/mmy_earnings.js）任务日志，按账号显示金币余额、现金余额与本次刷广告条数/新增金币。脚本未部署到当前面板时面板会显示「没有找到历史日志」并给出补数据步骤，不显示 0 冒充成功。",
+   "author": "无名氏",
+   "icon": "米",
+   "category": "看广告",
+   "official": true,
+   "adapts": "xigua/mmy_earnings.js",
+   "installs": 0,
+   "updated": "2026-12-08",
+   "minAppVersion": "1.0.29",
+   "versions": [
+    {
+     "version": "1.0.0",
+     "url": "dist/mmy-1.0.0.zip.b64",
+     "sha256": "d91fe0e031a0f2c95c1114866592e1ae83e1d85003e3bbd96ed9a9a7c7042a54",
+     "size": 36042,
+     "encoding": "base64",
+     "minAppVersion": "1.0.29",
+     "changelog": "首个版本：按 mmy_earnings.js 真实日志字段解析（金币/现金/本次刷量）。"
+    }
+   ]
+  },
+  {
+   "id": "jd-bean-report",
+   "name": "京东日报",
+   "summary": "按账号看京豆/红包/水滴的当日与本月累计（收益统计日报）。",
+   "description": "读取「收益统计」任务（addasx233_JDOOOK_main/jd_sytj.py，京豆日报脚本 jd_daily_bean_report.py 同源数据）日志里每个账号的日报块：当日京豆、本月累计京豆、红包与水滴。日报块按账号一格，不做金额硬凑，没有数据的账号显示「—」。",
+   "author": "无名氏",
+   "icon": "京",
+   "category": "日报",
+   "official": true,
+   "adapts": "addasx233_JDOOOK_main/jd_sytj.py",
+   "installs": 0,
+   "updated": "2026-12-08",
+   "minAppVersion": "1.0.29",
+   "versions": [
+    {
+     "version": "1.0.0",
+     "url": "dist/jd-bean-report-1.0.0.zip.b64",
+     "sha256": "b7405668b2ae41e4aa68686f65dd4713a495fe8f391a1ec684fa33c7162811c7",
+     "size": 21799,
+     "encoding": "base64",
+     "minAppVersion": "1.0.29",
+     "changelog": "首个版本：按收益统计日报块解析当日/本月京豆、红包、水滴。"
+    }
+   ]
+  },
+  {
+   "id": "unicom",
+   "name": "中国联通",
+   "summary": "积分余额、今日已赚、阅读红包与拾光豆一览。",
+   "description": "读取联通一体化挂机脚本任务日志（chinaUnicom 家族，本次对接 jcmerge 版日志）：按账号显示当前积分、今日已赚、阅读红包余额与王卡拾光豆。取当天最后一次运行的数值，不跨天累加。",
+   "author": "无名氏",
+   "icon": "联",
+   "category": "签到",
+   "official": true,
+   "adapts": "jichun29/chinaUnicom.py",
+   "installs": 0,
+   "updated": "2026-12-08",
+   "minAppVersion": "1.0.29",
+   "versions": [
+    {
+     "version": "1.0.0",
+     "url": "dist/unicom-1.0.0.zip.b64",
+     "sha256": "088ecdf34a6f1c9f27ce991547eb27c2ad462bce116b89e270ab51d79395ebf7",
+     "size": 15775,
+     "encoding": "base64",
+     "minAppVersion": "1.0.29",
+     "changelog": "首个版本：按联通日志「当前积分/今日已赚/阅读红包/拾光豆」解析。"
+    }
+   ]
+  },
+  {
+   "id": "eleme",
+   "name": "饿了么 · 幸运星",
+   "summary": "幸运星余额与本轮新增，附签到/风控状态。",
+   "description": "读取「饿了管家 · 幸运星任务」（eleme/幸运星任务.py）日志：按账号显示幸运星余额、本轮新增星数；脚本自己打印的「签到已静默/需手动」等状态照抄展示。多账号按脱敏备注分行，不显示完整手机号。",
+   "author": "无名氏",
+   "icon": "饿",
+   "category": "签到",
+   "official": true,
+   "adapts": "eleme/幸运星任务.py",
+   "installs": 0,
+   "updated": "2026-12-08",
+   "minAppVersion": "1.0.29",
+   "versions": [
+    {
+     "version": "1.0.0",
+     "url": "dist/eleme-1.0.0.zip.b64",
+     "sha256": "6967a84c59d12ebad1f8e1d00c5d9d2ea99c884508701406ec1201f09e246dc9",
+     "size": 17870,
+     "encoding": "base64",
+     "minAppVersion": "1.0.29",
+     "changelog": "首个版本：按幸运星日志「现有幸运星/本轮 +N」解析，附签到状态。"
+    }
+   ]
+  },
+  {
+   "id": "zeeho",
+   "name": "极核 ZEEHO",
+   "summary": "签到状态、今日积分、当前积分与连续签到天数。",
+   "description": "读取「极核ZEEHO签到」（jichun29/zeeho_checkin.py）任务日志：签到结果、今日获取积分、当前积分、连续签到天数与盲盒/动态任务结果。数字全部来自脚本当次运行的打印。",
+   "author": "无名氏",
+   "icon": "极",
+   "category": "签到",
+   "official": true,
+   "adapts": "jichun29/zeeho_checkin.py",
+   "installs": 0,
+   "updated": "2026-12-08",
+   "minAppVersion": "1.0.29",
+   "versions": [
+    {
+     "version": "1.0.0",
+     "url": "dist/zeeho-1.0.0.zip.b64",
+     "sha256": "707d1bb170bfd5ec99bbff09db97de18b491504cd3a5f139d10c8d2d5753fbce",
+     "size": 6192,
+     "encoding": "base64",
+     "minAppVersion": "1.0.29",
+     "changelog": "首个版本：按极核日志「签到任务/今日获取积分/当前积分/连续签到」解析。"
     }
    ]
   }

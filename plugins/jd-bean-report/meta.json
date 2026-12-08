@@ -1,0 +1,15 @@
+{
+  "id": "jd-bean-report",
+  "name": "京东日报",
+  "summary": "按账号看京豆/红包/水滴的当日与本月累计（收益统计日报）。",
+  "description": "读取「收益统计」任务（addasx233_JDOOOK_main/jd_sytj.py，京豆日报脚本 jd_daily_bean_report.py 同源数据）日志里每个账号的日报块：当日京豆、本月累计京豆、红包与水滴。日报块按账号一格，不做金额硬凑，没有数据的账号显示「—」。",
+  "author": "无名氏",
+  "icon": "京",
+  "category": "日报",
+  "official": true,
+  "adapts": "addasx233_JDOOOK_main/jd_sytj.py",
+  "changelogs": {
+    "1.0.0": "首个版本：按收益统计日报块解析当日/本月京豆、红包、水滴。"
+  },
+  "updated": "2026-12-08"
+}

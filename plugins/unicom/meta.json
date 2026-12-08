@@ -1,0 +1,15 @@
+{
+  "id": "unicom",
+  "name": "中国联通",
+  "summary": "积分余额、今日已赚、阅读红包与拾光豆一览。",
+  "description": "读取联通一体化挂机脚本任务日志（chinaUnicom 家族，本次对接 jcmerge 版日志）：按账号显示当前积分、今日已赚、阅读红包余额与王卡拾光豆。取当天最后一次运行的数值，不跨天累加。",
+  "author": "无名氏",
+  "icon": "联",
+  "category": "签到",
+  "official": true,
+  "adapts": "jichun29/chinaUnicom.py",
+  "changelogs": {
+    "1.0.0": "首个版本：按联通日志「当前积分/今日已赚/阅读红包/拾光豆」解析。"
+  },
+  "updated": "2026-12-08"
+}

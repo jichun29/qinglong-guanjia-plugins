@@ -1,0 +1,15 @@
+{
+  "id": "mmy",
+  "name": "面米油百科",
+  "summary": "金币余额、现金余额与本次刷量一览（多账号）。",
+  "description": "读取「米面油百科 · 收益助手」（xigua/mmy_earnings.js）任务日志，按账号显示金币余额、现金余额与本次刷广告条数/新增金币。脚本未部署到当前面板时面板会显示「没有找到历史日志」并给出补数据步骤，不显示 0 冒充成功。",
+  "author": "无名氏",
+  "icon": "米",
+  "category": "看广告",
+  "official": true,
+  "adapts": "xigua/mmy_earnings.js",
+  "changelogs": {
+    "1.0.0": "首个版本：按 mmy_earnings.js 真实日志字段解析（金币/现金/本次刷量）。"
+  },
+  "updated": "2026-12-08"
+}

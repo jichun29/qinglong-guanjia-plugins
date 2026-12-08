@@ -1,0 +1,81 @@
+{
+  "id": "eleme",
+  "name": "饿了么 · 幸运星",
+  "version": "1.0.0",
+  "minAppVersion": "1.0.29",
+  "description": "读取饿了管家幸运星任务日志：幸运星余额、本轮新增、签到与风控状态。",
+  "author": "无名氏",
+  "icon": "饿",
+  "category": "签到",
+  "entry": "view/index.html",
+  "changelog": "首个版本：按幸运星日志「现有幸运星/本轮 +N」解析，附签到状态。",
+  "dataProvider": {
+    "provider": "task-log-fields",
+    "script": "eleme/幸运星任务.py",
+    "timezone": "Asia/Shanghai",
+    "blockStart": "【([^】]+)】💰 现有幸运星：",
+    "fields": {
+      "star_before": {
+        "rx": "💰 幸运星 (\\d+) →",
+        "type": "int"
+      },
+      "star_after": {
+        "rx": "💰 幸运星 ?(?:\\d+ → |余额：)(\\d+)",
+        "type": "int"
+      },
+      "gain": {
+        "rx": "(?:本轮 \\+|资产:今日 \\+)(\\d+)",
+        "type": "int"
+      },
+      "sign": {
+        "rx": "(签到已静默[^\\n]*|📅 签到\\[[^\\]]*\\][^\\n]*)",
+        "type": "text"
+      }
+    },
+    "columns": [
+      {
+        "key": "name",
+        "label": "账号"
+      },
+      {
+        "key": "star_after",
+        "label": "幸运星"
+      },
+      {
+        "key": "gain",
+        "label": "本轮"
+      },
+      {
+        "key": "sign",
+        "label": "签到"
+      }
+    ],
+    "metrics": [
+      {
+        "key": "star_sum",
+        "label": "幸运星合计",
+        "field": "star_after",
+        "agg": "sum",
+        "unit": "星"
+      },
+      {
+        "key": "gain_sum",
+        "label": "本轮新增",
+        "field": "gain",
+        "agg": "sum",
+        "unit": "星"
+      },
+      {
+        "key": "accounts",
+        "label": "账号数",
+        "agg": "count",
+        "unit": "个"
+      }
+    ],
+    "emptyReason": [
+      {
+        "rx": "(没有读到账号[^\\n]*)"
+      }
+    ]
+  }
+}
