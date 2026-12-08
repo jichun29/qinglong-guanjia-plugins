@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-08 10:00",
+ "updated": "2026-12-08 10:40",
  "plugins": [
   {
    "id": "xijiu",
@@ -16,6 +16,15 @@
    "updated": "2026-12-08",
    "minAppVersion": "1.0.23",
    "versions": [
+    {
+     "version": "1.0.3",
+     "url": "dist/xijiu-1.0.3.zip.b64",
+     "sha256": "bd94c86471e0209a63cdc720728e5da9b338badf9a727b74828debf63321469e",
+     "size": 4877,
+     "encoding": "base64",
+     "minAppVersion": "1.0.23",
+     "changelog": "图标重绘：字形放大到铺满图标块（原留白过大，卡内显得偏小）。"
+    },
     {
      "version": "1.0.2",
      "url": "dist/xijiu-1.0.2.zip.b64",
@@ -59,6 +68,15 @@
    "updated": "2026-12-08",
    "minAppVersion": "1.0.29",
    "versions": [
+    {
+     "version": "1.0.4",
+     "url": "dist/maopu-1.0.4.zip.b64",
+     "sha256": "3302fdb4c0b46116c40ea52599222235ef587f50d09d5a240956ce4bc3cfc109",
+     "size": 4713,
+     "encoding": "base64",
+     "minAppVersion": "1.0.29",
+     "changelog": "图标重绘：字形放大到铺满图标块（原留白过大，卡内显得偏小）。"
+    },
     {
      "version": "1.0.3",
      "url": "dist/maopu-1.0.3.zip.b64",
@@ -112,6 +130,15 @@
    "minAppVersion": "1.0.29",
    "versions": [
     {
+     "version": "1.0.4",
+     "url": "dist/jinyoujia-1.0.4.zip.b64",
+     "sha256": "e9dbde06b989d90569a92628b2b204d56cdaf3409332dbe921b21afc1161633e",
+     "size": 4599,
+     "encoding": "base64",
+     "minAppVersion": "1.0.29",
+     "changelog": "图标重绘：字形放大到铺满图标块（原留白过大，卡内显得偏小）。"
+    },
+    {
      "version": "1.0.3",
      "url": "dist/jinyoujia-1.0.3.zip.b64",
      "sha256": "1934685d40fe50e44fbe6f0c8587f562ee1e845f36f72c31956cfedceb04853a",
@@ -164,6 +191,15 @@
    "minAppVersion": "1.0.29",
    "versions": [
     {
+     "version": "1.0.4",
+     "url": "dist/sf-express-1.0.4.zip.b64",
+     "sha256": "d8045c117cfbd49b8c64f5c6e7e5e6b5f91f402f796c73ac785818f5cfe0b154",
+     "size": 258128,
+     "encoding": "base64",
+     "minAppVersion": "1.0.29",
+     "changelog": "图标裁掉四周留白（原 1024 画布里 logo 只占 68%），并修正 favicon 的 MIME 类型。"
+    },
+    {
      "version": "1.0.3",
      "url": "dist/sf-express-1.0.3.zip.b64",
      "sha256": "357a6a83e9bfda508d4f19373a5f1c5a008192aede3f9a773e066a3d14d02b33",
@@ -215,6 +251,15 @@
    "updated": "2026-12-08",
    "minAppVersion": "1.0.29",
    "versions": [
+    {
+     "version": "1.0.4",
+     "url": "dist/qiehuang-1.0.4.zip.b64",
+     "sha256": "b3d50f175e68b19096a85777bbcb931745eda296cfc45cd666f6ecdc321ff87d",
+     "size": 3831,
+     "encoding": "base64",
+     "minAppVersion": "1.0.29",
+     "changelog": "图标重绘：字形放大到铺满图标块（原留白过大，卡内显得偏小）。"
+    },
     {
      "version": "1.0.3",
      "url": "dist/qiehuang-1.0.3.zip.b64",
