@@ -1,0 +1,116 @@
+{
+  "id": "jd-bean-report",
+  "name": "京东日报",
+  "version": "1.0.6",
+  "minAppVersion": "1.0.29",
+  "description": "读取「收益统计」日报日志：每个京东账号一行（显示脚本缓存里的真实昵称），本月累计 / 今日新增 / 红包，附 🥔🧧💧🟢 明细。",
+  "author": "无名氏",
+  "icon": "京",
+  "category": "日报",
+  "entry": "view/index.html",
+  "changelog": "账号名从 pt_pin 编码改为脚本缓存 cache/accounts/<pin>.json 里的真实昵称，没有昵称的显示可回溯短标识。",
+  "dataProvider": {
+    "provider": "task-log-fields",
+    "script": "addasx233_JDOOOK_main/jd_sytj.py",
+    "timezone": "Asia/Shanghai",
+    "blockStart": "^======== 账号 (\\S+) ========",
+    "fields": {
+      "day_beans": {
+        "rx": "^\\d{2}\\.\\d{2}\\s+🥔x(\\d+)",
+        "type": "int"
+      },
+      "month_beans": {
+        "rx": "^20\\d\\d\\.\\d{2}\\s+🥔x(\\d+)",
+        "type": "int"
+      },
+      "month_red": {
+        "rx": "^20\\d\\d\\.\\d{2}\\s+.*🧧x(\\d+)",
+        "type": "int"
+      },
+      "month_water": {
+        "rx": "^20\\d\\d\\.\\d{2}\\s+.*💧x(\\d+)",
+        "type": "int"
+      },
+      "status": {
+        "rx": "^20\\d\\d\\.\\d{2}\\s+(🥔x\\d+.*)$",
+        "type": "text"
+      },
+      "day_line": {
+        "rx": "^(\\d{2}\\.\\d{2}\\s+🥔x\\d+)",
+        "type": "text"
+      }
+    },
+    "columns": [
+      {
+        "key": "name",
+        "label": "账号"
+      },
+      {
+        "key": "month_beans",
+        "label": "本月累计"
+      },
+      {
+        "key": "gain",
+        "label": "今日新增"
+      },
+      {
+        "key": "day_line",
+        "label": "单日行(日志)"
+      }
+    ],
+    "metrics": [
+      {
+        "key": "month_beans_sum",
+        "label": "本月京豆合计",
+        "field": "month_beans",
+        "agg": "sum",
+        "unit": "豆",
+        "hint": "各账号相加"
+      },
+      {
+        "key": "gain_sum",
+        "label": "今日新增",
+        "field": "gain",
+        "agg": "sum",
+        "unit": "豆"
+      },
+      {
+        "key": "accounts",
+        "label": "账号数",
+        "agg": "count",
+        "unit": "个"
+      }
+    ],
+    "emptyReason": [
+      {
+        "rx": "(请配置环境变量 JD_COOKIE[^\\n]*)"
+      }
+    ],
+    "blockStop": "^=+\\s*全部账号\\s*=+$",
+    "todayGain": {
+      "field": "month_beans",
+      "key": "gain"
+    },
+    "nickFiles": [
+      {
+        "glob": "scripts/addasx233_JDOOOK_main/cache/accounts/*.json",
+        "key": "nickname"
+      }
+    ]
+  },
+  "accountFields": [
+    "name",
+    "raw"
+  ],
+  "nicknameFields": [
+    "nickname",
+    "remark"
+  ],
+  "maskFields": [
+    "phone",
+    "email",
+    "openid",
+    "wxid",
+    "alias"
+  ]
+}

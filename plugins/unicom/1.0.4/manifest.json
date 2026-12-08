@@ -1,0 +1,97 @@
+{
+  "id": "unicom",
+  "name": "中国联通",
+  "version": "1.0.4",
+  "minAppVersion": "1.0.29",
+  "description": "读取中国联通日常任务（jichun29/chinaUnicom.py）日志：账号显示日志头里的脱敏手机号（132****9381），给出当前积分、今日新增与阅读红包。",
+  "author": "无名氏",
+  "icon": "联",
+  "category": "签到",
+  "entry": "view/index.html",
+  "changelog": "数据源从已停用的 chinaUnicom_jcmerge.py 换成每天在跑的 chinaUnicom.py；账号名取日志头里的脱敏手机号，不再显示环境变量值前 4 位。",
+  "dataProvider": {
+    "provider": "task-log-fields",
+    "script": "jichun29/chinaUnicom.py",
+    "timezone": "Asia/Shanghai",
+    "blockStart": "^-{5,}\\s*账号\\[(\\d+)\\]\\[([0-9*]+)\\]\\s*-{5,}$",
+    "fields": {
+      "points": {
+        "rx": "当前积分：(\\d+)",
+        "type": "int"
+      },
+      "red": {
+        "rx": "资产-阅读红包\\] 余额: ([\\d.]+)元",
+        "type": "float"
+      },
+      "beans": {
+        "rx": "拾光豆 (\\d+)",
+        "type": "int"
+      }
+    },
+    "columns": [
+      {
+        "key": "name",
+        "label": "账号"
+      },
+      {
+        "key": "points",
+        "label": "当前积分"
+      },
+      {
+        "key": "gain",
+        "label": "今日新增"
+      },
+      {
+        "key": "red",
+        "label": "阅读红包(元)"
+      }
+    ],
+    "metrics": [
+      {
+        "key": "points_sum",
+        "label": "积分合计",
+        "field": "points",
+        "agg": "sum",
+        "unit": "分"
+      },
+      {
+        "key": "gain_sum",
+        "label": "今日新增",
+        "field": "gain",
+        "agg": "sum",
+        "unit": "分"
+      },
+      {
+        "key": "accounts",
+        "label": "账号数",
+        "agg": "count",
+        "unit": "个"
+      }
+    ],
+    "emptyReason": [
+      {
+        "rx": "(未在环境变量 chinaUnicomCookie 中找到配置[^\\n]*)"
+      }
+    ],
+    "todayGain": {
+      "field": "points",
+      "key": "gain"
+    },
+    "blockNameGroup": 2
+  },
+  "accountFields": [
+    "name",
+    "raw"
+  ],
+  "nicknameFields": [
+    "nickname",
+    "remark"
+  ],
+  "maskFields": [
+    "phone",
+    "email",
+    "openid",
+    "wxid",
+    "alias"
+  ]
+}

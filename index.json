@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-08 13:07",
+ "updated": "2026-12-08 10:55",
  "plugins": [
   {
    "id": "xijiu",
@@ -84,7 +84,7 @@
   {
    "id": "maopu",
    "name": "毛铺草本荟",
-   "summary": "多账号积分与签到状态一览，含本次新增积分；无有效数据的账号自动隐藏。",
+   "summary": "多账号积分与今日新增一览；无有效数据的账号自动隐藏并给出原因。",
    "description": "读取「毛铺草本荟签到」任务日志，按账号汇总今日总积分、本次新增积分与签到状态。一天多次运行按账号取最新一次（不重复累加）。",
    "author": "无名氏",
    "icon": "毛",
@@ -96,9 +96,18 @@
    "minAppVersion": "1.0.38",
    "versions": [
     {
+     "version": "1.0.10",
+     "url": "dist/maopu-1.0.10.zip.b64",
+     "sha256": "1eae0e157b468b286c90384511552124d0475ee5297dadb21bcf7dc1828ad2ed",
+     "size": 5838,
+     "encoding": "base64",
+     "minAppVersion": "1.0.38",
+     "changelog": "今日新增改为按当日基线做差（脚本的「本次 +N」只是单次运行增量）。"
+    },
+    {
      "version": "1.0.9",
      "url": "dist/maopu-1.0.9.zip.b64",
-     "sha256": "ffb4ca65c831c9c14e1919eb72c14c32e8bb6c30fbd5d45205841ce68c086013",
+     "sha256": "b2a443a246afcba59fcb0df9f578035257ca25f68532d0008d8c21af40871ede",
      "size": 5743,
      "encoding": "base64",
      "minAppVersion": "1.0.38",
@@ -107,7 +116,7 @@
     {
      "version": "1.0.8",
      "url": "dist/maopu-1.0.8.zip.b64",
-     "sha256": "3c8642457ac10a73c9827ee83057e085dd569a8f026ea3eaa23da9ce95c29c8d",
+     "sha256": "4158898d834b9c638237c94540e976625bfe5667427c5f38eb8f15ef3aedaae4",
      "size": 5864,
      "encoding": "base64",
      "minAppVersion": "1.0.38",
@@ -116,7 +125,7 @@
     {
      "version": "1.0.7",
      "url": "dist/maopu-1.0.7.zip.b64",
-     "sha256": "226a5edbb1f0a40ed294d925d98e823e3a6087bb5c5c6d772656e3be9ce5f95f",
+     "sha256": "1edb6118b27e1b1da58bf8cfaa965b1cd46830a67a549322635f9068baa2bbf6",
      "size": 5119,
      "encoding": "base64",
      "minAppVersion": "1.0.38",
@@ -125,7 +134,7 @@
     {
      "version": "1.0.6",
      "url": "dist/maopu-1.0.6.zip.b64",
-     "sha256": "983c5010dab318cf67e383921aecae0172561137d13a095d6776db5751a36b03",
+     "sha256": "ef7b43bc4a17b7da246515bf542aa10a8183d51130cc99b611f3984468d1c72e",
      "size": 5253,
      "encoding": "base64",
      "minAppVersion": "1.0.38",
@@ -134,7 +143,7 @@
     {
      "version": "1.0.5",
      "url": "dist/maopu-1.0.5.zip.b64",
-     "sha256": "25ca7f66687463ea48292a4d9a7c773200db0f9ab966030e3ae85e0a87d03774",
+     "sha256": "84479ab98b49c56903dbab6043dc5abe98912f3a2450e44af64e9e1424ac8d3b",
      "size": 4712,
      "encoding": "base64",
      "minAppVersion": "1.0.38",
@@ -143,7 +152,7 @@
     {
      "version": "1.0.4",
      "url": "dist/maopu-1.0.4.zip.b64",
-     "sha256": "2fb985859259e75d648fc32a5b013201f281880616d45854d647e86b002e7103",
+     "sha256": "1c0c7fb05aab82337e106708eb5295ce7ed09688a92502deff88d5e77a09dde1",
      "size": 4713,
      "encoding": "base64",
      "minAppVersion": "1.0.38",
@@ -152,7 +161,7 @@
     {
      "version": "1.0.3",
      "url": "dist/maopu-1.0.3.zip.b64",
-     "sha256": "1705b9a4b122a39b75add6c9cc03a30b1ec1b15a92a9f4c2e25c01f9b8eb637f",
+     "sha256": "6057ec22b77d6649fb26953622d8dd10965d2eb03143866f8bb07fa3aabe9487",
      "size": 4751,
      "encoding": "base64",
      "minAppVersion": "1.0.38",
@@ -161,7 +170,7 @@
     {
      "version": "1.0.2",
      "url": "dist/maopu-1.0.2.zip.b64",
-     "sha256": "a38041386052d3287fbac6594620650343cacf4e728e61bc950aa844aa1c3fc2",
+     "sha256": "ee52bd616525984de1a2dc779929c64c6772d238849fc32f60c18af2aa84f647",
      "size": 4302,
      "encoding": "base64",
      "minAppVersion": "1.0.38",
@@ -170,7 +179,7 @@
     {
      "version": "1.0.1",
      "url": "dist/maopu-1.0.1.zip.b64",
-     "sha256": "c3df7a89a0b7a73ab5613de7879ca4e91781613382380eb32b6d99be51b725ef",
+     "sha256": "73cb17cc6453736a351579cab3d3ba78a29bd48492ac30394689eb739dda86f0",
      "size": 4099,
      "encoding": "base64",
      "minAppVersion": "1.0.38",
@@ -179,7 +188,7 @@
     {
      "version": "1.0.0",
      "url": "dist/maopu-1.0.0.zip.b64",
-     "sha256": "1078a11ae2e09a5086dd4c1a4054a1ec13b853a7a1ebabdb9bf4528e22e7ead4",
+     "sha256": "573f5793a42872e3da5cd44bdb400ddbe79ee6515346c4c041d8a37eaea83487",
      "size": 4177,
      "encoding": "base64",
      "minAppVersion": "1.0.38",
@@ -189,8 +198,8 @@
   },
   {
    "id": "jinyoujia",
-   "name": "劲友家 · 我的礼品",
-   "summary": "实物 / 红包条数与临期提醒，按账号统计。",
+   "name": "劲友家 · 养生季",
+   "summary": "每账号当前劲友家积分与今日新增（数据取「2026养生季」任务，真正产收益的那条）。",
    "description": "读取「劲友家·我的礼品」任务日志，按账号汇总实物与红包条数、本次新增与临期数量。只展示日志里真实存在的字段。",
    "author": "无名氏",
    "icon": "劲",
@@ -202,9 +211,18 @@
    "minAppVersion": "1.0.29",
    "versions": [
     {
+     "version": "1.0.9",
+     "url": "dist/jinyoujia-1.0.9.zip.b64",
+     "sha256": "d0c81219418740ab74654d94b8f80395842e8259b444221a3dbd850a885e5bca",
+     "size": 5821,
+     "encoding": "base64",
+     "minAppVersion": "1.0.29",
+     "changelog": "换成真正产收益的养生季脚本：余额取账号块最后一次打印的当前积分，今日新增按当日基线做差。"
+    },
+    {
      "version": "1.0.8",
      "url": "dist/jinyoujia-1.0.8.zip.b64",
-     "sha256": "ab184d0fae63a8c42e4d52a81e7de29dafb4b0804f2739ea4ffc2c8e2c3b1a02",
+     "sha256": "d595889db5d94935d97d9f489c6ae690bb979f72c76a6a7710ffc35f80953090",
      "size": 5349,
      "encoding": "base64",
      "minAppVersion": "1.0.29",
@@ -213,7 +231,7 @@
     {
      "version": "1.0.7",
      "url": "dist/jinyoujia-1.0.7.zip.b64",
-     "sha256": "c7b13081a8506b4562d83fcc552c7e371e9ba4fcd637f41dfd259e45c3d3959d",
+     "sha256": "ba63f4bf5e7a498fc208c3bace7086d1a17209d7fb73d25aaa7befcaa86c8ad3",
      "size": 5487,
      "encoding": "base64",
      "minAppVersion": "1.0.29",
@@ -222,7 +240,7 @@
     {
      "version": "1.0.6",
      "url": "dist/jinyoujia-1.0.6.zip.b64",
-     "sha256": "4d271462e6d99d22a221406fcf63fb35b5146e818a3814c3b56437f717feb5f0",
+     "sha256": "12b69c426a065c0eb7f113f8a8cfefdc04fd104d018a28fc10168646369a388f",
      "size": 4717,
      "encoding": "base64",
      "minAppVersion": "1.0.29",
@@ -231,7 +249,7 @@
     {
      "version": "1.0.5",
      "url": "dist/jinyoujia-1.0.5.zip.b64",
-     "sha256": "0e842a8c6acfdcb49dafd6c398cbf24b110b91c15b70b8484450e8ebde6b4f1c",
+     "sha256": "14f8af6207a8dec688a5c5e0acb2601417ad9f0824f67c0c0d460561d392d1b1",
      "size": 4591,
      "encoding": "base64",
      "minAppVersion": "1.0.29",
@@ -240,7 +258,7 @@
     {
      "version": "1.0.4",
      "url": "dist/jinyoujia-1.0.4.zip.b64",
-     "sha256": "7af042cfacd02359683cf75eff4526e158c540971169adf80f149be630f7a03b",
+     "sha256": "ff6f70b7a72c0a7c4ea9fe1c5cf377137250a76400c597a9d8f166363348f0d1",
      "size": 4599,
      "encoding": "base64",
      "minAppVersion": "1.0.29",
@@ -249,7 +267,7 @@
     {
      "version": "1.0.3",
      "url": "dist/jinyoujia-1.0.3.zip.b64",
-     "sha256": "630f089cddb45a4f08ecbf715fabf1cfe48a2dca64ef1401a27d2704edeebfa6",
+     "sha256": "464e758f9127754000024c3d7657edfb77f2b9a9c2000a48863a444989ecb320",
      "size": 4604,
      "encoding": "base64",
      "minAppVersion": "1.0.29",
@@ -258,7 +276,7 @@
     {
      "version": "1.0.2",
      "url": "dist/jinyoujia-1.0.2.zip.b64",
-     "sha256": "077c14d3b81fcceca32c0037ea34ab9027301f273b0106064de4db9dd4d512d3",
+     "sha256": "53d73536855787a28072ca9aaf719e827bd33c8a2091a2b9f16a282e5f1cd1cf",
      "size": 4141,
      "encoding": "base64",
      "minAppVersion": "1.0.29",
@@ -267,7 +285,7 @@
     {
      "version": "1.0.1",
      "url": "dist/jinyoujia-1.0.1.zip.b64",
-     "sha256": "b4acce875f3d700f285b38d9ad30b3b81f69e3f1935210021bd56a8950e20b68",
+     "sha256": "a97673dde4cf9219ac4d047c04d8c9deb37e62fe000f12d858f2416afd318c4d",
      "size": 4114,
      "encoding": "base64",
      "minAppVersion": "1.0.29",
@@ -276,7 +294,7 @@
     {
      "version": "1.0.0",
      "url": "dist/jinyoujia-1.0.0.zip.b64",
-     "sha256": "621594b787a95c2938811b2c367be6cd9bb6475e843ec076d7c9fd8d50c7b4fe",
+     "sha256": "eec2b9b7f77b0ec91dc449aa74f6aa8f81b57501e1e4a54e33b17a4dd06b84c5",
      "size": 4181,
      "encoding": "base64",
      "minAppVersion": "1.0.29",
@@ -508,7 +526,7 @@
   {
    "id": "mmy",
    "name": "面米油百科",
-   "summary": "金币余额、现金余额与本次刷量一览（多账号）。",
+   "summary": "金币余额、今日新增与现金余额（多账号）。",
    "description": "读取「米面油百科 · 收益助手」（xigua/mmy_earnings.js）任务日志，按账号显示金币余额、现金余额与本次刷广告条数/新增金币。脚本未部署到当前面板时面板会显示「没有找到历史日志」并给出补数据步骤，不显示 0 冒充成功。",
    "author": "无名氏",
    "icon": "米",
@@ -520,9 +538,18 @@
    "minAppVersion": "1.0.29",
    "versions": [
     {
+     "version": "1.0.9",
+     "url": "dist/mmy-1.0.9.zip.b64",
+     "sha256": "0f945d136907875ead2dc3214ffee0070f9556b479d5e28675acd58795e315a7",
+     "size": 34551,
+     "encoding": "base64",
+     "minAppVersion": "1.0.29",
+     "changelog": "修掉幽灵账号：同一个号被脚本用不同称呼打印时按真实昵称合并成一行。"
+    },
+    {
      "version": "1.0.8",
      "url": "dist/mmy-1.0.8.zip.b64",
-     "sha256": "2d1b2d7ac419ecef9413fbf920ff05d6ae4c05ae9df9478f5e109c080d6879d8",
+     "sha256": "c70d90b230e39a5757fa0ad0cd8ddf87035df8af5cede16135a1c1ad04033cf1",
      "size": 34357,
      "encoding": "base64",
      "minAppVersion": "1.0.29",
@@ -531,7 +558,7 @@
     {
      "version": "1.0.7",
      "url": "dist/mmy-1.0.7.zip.b64",
-     "sha256": "6784ac74ee8e741e9c40bcfaa7ad3c69bf7cb78453b22221c18ce8913456e7bd",
+     "sha256": "78808ccac9dd102b3c3e3046a87c8cb27f31faf18b7519f70ba0bf0376033ca9",
      "size": 36878,
      "encoding": "base64",
      "minAppVersion": "1.0.29",
@@ -540,7 +567,7 @@
     {
      "version": "1.0.6",
      "url": "dist/mmy-1.0.6.zip.b64",
-     "sha256": "10f932ab166d8bc3643e9c794b4ccc57925cbb8e91dcd0035126bf3e281f5be9",
+     "sha256": "ba93686d16cc41d31558ac86a90ed34bd4a9a2c27b76bf2ff7d126d1c1951445",
      "size": 36964,
      "encoding": "base64",
      "minAppVersion": "1.0.29",
@@ -549,7 +576,7 @@
     {
      "version": "1.0.5",
      "url": "dist/mmy-1.0.5.zip.b64",
-     "sha256": "3e346cfff75bd77b006bfa86e848739b90cbc7ecfe8594f432219fc6cdb91bcb",
+     "sha256": "3413573e22bca72f9ee8d8ccffd63f93f17035b099523d9481bdbe2686999646",
      "size": 36202,
      "encoding": "base64",
      "minAppVersion": "1.0.29",
@@ -558,7 +585,7 @@
     {
      "version": "1.0.4",
      "url": "dist/mmy-1.0.4.zip.b64",
-     "sha256": "4f14d28239c2634f86cc21682cf7b86907b9a9a137fba93f400757a5707f7e87",
+     "sha256": "a103ed52fc335e9cf1930d2c269b7cb1371cfc679908b948ddd7899d05529765",
      "size": 36145,
      "encoding": "base64",
      "minAppVersion": "1.0.29",
@@ -567,7 +594,7 @@
     {
      "version": "1.0.3",
      "url": "dist/mmy-1.0.3.zip.b64",
-     "sha256": "e1ab7cb218a9e816454d57bd28c86184876e7fc37de222138417c4b11ca3651d",
+     "sha256": "81ff2202609bda3e063c237a8019ab00e40c70f7fd04dd102329f837a93d7035",
      "size": 36111,
      "encoding": "base64",
      "minAppVersion": "1.0.29",
@@ -576,7 +603,7 @@
     {
      "version": "1.0.2",
      "url": "dist/mmy-1.0.2.zip.b64",
-     "sha256": "1f1b35b168bb61ba410134fa4b6890bc0fd8cdd9f1468fb5275135fc9796eeff",
+     "sha256": "ed1ead3950b91386db085292d332329c4deade2d052e2df60685fba3a94796e6",
      "size": 36164,
      "encoding": "base64",
      "minAppVersion": "1.0.29",
@@ -585,7 +612,7 @@
     {
      "version": "1.0.1",
      "url": "dist/mmy-1.0.1.zip.b64",
-     "sha256": "94e3872186e5667c1809f35f38659bebfe74620e8e3dc4cb3a4aeff904684cd4",
+     "sha256": "d4fef3257f5867d42b276627644d3acbe7e7d33523e4906c02fc933a5b406e60",
      "size": 36111,
      "encoding": "base64",
      "minAppVersion": "1.0.29",
@@ -594,7 +621,7 @@
     {
      "version": "1.0.0",
      "url": "dist/mmy-1.0.0.zip.b64",
-     "sha256": "15d6e6641f2f04f421066530d2bd89769fffc3316d55d86945eaae11dd813f1f",
+     "sha256": "34c3b0a272040c0bd8d858e52ab7252418cd057eb2a4375d3d65313ac71a35e5",
      "size": 36042,
      "encoding": "base64",
      "minAppVersion": "1.0.29",
@@ -605,7 +632,7 @@
   {
    "id": "jd-bean-report",
    "name": "京东日报",
-   "summary": "按账号看京豆/红包/水滴的当日与本月累计（收益统计日报）。",
+   "summary": "按账号看京豆/红包/水滴的当日与本月累计（账号显示脚本缓存的真实昵称）。",
    "description": "读取「收益统计」任务（addasx233_JDOOOK_main/jd_sytj.py，京豆日报脚本 jd_daily_bean_report.py 同源数据）日志里每个账号的日报块：当日京豆、本月累计京豆、红包与水滴。日报块按账号一格，不做金额硬凑，没有数据的账号显示「—」。",
    "author": "无名氏",
    "icon": "京",
@@ -617,9 +644,18 @@
    "minAppVersion": "1.0.29",
    "versions": [
     {
+     "version": "1.0.6",
+     "url": "dist/jd-bean-report-1.0.6.zip.b64",
+     "sha256": "55007b7f7e668d6335a02f7b359024aab90f03bbe8540bff8df66430c2edb0e1",
+     "size": 22903,
+     "encoding": "base64",
+     "minAppVersion": "1.0.29",
+     "changelog": "账号名改为脚本缓存里的真实昵称，没有昵称的用可回溯短标识。"
+    },
+    {
      "version": "1.0.5",
      "url": "dist/jd-bean-report-1.0.5.zip.b64",
-     "sha256": "8fe2d2cd07c67a6c4528a60d8488f3d34e6fea5f640c58c4b67ad775f6cffa41",
+     "sha256": "ea569637a1d88b21d6e68e649464fc776ddee125a34990201ab694ac7362f168",
      "size": 22775,
      "encoding": "base64",
      "minAppVersion": "1.0.29",
@@ -628,7 +664,7 @@
     {
      "version": "1.0.4",
      "url": "dist/jd-bean-report-1.0.4.zip.b64",
-     "sha256": "d081716d9963354e185325fcd84f83278f8c55afcc64df2b80cc7d84081d23b7",
+     "sha256": "1a4aa923ea7f3086423c030b829e3f8552b606772f2e63959aec0cacd3c28e8f",
      "size": 22756,
      "encoding": "base64",
      "minAppVersion": "1.0.29",
@@ -637,7 +673,7 @@
     {
      "version": "1.0.3",
      "url": "dist/jd-bean-report-1.0.3.zip.b64",
-     "sha256": "929eb6f1268f843889bcd5630ed66822b7ef14730464d4f715b7127d6bd97109",
+     "sha256": "4f889d1fc22a0ef4d516388a7ecc4e829bfbf15dc4e37fc169ac289be05d1e8c",
      "size": 21982,
      "encoding": "base64",
      "minAppVersion": "1.0.29",
@@ -646,7 +682,7 @@
     {
      "version": "1.0.2",
      "url": "dist/jd-bean-report-1.0.2.zip.b64",
-     "sha256": "fe7c6bb32dced8b067bff563c3f640d51b0f007b62647255dbf7f018b8ec765f",
+     "sha256": "55b9ae52c24127c488d8385142513ba64f5cc71ddd4abe6df3dca4d3c12d73dc",
      "size": 21848,
      "encoding": "base64",
      "minAppVersion": "1.0.29",
@@ -655,7 +691,7 @@
     {
      "version": "1.0.1",
      "url": "dist/jd-bean-report-1.0.1.zip.b64",
-     "sha256": "ccc5731fb6af84175e89ddfaa5badd59c723fc93d57e1c9ddf6770822889f9b7",
+     "sha256": "074392d2236daa1519b3e717953052bd5b743d3dd83a5a068008bb9e5bed8491",
      "size": 21873,
      "encoding": "base64",
      "minAppVersion": "1.0.29",
@@ -664,7 +700,7 @@
     {
      "version": "1.0.0",
      "url": "dist/jd-bean-report-1.0.0.zip.b64",
-     "sha256": "8fbbaa62fab0c801e1be43e6040961b405360f4d4d0204e8c3dc9c2778c1e734",
+     "sha256": "3301dc07c5a3200cade453aa8f716111daa9a6d60b62e43c39120d0464714f3e",
      "size": 21799,
      "encoding": "base64",
      "minAppVersion": "1.0.29",
@@ -675,7 +711,7 @@
   {
    "id": "unicom",
    "name": "中国联通",
-   "summary": "积分余额、今日已赚、阅读红包与拾光豆一览。",
+   "summary": "当前积分、今日新增与阅读红包；账号显示脱敏手机号（132****9381）。",
    "description": "读取联通一体化挂机脚本任务日志（chinaUnicom 家族，本次对接 jcmerge 版日志）：按账号显示当前积分、今日已赚、阅读红包余额与王卡拾光豆。取当天最后一次运行的数值，不跨天累加。",
    "author": "无名氏",
    "icon": "联",
@@ -687,9 +723,18 @@
    "minAppVersion": "1.0.29",
    "versions": [
     {
+     "version": "1.0.4",
+     "url": "dist/unicom-1.0.4.zip.b64",
+     "sha256": "85a2dc714772131605d84e067344801c25b82db9bf0e1ee1f3a9de0e3118159e",
+     "size": 16847,
+     "encoding": "base64",
+     "minAppVersion": "1.0.29",
+     "changelog": "数据源换成每天在跑的 chinaUnicom.py；账号名取日志头里的脱敏手机号。"
+    },
+    {
      "version": "1.0.3",
      "url": "dist/unicom-1.0.3.zip.b64",
-     "sha256": "df7805497814bfbde437395ceda275c9238af2cca833bc9dc1051b3c5b198379",
+     "sha256": "9400a25618e9423a1c3ee1a4cd0dee4cc5ad1040f33d83ddee91ecb310ad4b93",
      "size": 16684,
      "encoding": "base64",
      "minAppVersion": "1.0.29",
@@ -698,7 +743,7 @@
     {
      "version": "1.0.2",
      "url": "dist/unicom-1.0.2.zip.b64",
-     "sha256": "726cd6d53c46822960d00d25c1da737c7ec6ac67829e22d2d5ef3d193179dfe3",
+     "sha256": "68e02b8e9296ea6bde15e5026649e60b581a9c6cf58f080886767e36d7fc2866",
      "size": 16682,
      "encoding": "base64",
      "minAppVersion": "1.0.29",
@@ -707,7 +752,7 @@
     {
      "version": "1.0.1",
      "url": "dist/unicom-1.0.1.zip.b64",
-     "sha256": "cdd685edfab95aef0990cf07f97f6ce4323adf171da05bdddca080d387ea9de1",
+     "sha256": "b068c1f0e694e4017cc983da10e77b649412729c78d11827d9f1700809bcd106",
      "size": 15920,
      "encoding": "base64",
      "minAppVersion": "1.0.29",
@@ -716,7 +761,7 @@
     {
      "version": "1.0.0",
      "url": "dist/unicom-1.0.0.zip.b64",
-     "sha256": "c4d5d6ef9947e61720132ce932ba0bba919c2cfd5193adaf2a81f305243b5691",
+     "sha256": "ba4b2fd04b1fa3c2486b844b8961bb38aed7419f9e0c3b984f3df8fa21231cdc",
      "size": 15775,
      "encoding": "base64",
      "minAppVersion": "1.0.29",
@@ -727,7 +772,7 @@
   {
    "id": "eleme",
    "name": "饿了么 · 幸运星",
-   "summary": "幸运星余额与本轮新增，附签到/风控状态。",
+   "summary": "幸运星余额 + 今日新增，账号显示淘宝真实昵称。",
    "description": "读取「饿了管家 · 幸运星任务」（eleme/幸运星任务.py）日志：按账号显示幸运星余额、本轮新增星数；脚本自己打印的「签到已静默/需手动」等状态照抄展示。多账号按脱敏备注分行，不显示完整手机号。",
    "author": "无名氏",
    "icon": "饿",
@@ -739,9 +784,18 @@
    "minAppVersion": "1.0.29",
    "versions": [
     {
+     "version": "1.0.4",
+     "url": "dist/eleme-1.0.4.zip.b64",
+     "sha256": "c98c217326d418f4dfbd2037a4f1e8c9b99e2f3eb5b02bacd19baf271032247b",
+     "size": 18842,
+     "encoding": "base64",
+     "minAppVersion": "1.0.29",
+     "changelog": "账号显示淘宝昵称（CK 的 tracknick），不再显示内部编号；金额改为先余额、后今日新增。"
+    },
+    {
      "version": "1.0.3",
      "url": "dist/eleme-1.0.3.zip.b64",
-     "sha256": "7b7d0ba1c3ee947d1ffef5c02ab904ee199e4eda30e4e9d748c569e79c6537b5",
+     "sha256": "a4b680f6702cc9d195bbaac4cbb1562ecf3d5231b3d7c98a6c1fcecdc48eba3c",
      "size": 18744,
      "encoding": "base64",
      "minAppVersion": "1.0.29",
@@ -750,7 +804,7 @@
     {
      "version": "1.0.2",
      "url": "dist/eleme-1.0.2.zip.b64",
-     "sha256": "2eeb58031e93d496423da0b3b04085426176446ba57ce5a148a259ca6a227f05",
+     "sha256": "14da62cb9bedb602d7f3fc451357030bbe1246aec69e2e2e56ae2c14e1b628b5",
      "size": 18787,
      "encoding": "base64",
      "minAppVersion": "1.0.29",
@@ -759,7 +813,7 @@
     {
      "version": "1.0.1",
      "url": "dist/eleme-1.0.1.zip.b64",
-     "sha256": "0744098e054cb88804c6fce74e52674e570c8620e23758851cb255d636ae38b5",
+     "sha256": "506bd222cdf0b5c26231fb190921d8b7f202263903ea39cce31cc326569bca41",
      "size": 18016,
      "encoding": "base64",
      "minAppVersion": "1.0.29",
@@ -768,7 +822,7 @@
     {
      "version": "1.0.0",
      "url": "dist/eleme-1.0.0.zip.b64",
-     "sha256": "505dc8d643cf76866ec2f49c6d79f796b15baa2aaf83dd7b4b6e4fdca54ef5ab",
+     "sha256": "7ea9f03fb374d298a0723c0763f2c5cb4191072e6bd7b61384c0889b72c2f300",
      "size": 17870,
      "encoding": "base64",
      "minAppVersion": "1.0.29",
@@ -779,7 +833,7 @@
   {
    "id": "zeeho",
    "name": "极核 ZEEHO",
-   "summary": "签到状态、今日积分、当前积分与连续签到天数。",
+   "summary": "当前积分（余额）+ 今日积分 + 连续签到天数。",
    "description": "读取「极核ZEEHO签到」（jichun29/zeeho_checkin.py）任务日志：签到结果、今日获取积分、当前积分、连续签到天数与盲盒/动态任务结果。数字全部来自脚本当次运行的打印。",
    "author": "无名氏",
    "icon": "极",
@@ -791,9 +845,18 @@
    "minAppVersion": "1.0.29",
    "versions": [
     {
+     "version": "1.0.5",
+     "url": "dist/zeeho-1.0.5.zip.b64",
+     "sha256": "b999c56d4c10b10e55071712deca50646816371e313a21512d4d6c329b90d983",
+     "size": 10372,
+     "encoding": "base64",
+     "minAppVersion": "1.0.29",
+     "changelog": "金额顺序改为先当前积分、后今日积分。"
+    },
+    {
      "version": "1.0.4",
      "url": "dist/zeeho-1.0.4.zip.b64",
-     "sha256": "2a11ee02675e90ce492c351951d962f5804918441b20509b76562883210e7701",
+     "sha256": "237a7f57d40f04de3f48a23560547ff106307b76f1f80faa19b0c4a810ca860c",
      "size": 10472,
      "encoding": "base64",
      "minAppVersion": "1.0.29",
@@ -802,7 +865,7 @@
     {
      "version": "1.0.3",
      "url": "dist/zeeho-1.0.3.zip.b64",
-     "sha256": "70a80b4d3aced8bf03379db89ae8c97709bea1587c54978c14b38fc168f0abae",
+     "sha256": "e49cc692408104719c9ea334b1bb956d141eb48bf74de8e678564a0d01f49bf6",
      "size": 7058,
      "encoding": "base64",
      "minAppVersion": "1.0.29",
@@ -811,7 +874,7 @@
     {
      "version": "1.0.2",
      "url": "dist/zeeho-1.0.2.zip.b64",
-     "sha256": "088083c815fd26bb62b36868a9ef2d527e0d5ecdfb53671f5d130367f2ba6d72",
+     "sha256": "af379a3089b23efb88c82ab4f776e9ec5c612fd73f60262a0231a42aba4a6ca1",
      "size": 7092,
      "encoding": "base64",
      "minAppVersion": "1.0.29",
@@ -820,7 +883,7 @@
     {
      "version": "1.0.1",
      "url": "dist/zeeho-1.0.1.zip.b64",
-     "sha256": "16e128bfddb3151de70a045f8d1fcd2ca30f512b6033cd21c06d04cea190d9d9",
+     "sha256": "9ced48023a71d2c6cacc57e56a5efe3c13cd94cd31a60e25900e766e2dbed64b",
      "size": 6334,
      "encoding": "base64",
      "minAppVersion": "1.0.29",
@@ -829,7 +892,7 @@
     {
      "version": "1.0.0",
      "url": "dist/zeeho-1.0.0.zip.b64",
-     "sha256": "33eb1cb45a3cb70bdee36c8eb6f9f72cd461f4c8ca0d3da7cfed637eb4ab1f66",
+     "sha256": "1e9af7278d50f6933fc6c3d5f19e4acd950fb149cac4489f821077af3da3ce76",
      "size": 6192,
      "encoding": "base64",
      "minAppVersion": "1.0.29",

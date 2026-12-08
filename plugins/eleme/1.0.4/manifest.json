@@ -1,0 +1,104 @@
+{
+  "id": "eleme",
+  "name": "饿了么 · 幸运星",
+  "version": "1.0.4",
+  "minAppVersion": "1.0.29",
+  "description": "读取饿了管家幸运星任务日志：账号显示淘宝真实昵称，先给幸运星余额、再给今日新增，附签到与风控状态。",
+  "author": "无名氏",
+  "icon": "饿",
+  "category": "签到",
+  "entry": "view/index.html",
+  "changelog": "账号显示淘宝真实昵称（CK 里的 tracknick/_nk_），不再显示内部编号；金额改为先余额、后今日新增。",
+  "dataProvider": {
+    "provider": "task-log-fields",
+    "script": "eleme/幸运星任务.py",
+    "timezone": "Asia/Shanghai",
+    "blockStart": "【([^】]+)】💰 现有幸运星：",
+    "fields": {
+      "star_before": {
+        "rx": "💰 幸运星 (\\d+) →",
+        "type": "int"
+      },
+      "star_after": {
+        "rx": "💰 幸运星 ?(?:\\d+ → |余额：)(\\d+)",
+        "type": "int"
+      },
+      "gain": {
+        "rx": "(?:本轮 \\+|资产:今日 \\+)(\\d+)",
+        "type": "int"
+      },
+      "sign": {
+        "rx": "(签到已静默[^\\n]*|📅 签到\\[[^\\]]*\\][^\\n]*)",
+        "type": "text"
+      }
+    },
+    "columns": [
+      {
+        "key": "name",
+        "label": "账号"
+      },
+      {
+        "key": "star_after",
+        "label": "幸运星余额"
+      },
+      {
+        "key": "gain",
+        "label": "今日新增"
+      },
+      {
+        "key": "sign",
+        "label": "签到"
+      }
+    ],
+    "metrics": [
+      {
+        "key": "star_sum",
+        "label": "幸运星余额",
+        "field": "star_after",
+        "agg": "sum",
+        "unit": "星"
+      },
+      {
+        "key": "gain_sum",
+        "label": "今日新增",
+        "field": "gain",
+        "agg": "sum",
+        "unit": "星"
+      },
+      {
+        "key": "accounts",
+        "label": "账号数",
+        "agg": "count",
+        "unit": "个"
+      }
+    ],
+    "emptyReason": [
+      {
+        "rx": "(没有读到账号[^\\n]*)"
+      }
+    ],
+    "todayGain": {
+      "field": "star_after",
+      "key": "gain",
+      "todayField": "gain"
+    },
+    "nickCookieEnv": [
+      "elmck"
+    ]
+  },
+  "accountFields": [
+    "name",
+    "raw"
+  ],
+  "nicknameFields": [
+    "nickname",
+    "remark"
+  ],
+  "maskFields": [
+    "phone",
+    "email",
+    "openid",
+    "wxid",
+    "alias"
+  ]
+}

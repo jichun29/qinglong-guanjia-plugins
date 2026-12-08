@@ -1,0 +1,94 @@
+{
+  "id": "jinyoujia",
+  "name": "劲友家 · 养生季",
+  "version": "1.0.9",
+  "minAppVersion": "1.0.29",
+  "description": "读取「劲友家·2026养生季」任务日志（真正签到、做任务、庄园产积分的那一条）：每账号当前劲友家积分、今日新增（当日首次运行前基线做差）、签到状态。",
+  "author": "无名氏",
+  "icon": "劲",
+  "category": "礼品",
+  "entry": "view/index.html",
+  "changelog": "数据源从「我的礼品」换成实际在跑、真正产收益的「2026养生季」任务；余额取该账号块最后一次打印的当前积分。",
+  "dataProvider": {
+    "provider": "task-log-fields",
+    "script": "jichun29/劲友家_2026养生季.js",
+    "timezone": "Asia/Shanghai",
+    "blockStart": "^=+\\s*账号\\s*\\d+/\\d+\\s*ID:(\\d+)\\s*=+$",
+    "accountName": "^\\s*用户:(\\S+)$",
+    "fields": {
+      "points": {
+        "rx": "当前积分:(\\d+)",
+        "type": "int",
+        "pick": "last"
+      },
+      "sign": {
+        "rx": "^签到:(.+)$",
+        "type": "text"
+      }
+    },
+    "columns": [
+      {
+        "key": "name",
+        "label": "账号"
+      },
+      {
+        "key": "points",
+        "label": "当前积分"
+      },
+      {
+        "key": "gain",
+        "label": "今日新增"
+      },
+      {
+        "key": "sign",
+        "label": "签到"
+      }
+    ],
+    "metrics": [
+      {
+        "key": "points_sum",
+        "label": "积分合计",
+        "field": "points",
+        "agg": "sum",
+        "unit": "分"
+      },
+      {
+        "key": "gain_sum",
+        "label": "今日新增",
+        "field": "gain",
+        "agg": "sum",
+        "unit": "分"
+      },
+      {
+        "key": "accounts",
+        "label": "账号数",
+        "agg": "count",
+        "unit": "个"
+      }
+    ],
+    "todayGain": {
+      "field": "points",
+      "key": "gain"
+    },
+    "emptyReason": [
+      {
+        "rx": "^(.+?账号.*(?:失败|为空|未解析).*)$"
+      }
+    ]
+  },
+  "accountFields": [
+    "name",
+    "raw"
+  ],
+  "nicknameFields": [
+    "nickname",
+    "remark"
+  ],
+  "maskFields": [
+    "phone",
+    "email",
+    "openid",
+    "wxid",
+    "alias"
+  ]
+}
