@@ -66,7 +66,7 @@
   {
    "id": "maopu",
    "name": "毛铺草本荟",
-   "summary": "多账号积分与签到状态一览，含本次新增积分。",
+   "summary": "多账号积分与签到状态一览，含本次新增积分；无有效数据的账号自动隐藏。",
    "description": "读取「毛铺草本荟签到」任务日志，按账号汇总今日总积分、本次新增积分与签到状态。一天多次运行按账号取最新一次（不重复累加）。",
    "author": "无名氏",
    "icon": "毛",
@@ -75,8 +75,17 @@
    "adapts": "jichun29/毛铺草本荟签到.js",
    "installs": 0,
    "updated": "2026-12-08",
-   "minAppVersion": "1.0.29",
+   "minAppVersion": "1.0.38",
    "versions": [
+    {
+     "version": "1.0.6",
+     "url": "dist/maopu-1.0.6.zip.b64",
+     "sha256": "1fefa2efb340bcba4923341af0afafcc17c730d6fe456e8c38a546029856df87",
+     "size": 5253,
+     "encoding": "base64",
+     "minAppVersion": "1.0.38",
+     "changelog": "无有效数据的账号不再显示（全零且无签到结果），账号数与合计只算有效账号。"
+    },
     {
      "version": "1.0.5",
      "url": "dist/maopu-1.0.5.zip.b64",
