@@ -540,8 +540,8 @@
     {
      "version": "1.0.9",
      "url": "dist/mmy-1.0.9.zip.b64",
-     "sha256": "0f945d136907875ead2dc3214ffee0070f9556b479d5e28675acd58795e315a7",
-     "size": 34551,
+     "sha256": "1824cb4ccde607528127910eede1fe022db39cbc9fc43beb8aa9e056afc1d309",
+     "size": 34605,
      "encoding": "base64",
      "minAppVersion": "1.0.29",
      "changelog": "修掉幽灵账号：同一个号被脚本用不同称呼打印时按真实昵称合并成一行。"

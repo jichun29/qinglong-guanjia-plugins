@@ -8,7 +8,7 @@
   "icon": "米",
   "category": "看广告",
   "entry": "view/index.html",
-  "changelog": "修掉幽灵账号：脚本先后用「主账号」「玖春二九」「季春二九」称呼同一个号，改为按登录返回的真实昵称合并成一行。",
+  "changelog": "修掉幽灵账号：脚本先后用「主账号」「玖春二九」「季春二九」称呼同一个号，改为按登录返回的真实昵称合并成一行；余额取账号块最后一次打印值（现余 xxx）。",
   "dataProvider": {
     "provider": "task-log-fields",
     "script": "xigua/mmy_run.sh",
@@ -20,12 +20,14 @@
         "type": "text"
       },
       "coin": {
-        "rx": "金币 (\\d+)",
-        "type": "int"
+        "rx": "(?:现余 |金币 )(\\d+)",
+        "type": "int",
+        "pick": "last"
       },
       "cash": {
         "rx": "¥([\\d.]+)",
-        "type": "float"
+        "type": "float",
+        "pick": "last"
       },
       "done": {
         "rx": "(\\d+)/\\d+，本次预算",
