@@ -1,0 +1,67 @@
+{
+  "id": "qiehuang",
+  "name": "茄皇 · 唐达人",
+  "version": "1.0.6",
+  "minAppVersion": "1.0.29",
+  "description": "读取「茄皇(合并版·tyqh_v5_merged.py)」任务日志，按账号显示微信昵称、成长阶段与番茄数，汇总账号数与番茄合计。",
+  "author": "无名氏",
+  "icon": "茄",
+  "category": "农场",
+  "entry": "view/index.html",
+  "changelog": "按真实日志解析：账号块=「开始处理账号 N」，取登录昵称、最终状态阶段/番茄、本次完成任务数；标题改为可解释的统计口径。",
+  "dataProvider": {
+    "provider": "task-log-fields",
+    "script": "jichun29/tyqh_v5_merged.py",
+    "timezone": "Asia/Shanghai",
+    "blockStart": "^=====\\s*开始处理账号\\s*(\\d+)（wid=(\\d+)）=====$",
+    "accountName": "^登录成功：(.+)$",
+    "fields": {
+      "tomato": {
+        "rx": "^最终状态：能量\\s*\\d+，番茄\\s*(\\d+)，",
+        "type": "int"
+      },
+      "stage": {
+        "rx": "^最终状态：能量\\s*\\d+，番茄\\s*\\d+，(.+)$",
+        "type": "text"
+      },
+      "tasks": {
+        "rx": "^本次完成任务\\s*(\\d+)\\s*个",
+        "type": "int"
+      }
+    },
+    "columns": [
+      {
+        "key": "name",
+        "label": "账号"
+      },
+      {
+        "key": "stage",
+        "label": "阶段"
+      },
+      {
+        "key": "tomato",
+        "label": "番茄"
+      }
+    ],
+    "metrics": [
+      {
+        "key": "tomato_sum",
+        "label": "番茄合计",
+        "field": "tomato",
+        "agg": "sum",
+        "unit": "个"
+      },
+      {
+        "key": "accounts",
+        "label": "账号数",
+        "agg": "count",
+        "unit": "个"
+      }
+    ],
+    "emptyReason": [
+      {
+        "rx": "^(没有可用账号[^\\n]*)$"
+      }
+    ]
+  }
+}

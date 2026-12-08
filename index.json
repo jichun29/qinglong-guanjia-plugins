@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-08 10:50",
+ "updated": "2026-12-08 10:43",
  "plugins": [
   {
    "id": "xijiu",
@@ -218,6 +218,15 @@
    "minAppVersion": "1.0.29",
    "versions": [
     {
+     "version": "1.0.5",
+     "url": "dist/sf-express-1.0.5.zip.b64",
+     "sha256": "ecedf4197e7362b995607549a0618ce39ac49d38d3ca85159ab176d9621ac4a7",
+     "size": 258256,
+     "encoding": "base64",
+     "minAppVersion": "1.0.29",
+     "changelog": "账号序号按 SF_REFS 的 ref 顺序还原成真实账号，卡片显示微信昵称而不是 1/2/3/4。"
+    },
+    {
      "version": "1.0.4",
      "url": "dist/sf-express-1.0.4.zip.b64",
      "sha256": "d8045c117cfbd49b8c64f5c6e7e5e6b5f91f402f796c73ac785818f5cfe0b154",
@@ -268,7 +277,7 @@
    "id": "qiehuang",
    "name": "茄皇 · 唐达人",
    "summary": "账号未配置时明确提示，不显示假数据。",
-   "description": "读取「茄皇(合并版)」任务日志。该脚本当前没有读到 QH 环境变量，面板会显示「未配置账号」而不是 0 值；补上账号后自动出数。",
+   "description": "读取「茄皇(合并版·tyqh_v5_merged.py)」任务日志，按账号显示微信昵称、成长阶段与番茄数，汇总账号数与番茄合计。",
    "author": "无名氏",
    "icon": "茄",
    "category": "农场",
@@ -278,6 +287,15 @@
    "updated": "2026-12-08",
    "minAppVersion": "1.0.29",
    "versions": [
+    {
+     "version": "1.0.6",
+     "url": "dist/qiehuang-1.0.6.zip.b64",
+     "sha256": "20d5fe1a98431b79684aa5ca9aca9c1849ea7b15f5c12290cf8902ec920e1c69",
+     "size": 4167,
+     "encoding": "base64",
+     "minAppVersion": "1.0.29",
+     "changelog": "按真实日志解析：账号块=「开始处理账号 N」，取登录昵称、最终状态阶段/番茄、本次完成任务数；标题改为可解释的统计口径。"
+    },
     {
      "version": "1.0.5",
      "url": "dist/qiehuang-1.0.5.zip.b64",
