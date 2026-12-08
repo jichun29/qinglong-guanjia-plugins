@@ -540,11 +540,11 @@
     {
      "version": "1.0.9",
      "url": "dist/mmy-1.0.9.zip.b64",
-     "sha256": "1824cb4ccde607528127910eede1fe022db39cbc9fc43beb8aa9e056afc1d309",
-     "size": 34605,
+     "sha256": "9d82a5c331c34d341045e876240328dc3de864908b1038c11acd3c65ff50f05e",
+     "size": 34616,
      "encoding": "base64",
      "minAppVersion": "1.0.29",
-     "changelog": "修掉幽灵账号：同一个号被脚本用不同称呼打印时按真实昵称合并成一行。"
+     "changelog": "修掉幽灵账号：同一个号在日志里被先后用「主账号」和微信昵称两种称呼打印，改为按登录返回的真实昵称合并成一行；余额取账号块最后一次打印值（现余 xxx）。"
     },
     {
      "version": "1.0.8",
