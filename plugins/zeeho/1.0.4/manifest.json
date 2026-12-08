@@ -1,0 +1,106 @@
+{
+  "id": "zeeho",
+  "name": "极核 ZEEHO",
+  "version": "1.0.4",
+  "minAppVersion": "1.0.29",
+  "description": "读取极核ZEEHO签到日志：账号名取 ZEEHO_COOKIE 的环境变量备注，显示当前积分、今日积分、连续签到天数。",
+  "author": "无名氏",
+  "icon": "极",
+  "category": "签到",
+  "entry": "view/index.html",
+  "changelog": "图标改为透明底：卡片不再出现白底方块；深色主题用 icon.dark.png（透明底 + 浅色主体），黑白字标在深色卡片上依然清晰。",
+  "dataProvider": {
+    "provider": "task-log-fields",
+    "script": "jichun29/zeeho_checkin.py",
+    "timezone": "Asia/Shanghai",
+    "blockStart": "^🔷账号(\\d+) >> Start work",
+    "fields": {
+      "sign": {
+        "rx": "签到任务: ([^\\n]+)",
+        "type": "text"
+      },
+      "streak": {
+        "rx": "连续签到(\\d+)天",
+        "type": "int"
+      },
+      "today_gain": {
+        "rx": "今日获取积分(\\d+)分",
+        "type": "int"
+      },
+      "today_sign": {
+        "rx": "今日积分(\\d+)",
+        "type": "int"
+      },
+      "points": {
+        "rx": "当前积分: (\\d+)",
+        "type": "int"
+      }
+    },
+    "columns": [
+      {
+        "key": "name",
+        "label": "账号"
+      },
+      {
+        "key": "points",
+        "label": "当前积分"
+      },
+      {
+        "key": "today_gain",
+        "label": "今日"
+      },
+      {
+        "key": "streak",
+        "label": "连签"
+      }
+    ],
+    "metrics": [
+      {
+        "key": "today_gain_sum",
+        "label": "今日积分合计",
+        "field": "today_gain",
+        "agg": "sum",
+        "unit": "分"
+      },
+      {
+        "key": "points_sum",
+        "label": "当前积分合计",
+        "field": "points",
+        "agg": "sum",
+        "unit": "分"
+      },
+      {
+        "key": "accounts",
+        "label": "账号数",
+        "agg": "count",
+        "unit": "个"
+      }
+    ],
+    "emptyReason": [
+      {
+        "rx": "(缺少极核账号环境变量[^\\n]*)"
+      }
+    ],
+    "accountNameEnv": "ZEEHO_COOKIE",
+    "todayGain": {
+      "field": "points",
+      "key": "gain",
+      "todayField": "today_gain"
+    }
+  },
+  "accountFields": [
+    "name",
+    "raw"
+  ],
+  "nicknameFields": [
+    "nickname",
+    "remark"
+  ],
+  "maskFields": [
+    "phone",
+    "email",
+    "openid",
+    "wxid",
+    "alias"
+  ]
+}

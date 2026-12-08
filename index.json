@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-08 13:05",
+ "updated": "2026-12-08 13:25",
  "plugins": [
   {
    "id": "xijiu",
@@ -95,6 +95,15 @@
    "updated": "2026-12-08",
    "minAppVersion": "1.0.38",
    "versions": [
+    {
+     "version": "1.0.9",
+     "url": "dist/maopu-1.0.9.zip.b64",
+     "sha256": "ffb4ca65c831c9c14e1919eb72c14c32e8bb6c30fbd5d45205841ce68c086013",
+     "size": 5743,
+     "encoding": "base64",
+     "minAppVersion": "1.0.38",
+     "changelog": "今日新增改为 manifest 显式声明（沿用脚本打印的「本次 +N」）。"
+    },
     {
      "version": "1.0.8",
      "url": "dist/maopu-1.0.8.zip.b64",
@@ -289,6 +298,15 @@
    "updated": "2026-12-08",
    "minAppVersion": "1.0.29",
    "versions": [
+    {
+     "version": "1.0.8",
+     "url": "dist/sf-express-1.0.8.zip.b64",
+     "sha256": "7bfb86e6e592cf4900fc9a2435ca9dad9fc697de688c409b0d6fc199f1ff863b",
+     "size": 258918,
+     "encoding": "base64",
+     "minAppVersion": "1.0.29",
+     "changelog": "补今日新增（当前积分的当日增量，脚本不打印时用上一次运行值做差）。"
+    },
     {
      "version": "1.0.7",
      "url": "dist/sf-express-1.0.7.zip.b64",
@@ -493,9 +511,18 @@
    "minAppVersion": "1.0.29",
    "versions": [
     {
+     "version": "1.0.8",
+     "url": "dist/mmy-1.0.8.zip.b64",
+     "sha256": "2d1b2d7ac419ecef9413fbf920ff05d6ae4c05ae9df9478f5e109c080d6879d8",
+     "size": 34357,
+     "encoding": "base64",
+     "minAppVersion": "1.0.29",
+     "changelog": "图标改为透明底：卡片不再出现白底方块；深色主题用 icon.dark.png（透明底 + 浅色主体），黑白字标在深色卡片上依然清晰。"
+    },
+    {
      "version": "1.0.7",
      "url": "dist/mmy-1.0.7.zip.b64",
-     "sha256": "08d192ef0e4e69f1eab2fa53d95fbeddcd4d4f1f5f426763b2a1bf7840a56aad",
+     "sha256": "6784ac74ee8e741e9c40bcfaa7ad3c69bf7cb78453b22221c18ce8913456e7bd",
      "size": 36878,
      "encoding": "base64",
      "minAppVersion": "1.0.29",
@@ -755,9 +782,18 @@
    "minAppVersion": "1.0.29",
    "versions": [
     {
+     "version": "1.0.4",
+     "url": "dist/zeeho-1.0.4.zip.b64",
+     "sha256": "2a11ee02675e90ce492c351951d962f5804918441b20509b76562883210e7701",
+     "size": 10472,
+     "encoding": "base64",
+     "minAppVersion": "1.0.29",
+     "changelog": "图标改为透明底：卡片不再出现白底方块；深色主题用 icon.dark.png（透明底 + 浅色主体），黑白字标在深色卡片上依然清晰。"
+    },
+    {
      "version": "1.0.3",
      "url": "dist/zeeho-1.0.3.zip.b64",
-     "sha256": "eae531dac4a612cb1479d095ae12ba25892fdb88b9b33be0224f56c35b6f0776",
+     "sha256": "70a80b4d3aced8bf03379db89ae8c97709bea1587c54978c14b38fc168f0abae",
      "size": 7058,
      "encoding": "base64",
      "minAppVersion": "1.0.29",

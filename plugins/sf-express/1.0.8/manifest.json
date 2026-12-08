@@ -1,0 +1,99 @@
+{
+  "id": "sf-express",
+  "name": "顺丰速运",
+  "version": "1.0.8",
+  "minAppVersion": "1.0.29",
+  "description": "读取「顺丰速运日常任务(yyb-go版)」日志，按账号汇总当前积分，并从脚本报表块取累计积分与成败账号数。",
+  "author": "无名氏",
+  "icon": "顺",
+  "category": "签到",
+  "entry": "view/index.html",
+  "changelog": "补今日新增（当前积分的当日增量，脚本不打印时用上一次运行值做差）。",
+  "dataProvider": {
+    "provider": "task-log-fields",
+    "script": "jichun29/shunfeng.py",
+    "timezone": "Asia/Shanghai",
+    "blockStart": "^✨ 账号 \\[(\\d+)\\] ➔ 【\\d+\\*+\\d+】激活认证成功$",
+    "fields": {
+      "points": {
+        "rx": "💰 当前积分: 【(\\d+)】",
+        "type": "int"
+      }
+    },
+    "columns": [
+      {
+        "key": "name",
+        "label": "账号"
+      },
+      {
+        "key": "points",
+        "label": "当前积分"
+      },
+      {
+        "key": "gain",
+        "label": "今日新增"
+      }
+    ],
+    "metrics": [
+      {
+        "key": "points_sum",
+        "label": "当前积分合计",
+        "field": "points",
+        "agg": "sum",
+        "unit": "分"
+      },
+      {
+        "key": "gain_sum",
+        "label": "今日新增",
+        "field": "gain",
+        "agg": "sum",
+        "unit": "分"
+      },
+      {
+        "key": "accounts",
+        "label": "账号数",
+        "agg": "count",
+        "unit": "个"
+      }
+    ],
+    "totals": [
+      {
+        "key": "累计积分",
+        "rx": "💰 累计积分：\\+(\\d+)"
+      },
+      {
+        "key": "成功账号",
+        "rx": "📊 统计数据：成功 (\\d+)"
+      },
+      {
+        "key": "失败账号",
+        "rx": "❌ 失败账号：(\\d+)"
+      }
+    ],
+    "emptyReason": [
+      {
+        "rx": "^(.+?Cookie.*失败.+)$"
+      }
+    ],
+    "refEnv": "SF_REFS",
+    "todayGain": {
+      "field": "points",
+      "key": "gain"
+    }
+  },
+  "accountFields": [
+    "name",
+    "raw"
+  ],
+  "nicknameFields": [
+    "nickname",
+    "remark"
+  ],
+  "maskFields": [
+    "phone",
+    "email",
+    "openid",
+    "wxid",
+    "alias"
+  ]
+}
