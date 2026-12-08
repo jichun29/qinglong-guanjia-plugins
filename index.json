@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-08 10:40",
+ "updated": "2026-12-08 10:50",
  "plugins": [
   {
    "id": "xijiu",
@@ -16,6 +16,15 @@
    "updated": "2026-12-08",
    "minAppVersion": "1.0.23",
    "versions": [
+    {
+     "version": "1.0.4",
+     "url": "dist/xijiu-1.0.4.zip.b64",
+     "sha256": "776885080c089d4a0fda93c4230cf0a5a7109ad8f4c8a8cd164360ee25e79735",
+     "size": 4874,
+     "encoding": "base64",
+     "minAppVersion": "1.0.23",
+     "changelog": "图标字形再放大一档（48/64），四周留白收到 12%，卡内更饱满。"
+    },
     {
      "version": "1.0.3",
      "url": "dist/xijiu-1.0.3.zip.b64",
@@ -68,6 +77,15 @@
    "updated": "2026-12-08",
    "minAppVersion": "1.0.29",
    "versions": [
+    {
+     "version": "1.0.5",
+     "url": "dist/maopu-1.0.5.zip.b64",
+     "sha256": "13167652a467ab57756c08eba8c1974e3be356afad067cd558254c909ede170f",
+     "size": 4712,
+     "encoding": "base64",
+     "minAppVersion": "1.0.29",
+     "changelog": "图标字形再放大一档（48/64），四周留白收到 12%，卡内更饱满。"
+    },
     {
      "version": "1.0.4",
      "url": "dist/maopu-1.0.4.zip.b64",
@@ -129,6 +147,15 @@
    "updated": "2026-12-08",
    "minAppVersion": "1.0.29",
    "versions": [
+    {
+     "version": "1.0.5",
+     "url": "dist/jinyoujia-1.0.5.zip.b64",
+     "sha256": "1901b1f3da1f473a0c212c973291d1f8b2e9dbf75775c1c24936d9dc96f7809c",
+     "size": 4591,
+     "encoding": "base64",
+     "minAppVersion": "1.0.29",
+     "changelog": "图标字形再放大一档（48/64），四周留白收到 12%，卡内更饱满。"
+    },
     {
      "version": "1.0.4",
      "url": "dist/jinyoujia-1.0.4.zip.b64",
@@ -251,6 +278,15 @@
    "updated": "2026-12-08",
    "minAppVersion": "1.0.29",
    "versions": [
+    {
+     "version": "1.0.5",
+     "url": "dist/qiehuang-1.0.5.zip.b64",
+     "sha256": "a20e3514af9d669b3107ce1a7005cbdc0188cc07259cd611dd7c513419f0261b",
+     "size": 3823,
+     "encoding": "base64",
+     "minAppVersion": "1.0.29",
+     "changelog": "图标字形再放大一档（48/64），四周留白收到 12%，卡内更饱满。"
+    },
     {
      "version": "1.0.4",
      "url": "dist/qiehuang-1.0.4.zip.b64",

@@ -1,0 +1,47 @@
+{
+  "id": "qiehuang",
+  "name": "茄皇 · 唐达人",
+  "version": "1.0.5",
+  "minAppVersion": "1.0.29",
+  "description": "读取「茄皇(合并版)」任务日志。该脚本当前没有读到 QH 环境变量，面板会显示「未配置账号」而不是 0 值；补上账号后自动出数。",
+  "author": "无名氏",
+  "icon": "茄",
+  "category": "农场",
+  "entry": "view/index.html",
+  "changelog": "图标字形再放大一档（48/64），四周留白收到 12%，卡内更饱满。",
+  "dataProvider": {
+    "provider": "task-log-fields",
+    "script": "jichun29/tyqh_v5_merged.py",
+    "timezone": "Asia/Shanghai",
+    "blockStart": "^## 命令 (.+)$",
+    "fields": {
+      "msg": {
+        "rx": "^(没有可用账号[^\\n]*)$",
+        "type": "text"
+      }
+    },
+    "columns": [
+      {
+        "key": "name",
+        "label": "任务"
+      },
+      {
+        "key": "msg",
+        "label": "状态"
+      }
+    ],
+    "metrics": [
+      {
+        "key": "accounts",
+        "label": "账号数",
+        "agg": "count",
+        "unit": "个"
+      }
+    ],
+    "emptyReason": [
+      {
+        "rx": "^(没有可用账号[^\\n]*)$"
+      }
+    ]
+  }
+}
