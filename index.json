@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-08 11:34",
+ "updated": "2026-12-08 11:42",
  "plugins": [
   {
    "id": "xijiu",
@@ -385,6 +385,15 @@
    "minAppVersion": "1.0.29",
    "versions": [
     {
+     "version": "1.0.4",
+     "url": "dist/mmy-1.0.4.zip.b64",
+     "sha256": "4f14d28239c2634f86cc21682cf7b86907b9a9a137fba93f400757a5707f7e87",
+     "size": 36145,
+     "encoding": "base64",
+     "minAppVersion": "1.0.29",
+     "changelog": "账号块起点前移，卡上显示「金币 · ¥现金」"
+    },
+    {
      "version": "1.0.3",
      "url": "dist/mmy-1.0.3.zip.b64",
      "sha256": "e1ab7cb218a9e816454d57bd28c86184876e7fc37de222138417c4b11ca3651d",
@@ -436,6 +445,15 @@
    "updated": "2026-12-08",
    "minAppVersion": "1.0.29",
    "versions": [
+    {
+     "version": "1.0.2",
+     "url": "dist/jd-bean-report-1.0.2.zip.b64",
+     "sha256": "fe7c6bb32dced8b067bff563c3f640d51b0f007b62647255dbf7f018b8ec765f",
+     "size": 21848,
+     "encoding": "base64",
+     "minAppVersion": "1.0.29",
+     "changelog": "status 只取带数据的月份行"
+    },
     {
      "version": "1.0.1",
      "url": "dist/jd-bean-report-1.0.1.zip.b64",
