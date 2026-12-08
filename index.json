@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-08 10:43",
+ "updated": "2026-12-08 10:52",
  "plugins": [
   {
    "id": "xijiu",
@@ -287,6 +287,15 @@
    "updated": "2026-12-08",
    "minAppVersion": "1.0.29",
    "versions": [
+    {
+     "version": "1.0.7",
+     "url": "dist/qiehuang-1.0.7.zip.b64",
+     "sha256": "1fcda72b56dc7cf5f9b844515a61efa4314e9369509220de120cdbb7e7e220ef",
+     "size": 3993,
+     "encoding": "base64",
+     "minAppVersion": "1.0.29",
+     "changelog": "账号行显示成长阶段（阶段文本走卡片通用 status 徽标），番茄数与合计口径不变。"
+    },
     {
      "version": "1.0.6",
      "url": "dist/qiehuang-1.0.6.zip.b64",
