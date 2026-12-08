@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-08 11:20",
+ "updated": "2026-12-08 11:26",
  "plugins": [
   {
    "id": "xijiu",
@@ -384,6 +384,15 @@
    "updated": "2026-12-08",
    "minAppVersion": "1.0.29",
    "versions": [
+    {
+     "version": "1.0.2",
+     "url": "dist/mmy-1.0.2.zip.b64",
+     "sha256": "1f1b35b168bb61ba410134fa4b6890bc0fd8cdd9f1468fb5275135fc9796eeff",
+     "size": 36164,
+     "encoding": "base64",
+     "minAppVersion": "1.0.29",
+     "changelog": "按真实日志行首时间戳修正账号块正则；明细改为金币/现金/今日已做。"
+    },
     {
      "version": "1.0.1",
      "url": "dist/mmy-1.0.1.zip.b64",
