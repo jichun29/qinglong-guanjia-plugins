@@ -9,7 +9,8 @@
   "official": true,
   "adapts": "xigua/mmy_earnings.js",
   "changelogs": {
-    "1.0.0": "首个版本：按 mmy_earnings.js 真实日志字段解析（金币/现金/本次刷量）。"
+    "1.0.0": "首个版本：按 mmy_earnings.js 真实日志字段解析（金币/现金/本次刷量）。",
+    "1.0.1": "修正任务绑定：按真实定时任务命令 xigua/mmy_run.sh 匹配日志。"
   },
   "updated": "2026-12-08"
 }

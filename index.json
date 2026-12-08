@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-08 10:55",
+ "updated": "2026-12-08 11:20",
  "plugins": [
   {
    "id": "xijiu",
@@ -384,6 +384,15 @@
    "updated": "2026-12-08",
    "minAppVersion": "1.0.29",
    "versions": [
+    {
+     "version": "1.0.1",
+     "url": "dist/mmy-1.0.1.zip.b64",
+     "sha256": "4a311aafd01f1b464e0d723a03ca5b9cc56bd9c8fb67d5ec5e71067a5dc57ce6",
+     "size": 36111,
+     "encoding": "base64",
+     "minAppVersion": "1.0.29",
+     "changelog": "修正任务绑定：按真实定时任务命令 xigua/mmy_run.sh 匹配日志。"
+    },
     {
      "version": "1.0.0",
      "url": "dist/mmy-1.0.0.zip.b64",
