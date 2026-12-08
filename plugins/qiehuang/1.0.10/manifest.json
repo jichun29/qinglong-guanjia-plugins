@@ -1,0 +1,97 @@
+{
+  "id": "qiehuang",
+  "name": "茄皇 · 唐达人",
+  "version": "1.0.10",
+  "minAppVersion": "1.0.29",
+  "description": "读取「茄皇(合并版·tyqh_v5_merged.py)」任务日志，按账号显示微信昵称、成长阶段与番茄数，汇总账号数与番茄合计。",
+  "author": "无名氏",
+  "icon": "茄",
+  "category": "农场",
+  "entry": "view/index.html",
+  "changelog": "补今日新增（番茄）：用当日首次运行的累计值做基线做差。",
+  "dataProvider": {
+    "provider": "task-log-fields",
+    "script": "jichun29/tyqh_v5_merged.py",
+    "timezone": "Asia/Shanghai",
+    "blockStart": "^=====\\s*开始处理账号\\s*(\\d+)（wid=(\\d+)）=====$",
+    "accountName": "^登录成功：(.+)$",
+    "fields": {
+      "tomato": {
+        "rx": "^最终状态：能量\\s*\\d+，番茄\\s*(\\d+)，",
+        "type": "int"
+      },
+      "status": {
+        "rx": "^最终状态：能量\\s*\\d+，番茄\\s*\\d+，(.+)$",
+        "type": "text"
+      },
+      "tasks": {
+        "rx": "^本次完成任务\\s*(\\d+)\\s*个",
+        "type": "int"
+      }
+    },
+    "columns": [
+      {
+        "key": "name",
+        "label": "账号"
+      },
+      {
+        "key": "tomato",
+        "label": "番茄"
+      },
+      {
+        "key": "gain",
+        "label": "今日新增"
+      },
+      {
+        "key": "status",
+        "label": "阶段"
+      }
+    ],
+    "metrics": [
+      {
+        "key": "tomato_sum",
+        "label": "番茄合计",
+        "field": "tomato",
+        "agg": "sum",
+        "unit": "个"
+      },
+      {
+        "key": "gain_sum",
+        "label": "今日新增",
+        "field": "gain",
+        "agg": "sum",
+        "unit": "个"
+      },
+      {
+        "key": "accounts",
+        "label": "账号数",
+        "agg": "count",
+        "unit": "个"
+      }
+    ],
+    "emptyReason": [
+      {
+        "rx": "^(没有可用账号[^\\n]*)$"
+      }
+    ],
+    "todayGain": {
+      "field": "tomato",
+      "key": "gain"
+    }
+  },
+  "accountFields": [
+    "name",
+    "raw"
+  ],
+  "nicknameFields": [
+    "nickname",
+    "remark"
+  ],
+  "maskFields": [
+    "phone",
+    "email",
+    "openid",
+    "wxid",
+    "alias"
+  ]
+}
