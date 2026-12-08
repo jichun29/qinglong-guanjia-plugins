@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-08 11:42",
+ "updated": "2026-12-08 11:40",
  "plugins": [
   {
    "id": "xijiu",
@@ -16,6 +16,15 @@
    "updated": "2026-12-08",
    "minAppVersion": "1.0.23",
    "versions": [
+    {
+     "version": "1.0.5",
+     "url": "dist/xijiu-1.0.5.zip.b64",
+     "sha256": "d3ab85f3c2720f1ababd00afa4823eaaa45f7aa7b796a562ff0ec15642c20a52",
+     "size": 5012,
+     "encoding": "base64",
+     "minAppVersion": "1.0.23",
+     "changelog": "支持账号脱敏：manifest 声明 accountFields/nicknameFields/maskFields，宿主开启脱敏时这些字段统一下发掩码。"
+    },
     {
      "version": "1.0.4",
      "url": "dist/xijiu-1.0.4.zip.b64",
@@ -77,6 +86,15 @@
    "updated": "2026-12-08",
    "minAppVersion": "1.0.38",
    "versions": [
+    {
+     "version": "1.0.7",
+     "url": "dist/maopu-1.0.7.zip.b64",
+     "sha256": "7e12267cfc45533c826b55415084bf91ff579cc38f07f9b7c83ba239e6d92667",
+     "size": 5119,
+     "encoding": "base64",
+     "minAppVersion": "1.0.38",
+     "changelog": "支持账号脱敏：manifest 声明 accountFields/nicknameFields/maskFields，宿主开启脱敏时这些字段统一下发掩码。"
+    },
     {
      "version": "1.0.6",
      "url": "dist/maopu-1.0.6.zip.b64",
@@ -157,6 +175,15 @@
    "minAppVersion": "1.0.29",
    "versions": [
     {
+     "version": "1.0.6",
+     "url": "dist/jinyoujia-1.0.6.zip.b64",
+     "sha256": "a924e8ea6d88a176a36b6288127435c177d4878ab042f5f5051df9e5d8effb97",
+     "size": 4717,
+     "encoding": "base64",
+     "minAppVersion": "1.0.29",
+     "changelog": "支持账号脱敏：manifest 声明 accountFields/nicknameFields/maskFields，宿主开启脱敏时这些字段统一下发掩码。"
+    },
+    {
      "version": "1.0.5",
      "url": "dist/jinyoujia-1.0.5.zip.b64",
      "sha256": "1901b1f3da1f473a0c212c973291d1f8b2e9dbf75775c1c24936d9dc96f7809c",
@@ -227,6 +254,15 @@
    "minAppVersion": "1.0.29",
    "versions": [
     {
+     "version": "1.0.6",
+     "url": "dist/sf-express-1.0.6.zip.b64",
+     "sha256": "0219544031755e40ccd15f7417559fb3fefbc99d7d18c0843d57589799b3839a",
+     "size": 258226,
+     "encoding": "base64",
+     "minAppVersion": "1.0.29",
+     "changelog": "支持账号脱敏：manifest 声明 accountFields/nicknameFields/maskFields，宿主开启脱敏时这些字段统一下发掩码。"
+    },
+    {
      "version": "1.0.5",
      "url": "dist/sf-express-1.0.5.zip.b64",
      "sha256": "ecedf4197e7362b995607549a0618ce39ac49d38d3ca85159ab176d9621ac4a7",
@@ -296,6 +332,15 @@
    "updated": "2026-12-08",
    "minAppVersion": "1.0.29",
    "versions": [
+    {
+     "version": "1.0.8",
+     "url": "dist/qiehuang-1.0.8.zip.b64",
+     "sha256": "77cc525b96cf1401b0961f18988eba9a48bbb5d637885515fdc4d64eb33ee93d",
+     "size": 4065,
+     "encoding": "base64",
+     "minAppVersion": "1.0.29",
+     "changelog": "支持账号脱敏：manifest 声明 accountFields/nicknameFields/maskFields，宿主开启脱敏时这些字段统一下发掩码。"
+    },
     {
      "version": "1.0.7",
      "url": "dist/qiehuang-1.0.7.zip.b64",
@@ -385,6 +430,15 @@
    "minAppVersion": "1.0.29",
    "versions": [
     {
+     "version": "1.0.5",
+     "url": "dist/mmy-1.0.5.zip.b64",
+     "sha256": "296a77a38b53e9b907a76261dc8b99caad5be6dec0dadc5a7debe17f9576e46c",
+     "size": 36202,
+     "encoding": "base64",
+     "minAppVersion": "1.0.29",
+     "changelog": "支持账号脱敏：manifest 声明 accountFields/nicknameFields/maskFields，宿主开启脱敏时这些字段统一下发掩码。"
+    },
+    {
      "version": "1.0.4",
      "url": "dist/mmy-1.0.4.zip.b64",
      "sha256": "4f14d28239c2634f86cc21682cf7b86907b9a9a137fba93f400757a5707f7e87",
@@ -446,6 +500,15 @@
    "minAppVersion": "1.0.29",
    "versions": [
     {
+     "version": "1.0.3",
+     "url": "dist/jd-bean-report-1.0.3.zip.b64",
+     "sha256": "136e58271b12a6d34fad191bc1989384baa3091acc3ddc0b6b5e6d371a923938",
+     "size": 21982,
+     "encoding": "base64",
+     "minAppVersion": "1.0.29",
+     "changelog": "支持账号脱敏：manifest 声明 accountFields/nicknameFields/maskFields，宿主开启脱敏时这些字段统一下发掩码。"
+    },
+    {
      "version": "1.0.2",
      "url": "dist/jd-bean-report-1.0.2.zip.b64",
      "sha256": "fe7c6bb32dced8b067bff563c3f640d51b0f007b62647255dbf7f018b8ec765f",
@@ -489,6 +552,15 @@
    "minAppVersion": "1.0.29",
    "versions": [
     {
+     "version": "1.0.1",
+     "url": "dist/unicom-1.0.1.zip.b64",
+     "sha256": "5a75526acb39934232e06062ddf9b1af33cd8c22fb071932d5b1d18e728a53c2",
+     "size": 15920,
+     "encoding": "base64",
+     "minAppVersion": "1.0.29",
+     "changelog": "支持账号脱敏：manifest 声明 accountFields/nicknameFields/maskFields，宿主开启脱敏时这些字段统一下发掩码。"
+    },
+    {
      "version": "1.0.0",
      "url": "dist/unicom-1.0.0.zip.b64",
      "sha256": "088ecdf34a6f1c9f27ce991547eb27c2ad462bce116b89e270ab51d79395ebf7",
@@ -514,6 +586,15 @@
    "minAppVersion": "1.0.29",
    "versions": [
     {
+     "version": "1.0.1",
+     "url": "dist/eleme-1.0.1.zip.b64",
+     "sha256": "c5c4f512f874e9ec815f87af48769410a447a11659000f578f8045effc75941e",
+     "size": 18016,
+     "encoding": "base64",
+     "minAppVersion": "1.0.29",
+     "changelog": "支持账号脱敏：manifest 声明 accountFields/nicknameFields/maskFields，宿主开启脱敏时这些字段统一下发掩码。"
+    },
+    {
      "version": "1.0.0",
      "url": "dist/eleme-1.0.0.zip.b64",
      "sha256": "6967a84c59d12ebad1f8e1d00c5d9d2ea99c884508701406ec1201f09e246dc9",
@@ -538,6 +619,15 @@
    "updated": "2026-12-08",
    "minAppVersion": "1.0.29",
    "versions": [
+    {
+     "version": "1.0.1",
+     "url": "dist/zeeho-1.0.1.zip.b64",
+     "sha256": "1f1c2530e0e45498f080c23462a7cde14bdf6f97e5f863f18f902ba0d5191fd4",
+     "size": 6334,
+     "encoding": "base64",
+     "minAppVersion": "1.0.29",
+     "changelog": "支持账号脱敏：manifest 声明 accountFields/nicknameFields/maskFields，宿主开启脱敏时这些字段统一下发掩码。"
+    },
     {
      "version": "1.0.0",
      "url": "dist/zeeho-1.0.0.zip.b64",

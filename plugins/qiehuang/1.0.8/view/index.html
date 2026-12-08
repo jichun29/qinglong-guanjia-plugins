@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+  :root{
+    --ink:#0f172a; --ink2:#334155; --muted:#7a8699; --line:#eceef2;
+    --ok:#16a34a; --bad:#dc2626; --warn:#b45309; --blue:#2563eb;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:transparent}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    color:var(--ink);-webkit-font-smoothing:antialiased;font-size:12px;font-variant-numeric:tabular-nums}
+  .np{padding:10px 12px 11px}
+  .box{border:1px dashed #d9dee6;border-radius:11px;background:#fbfcfd;padding:12px 12px 11px}
+  .box .hd{display:flex;align-items:center;gap:7px;margin-bottom:6px}
+  .box .ic{width:22px;height:22px;border-radius:7px;background:rgba(180,83,9,.1);color:#b45309;
+    display:grid;place-items:center;font-size:11.5px;font-weight:700;flex:0 0 22px}
+  .box b{font-size:12.5px;font-weight:650;color:#7c3f06}
+  .box p{margin:0;font-size:11.5px;line-height:1.6;color:var(--ink2);overflow-wrap:anywhere;
+    display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .steps{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
+  .steps span{font-size:10.5px;padding:2px 6px;border-radius:6px;background:#fff;border:1px solid var(--line);
+    color:var(--ink2);white-space:nowrap}
+  .steps span i{font-style:normal;color:var(--muted);margin-right:3px}
+  .rows{margin-top:8px;border-top:1px solid var(--line)}
+  .r{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:7px;padding:5.5px 0;
+    border-bottom:1px solid var(--line);font-size:11.5px}
+  .r:last-child{border-bottom:0}
+  .r .k{color:var(--ink2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .r .v{color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:right}
+  .note{margin:9px 12px 11px;padding:8px 10px;border-radius:9px;font-size:11.5px;line-height:1.55;
+    background:#f4f6f9;color:var(--ink2)}
+  .note.warn{background:#fdf6e9;color:#7c3f06}
+  .note.bad{background:#fdeeec;color:#8c1c1c}
+  .note.blue{background:#eef5ff;color:#1d4ed8}
+  .note em{display:block;font-style:normal;color:var(--muted);font-size:10.5px;margin-top:2px}
+  .sk{padding:12px}
+  .sk i{display:block;border-radius:6px;background:linear-gradient(90deg,#eef0f3,#f7f8fa,#eef0f3);
+    background-size:200% 100%;animation:skm 1.3s linear infinite}
+  .sk .a{height:52px;margin-bottom:8px}
+  .sk .c{height:13px;margin-bottom:8px}
+  @keyframes skm{from{background-position:200% 0}to{background-position:-200% 0}}
+</style>
+  <link rel="icon" type="image/svg+xml" href="../assets/icon.svg">
+</head>
+<body>
+<div class="sk" id="sk"><i class="a"></i><i class="c"></i><i class="c"></i></div>
+<div id="app" hidden></div>
+<script>
+(function(){
+  var $ = function(s){ return document.querySelector(s); };
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function post(m){ try{ parent.postMessage(m,'*'); }catch(e){} }
+
+  function render(p){
+    var st = p.status || 'ok';
+    var accs = p.accounts || [];
+    var app = $('#app');
+    $('#sk').hidden = true; app.hidden = false;
+
+    if (!accs.length){
+      var msg = p.message || '该任务当前没有可展示的数据';
+      app.innerHTML = '<div class="np"><div class="box">'
+        + '<div class="hd"><span class="ic">茄</span><b>' + (st === 'running' ? '正在运行' : (st === 'no_accounts' ? '未配置账号' : '暂无数据')) + '</b></div>'
+        + '<p>' + esc(msg) + '</p>'
+        + '<div class="steps">'
+        +   '<span><i>1</i>补 QH 账号变量</span>'
+        +   '<span><i>2</i>点右上角 ↻ 刷新</span>'
+        + '</div></div>'
+        + (p.hint ? '<div class="note warn"><em>下一步：' + esc(p.hint) + '</em></div>' : '')
+        + '</div>';
+      height(); return;
+    }
+
+    var html = '<div class="np"><div class="rows">';
+    accs.forEach(function(a){
+      html += '<div class="r"><span class="k" title="' + esc(a.name) + '">' + esc(a.name) + '</span>'
+        + '<span class="v" title="' + esc(a.msg) + '">' + esc(a.msg || '—') + '</span></div>';
+    });
+    html += '</div></div>';
+    if (st === 'not_run_today' || st === 'running'){
+      html += '<div class="note ' + (st === 'running' ? 'blue' : 'warn') + '">' + esc(p.message || '') + '</div>';
+    }
+    app.innerHTML = html;
+    height();
+  }
+
+  function height(){
+    var h = document.documentElement.scrollHeight || document.body.scrollHeight;
+    post({ type:'wool:height', h: h });
+  }
+  window.addEventListener('message', function(ev){
+    var m = ev.data || {};
+    if (m.type === 'wool:data'){
+      try { render(m.payload || {}); } catch(e){ post({ type:'wool:error', message:String(e) }); }
+    }
+  });
+  window.addEventListener('resize', height);
+  post({ type:'wool:ready' });
+})();
+</script>
+</body>
+</html>

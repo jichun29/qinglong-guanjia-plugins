@@ -1,0 +1,111 @@
+{
+  "id": "maopu",
+  "name": "毛铺草本荟",
+  "version": "1.0.7",
+  "minAppVersion": "1.0.38",
+  "description": "读取「毛铺草本荟签到」任务日志，按账号汇总今日总积分、本次新增积分与签到状态。一天多次运行按账号取最新一次（不重复累加）。总积分与本次新增都为 0、且没有任何签到结果的无有效数据账号不再列出。",
+  "author": "无名氏",
+  "icon": "毛",
+  "category": "签到",
+  "entry": "view/index.html",
+  "changelog": "支持账号脱敏：manifest 声明 accountFields/nicknameFields/maskFields，宿主开启脱敏时这些字段统一下发掩码。",
+  "dataProvider": {
+    "provider": "task-log-fields",
+    "script": "jichun29/毛铺草本荟签到.js",
+    "timezone": "Asia/Shanghai",
+    "blockStart": "^\\[[\\d:]+\\] >>> 账号 \\d+/\\d+ : (\\S+)$",
+    "accountName": "👤 用户：(.+)$",
+    "fields": {
+      "points": {
+        "rx": "💰 总积分: (\\d+)",
+        "type": "int"
+      },
+      "gain": {
+        "rx": "（本次 \\+(-?\\d+)）",
+        "type": "int"
+      },
+      "status": {
+        "rx": "^(?:\\[[\\d:]+\\] )?(?:✔️|⏭️|✅)\\s*(今日已签到|签到失败：.+)$",
+        "type": "text"
+      }
+    },
+    "accountSkip": [
+      {
+        "rx": "完善个人信息后才能参与",
+        "label": "未完善个人信息"
+      },
+      {
+        "rx": "未授权|授权已失效|请先授权",
+        "label": "未授权"
+      }
+    ],
+    "hideEmptyAccounts": true,
+    "columns": [
+      {
+        "key": "name",
+        "label": "账号"
+      },
+      {
+        "key": "gain",
+        "label": "本次"
+      },
+      {
+        "key": "points",
+        "label": "总积分"
+      },
+      {
+        "key": "status",
+        "label": "签到"
+      }
+    ],
+    "metrics": [
+      {
+        "key": "points_sum",
+        "label": "总积分合计",
+        "field": "points",
+        "agg": "sum",
+        "unit": "分"
+      },
+      {
+        "key": "gain_sum",
+        "label": "本次新增合计",
+        "field": "gain",
+        "agg": "sum",
+        "unit": "分"
+      },
+      {
+        "key": "accounts",
+        "label": "账号数",
+        "agg": "count",
+        "unit": "个"
+      },
+      {
+        "key": "points_max",
+        "label": "最高积分",
+        "field": "points",
+        "agg": "max",
+        "unit": "分"
+      }
+    ],
+    "emptyReason": [
+      {
+        "rx": "([^\\n]*登录失败[^\\n]*)"
+      }
+    ]
+  },
+  "accountFields": [
+    "name",
+    "raw"
+  ],
+  "nicknameFields": [
+    "nickname",
+    "remark"
+  ],
+  "maskFields": [
+    "phone",
+    "email",
+    "openid",
+    "wxid",
+    "alias"
+  ]
+}

@@ -9,7 +9,8 @@
   "official": true,
   "adapts": "jichun29/zeeho_checkin.py",
   "changelogs": {
-    "1.0.0": "首个版本：按极核日志「签到任务/今日获取积分/当前积分/连续签到」解析。"
+    "1.0.0": "首个版本：按极核日志「签到任务/今日获取积分/当前积分/连续签到」解析。",
+    "1.0.1": "支持账号脱敏：manifest 声明 accountFields/nicknameFields/maskFields，宿主开启脱敏时这些字段统一下发掩码。"
   },
   "updated": "2026-12-08"
 }

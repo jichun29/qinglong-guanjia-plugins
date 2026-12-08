@@ -9,7 +9,8 @@
   "official": true,
   "adapts": "eleme/幸运星任务.py",
   "changelogs": {
-    "1.0.0": "首个版本：按幸运星日志「现有幸运星/本轮 +N」解析，附签到状态。"
+    "1.0.0": "首个版本：按幸运星日志「现有幸运星/本轮 +N」解析，附签到状态。",
+    "1.0.1": "支持账号脱敏：manifest 声明 accountFields/nicknameFields/maskFields，宿主开启脱敏时这些字段统一下发掩码。"
   },
   "updated": "2026-12-08"
 }

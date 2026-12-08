@@ -1,0 +1,101 @@
+{
+  "id": "jd-bean-report",
+  "name": "京东日报",
+  "version": "1.0.3",
+  "minAppVersion": "1.0.29",
+  "description": "读取「收益统计」日报日志：按账号呈现当日京豆、本月累计京豆、红包与水滴。",
+  "author": "无名氏",
+  "icon": "京",
+  "category": "日报",
+  "entry": "view/index.html",
+  "changelog": "支持账号脱敏：manifest 声明 accountFields/nicknameFields/maskFields，宿主开启脱敏时这些字段统一下发掩码。",
+  "dataProvider": {
+    "provider": "task-log-fields",
+    "script": "addasx233_JDOOOK_main/jd_sytj.py",
+    "timezone": "Asia/Shanghai",
+    "blockStart": "^======== (账号 \\S+|全部账号) ========",
+    "fields": {
+      "day_beans": {
+        "rx": "^\\d{2}\\.\\d{2}\\s+🥔x(\\d+)",
+        "type": "int"
+      },
+      "month_beans": {
+        "rx": "^20\\d\\d\\.\\d{2}\\s+🥔x(\\d+)",
+        "type": "int"
+      },
+      "month_red": {
+        "rx": "^20\\d\\d\\.\\d{2}\\s+.*🧧x(\\d+)",
+        "type": "int"
+      },
+      "month_water": {
+        "rx": "^20\\d\\d\\.\\d{2}\\s+.*💧x(\\d+)",
+        "type": "int"
+      },
+      "status": {
+        "rx": "^20\\d\\d\\.\\d{2}\\s+(🥔x\\d+.*)$",
+        "type": "text"
+      }
+    },
+    "columns": [
+      {
+        "key": "name",
+        "label": "账号"
+      },
+      {
+        "key": "day_beans",
+        "label": "当日"
+      },
+      {
+        "key": "month_beans",
+        "label": "本月"
+      },
+      {
+        "key": "month_red",
+        "label": "红包"
+      }
+    ],
+    "metrics": [
+      {
+        "key": "month_beans_sum",
+        "label": "本月京豆合计",
+        "field": "month_beans",
+        "agg": "max",
+        "unit": "豆"
+      },
+      {
+        "key": "day_beans_sum",
+        "label": "当日京豆合计",
+        "field": "day_beans",
+        "agg": "max",
+        "unit": "豆"
+      },
+      {
+        "key": "month_red_sum",
+        "label": "本月红包",
+        "field": "month_red",
+        "agg": "max",
+        "unit": "个"
+      }
+    ],
+    "emptyReason": [
+      {
+        "rx": "(请配置环境变量 JD_COOKIE[^\\n]*)"
+      }
+    ]
+  },
+  "accountFields": [
+    "name",
+    "raw"
+  ],
+  "nicknameFields": [
+    "nickname",
+    "remark"
+  ],
+  "maskFields": [
+    "phone",
+    "email",
+    "openid",
+    "wxid",
+    "alias"
+  ]
+}
