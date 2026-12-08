@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+  :root{
+    --tint:rgba(15,23,42,.05); --tint2:rgba(15,23,42,.06); --tint3:rgba(15,23,42,.07); --tint4:rgba(15,23,42,.035);
+    --soft:#f4f6f9; --soft2:#fafbfc; --soft3:#fbfcfd; --soft4:#f3f5f8;
+    --sk1:#eef0f3; --sk2:#f7f8fa; --solid:#fff;
+    --info-bg:#eef5ff; --info-ink:#1d4ed8;
+    --warn-bg:#fdf6e9; --warn-ink:#7c3f06;
+    --bad-bg:#fdeeec; --bad-ink:#8c1c1c;
+    --ok-ink:#15803d; --dot:#cfd6e0; --dot0:#b9c0ca; --strike:#d5dae2;
+    --ink:#0f172a; --ink2:#334155; --muted:#7a8699; --line:#eceef2;
+    --ok:#16a34a; --bad:#dc2626; --warn:#b45309; --blue:#2563eb;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:transparent}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    color:var(--ink);-webkit-font-smoothing:antialiased;font-size:12px;font-variant-numeric:tabular-nums}
+  .np{padding:10px 12px 11px}
+  .top{display:flex;align-items:flex-end;gap:10px}
+  .big{min-width:0}
+  .big .k{display:block;font-size:11px;color:var(--muted);margin-bottom:2px}
+  .big b{font-size:27px;font-weight:700;letter-spacing:-1px;line-height:1}
+  .big i{font-style:normal;font-size:11.5px;color:var(--muted);margin-left:2px}
+  .tags{display:flex;gap:5px;align-items:center;margin-left:auto;flex-wrap:wrap;justify-content:flex-end}
+  .bdg{display:inline-flex;align-items:center;gap:3px;padding:2px 6px;border-radius:6px;font-size:10.5px;
+    font-weight:600;background:var(--tint);color:var(--muted);white-space:nowrap}
+  .bdg.up{background:var(--tint);color:var(--ok-ink)}
+  .bdg.dn{background:var(--tint);color:var(--bad)}
+  .bdg.info{background:var(--tint2);color:var(--info-ink)}
+  .rows{margin-top:9px;border-top:1px solid var(--line)}
+  .r{display:grid;grid-template-columns:minmax(52px,1fr) minmax(46px,1.5fr) minmax(38px,auto) 14px;
+    align-items:center;gap:7px;padding:6px 0;border-bottom:1px solid var(--line)}
+  .r:last-child{border-bottom:0}
+  .r .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink2);font-size:11.5px}
+  .r .tk{height:6px;border-radius:3px;background:var(--tint2);overflow:hidden}
+  .r .tk i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,var(--blue),var(--blue))}
+  .r .pv{text-align:right;font-weight:650;letter-spacing:-.2px}
+  .r .sd{width:7px;height:7px;border-radius:50%;background:var(--dot);justify-self:center}
+  .r .sd.ok{background:var(--ok)}
+  .r .sd.bad{background:var(--bad)}
+  .more{margin-top:6px;width:100%;padding:5px 0;border:1px solid var(--line);border-radius:8px;background:var(--soft2);
+    color:var(--ink2);font-size:11px;cursor:pointer;font-family:inherit}
+  .more:hover{background:var(--soft4)}
+  .note{margin:9px 12px 11px;padding:8px 10px;border-radius:9px;font-size:11.5px;line-height:1.55;
+    background:var(--soft);color:var(--ink2)}
+  .note.warn{background:var(--warn-bg);color:var(--warn-ink)}
+  .note.bad{background:var(--bad-bg);color:var(--bad-ink)}
+  .note.blue{background:var(--info-bg);color:var(--info-ink)}
+  .note em{display:block;font-style:normal;color:var(--muted);font-size:10.5px;margin-top:2px}
+  .sk{padding:12px}
+  .sk i{display:block;border-radius:6px;background:linear-gradient(90deg,var(--sk1),var(--sk2),var(--sk1));
+    background-size:200% 100%;animation:skm 1.3s linear infinite}
+  .sk .a{height:24px;width:38%;margin-bottom:8px}
+  .sk .c{height:14px;margin-bottom:8px}
+  @keyframes skm{from{background-position:200% 0}to{background-position:-200% 0}}
+
+  /* 深色：深底 + 白/绿文字（绿色只给数字与强调）；由宿主 postMessage(wool:theme) 切换 */
+  html[data-theme="dark"]{
+    --ink:#f3f6fa; --ink2:#c8d2e0; --muted:#8b95a6; --line:rgba(255,255,255,.10);
+    --ok:#34d399; --bad:#f87171; --warn:#fbbf24; --blue:#60a5fa;
+    --tint:rgba(255,255,255,.06); --tint2:rgba(255,255,255,.08); --tint3:rgba(255,255,255,.10); --tint4:rgba(255,255,255,.04);
+    --soft:#1e232c; --soft2:#1b2028; --soft3:#1a1f27; --soft4:#242b35; --solid:#1c2028;
+    --sk1:#242a34; --sk2:#2f3743;
+    --info-bg:rgba(96,165,250,.14); --info-ink:#93c5fd;
+    --warn-bg:rgba(251,191,36,.14); --warn-ink:#fbbf24;
+    --bad-bg:rgba(248,113,113,.14); --bad-ink:#fca5a5;
+    --ok-ink:#4ade80; --dot:#3c4553; --dot0:#4a5462; --strike:#4a5462;
+    --pos:#4ade80;
+  }
+  html[data-theme="dark"] .big b,
+  html[data-theme="dark"] .r .pv,
+  html[data-theme="dark"] .r .v,
+  html[data-theme="dark"] .cell.g b{color:var(--pos)}
+</style>
+  <link rel="icon" type="image/svg+xml" href="../assets/icon.svg">
+</head>
+<body>
+<div class="sk" id="sk"><i class="a"></i><i class="c"></i><i class="c"></i><i class="c"></i></div>
+<div id="app" hidden></div>
+<script>
+(function(){
+  var $ = function(s){ return document.querySelector(s); };
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function post(m){ try{ parent.postMessage(m,'*'); }catch(e){} }
+  function num(v){ return (Math.round((v||0)*10)/10).toLocaleString('zh-CN'); }
+  var MAX = 3, open = false;
+
+  function render(p){
+    var st = p.status || 'ok';
+    var accs = p.accounts || [];
+    var M = {};
+    (p.stats || []).forEach(function(x){ if (x && x.key) M[x.key] = x; });
+    var val = function(k){ var s = M[k]; return s && typeof s.value === 'number' ? s.value : null; };
+    var app = $('#app');
+    $('#sk').hidden = true; app.hidden = false;
+
+    if (st !== 'ok' && !accs.length){
+      var cls = st === 'parse_failed' || st === 'error' ? 'bad' : (st === 'running' ? 'blue' : 'warn');
+      app.innerHTML = '<div class="note ' + cls + '">' + esc(p.message || '暂无数据')
+        + (p.hint ? '<em>下一步：' + esc(p.hint) + '</em>' : '') + '</div>';
+      height(); return;
+    }
+
+    var total = val('points_sum'), gain = val('gain_sum');
+    var top = Math.max.apply(null, accs.map(function(a){ return a.points || 0; }).concat([1]));
+    var gCls = gain > 0 ? 'up' : (gain < 0 ? 'dn' : '');
+    var rows = open ? accs : accs.slice(0, MAX);
+
+    var html = '<div class="np"><div class="top">'
+      + '<div class="big"><span class="k">当前积分合计</span><b>' + (total == null ? '—' : num(total)) + '</b><i>分</i></div>'
+      + '<div class="tags">'
+      +   '<span class="bdg ' + gCls + '">今日 ' + (gain == null ? '—' : (gain > 0 ? '+' : '') + num(gain)) + ' 分</span>'
+      +   
+      +   '<span class="bdg">' + accs.length + ' 个账号</span>'
+      + '</div></div><div class="rows">';
+
+    rows.forEach(function(a){
+      var pv = a.points || 0, w = Math.max(2, Math.round(pv / top * 100));
+      var ok = /成功/.test(String(a.sign || '')) && !/失败/.test(String(a.sign || ''));
+      var bad = /失败/.test(String(a.sign || '')) || !!a.failed;
+      html += '<div class="r">'
+        + '<span class="nm" title="' + esc(a.name) + '">' + esc(a.name) + '</span>'
+        + '<span class="tk"><i style="width:' + w + '%"></i></span>'
+        + '<span class="pv">' + num(pv) + '</span>'
+        + '<span class="sd ' + (bad ? 'bad' : (ok ? 'ok' : '')) + '" title="' + esc(a.sign || '未签到') + '"></span>'
+        + '</div>';
+    });
+    html += '</div>';
+    if (accs.length > MAX){
+      html += '<button class="more" id="more">' + (open ? '收起，只看前 ' + MAX + ' 个号' : '展开全部 ' + accs.length + ' 个号') + '</button>';
+    }
+    html += '</div>';
+    if (p.hidden_accounts > 0){
+      html += '<div class="note">已隐藏 ' + p.hidden_accounts
+        + ' 个无有效数据的账号（未完善个人信息/未授权，补齐后自动显示）</div>';
+    }
+    if (st === 'not_run_today' || st === 'running'){
+      html += '<div class="note ' + (st === 'running' ? 'blue' : 'warn') + '">' + esc(p.message || '') + '</div>';
+    }
+    app.innerHTML = html;
+    var m = $('#more');
+    if (m) m.onclick = function(){ open = !open; render(p); };
+    height();
+  }
+
+  function height(){
+    var h = document.documentElement.scrollHeight || document.body.scrollHeight;
+    post({ type:'wool:height', h: h });
+  }
+  window.addEventListener('message', function(ev){
+    var m = ev.data || {};
+    if (m.type === 'wool:data'){
+      try { render(m.payload || {}); } catch(e){ post({ type:'wool:error', message:String(e) }); }
+    }
+  });
+  window.addEventListener('resize', height);
+    /* 主题：宿主通过 postMessage 下发（wool:theme / wool:data 都带 theme） */
+  function applyTheme(t){
+    try { document.documentElement.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light'); } catch(e){}
+  }
+  window.addEventListener('message', function(ev){
+    var m = ev.data || {};
+    if (m && m.theme) applyTheme(m.theme);
+  });
+  try {
+    if (!document.documentElement.getAttribute('data-theme')){
+      applyTheme(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    }
+  } catch(e){}
+
+post({ type:'wool:ready' });
+})();
+</script>
+</body>
+</html>

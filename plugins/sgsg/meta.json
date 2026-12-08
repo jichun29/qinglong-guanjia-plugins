@@ -1,0 +1,15 @@
+{
+ "id": "sgsg",
+ "name": "深工会养号",
+ "summary": "每账号当前积分、今日获取积分、累计积分与 17 项任务完成进度。",
+ "description": "读取「深工会养号(yyb-go版)」（jichun29/sgsg_yanghao.js）日志：当前积分/累计积分取账号块最后一次打印值，今日获取积分取 [RESULT] 行，任务完成取「任务完成=16/17」。",
+ "author": "无名氏",
+ "icon": "工",
+ "category": "签到",
+ "official": true,
+ "adapts": "jichun29/sgsg_yanghao.js",
+ "updated": "2026-12-08",
+ "changelogs": {
+  "1.0.0": "首个版本：按 sgsg_yanghao.js 真实日志解析当前积分 / 今日获取 / 累计积分 / 任务完成。"
+ }
+}

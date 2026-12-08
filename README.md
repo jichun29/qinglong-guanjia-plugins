@@ -101,3 +101,11 @@ https://cdn.jsdelivr.net/gh/jichun29/qinglong-guanjia-plugins@main/
 ## 声明
 
 插件仅用于读取你自己任务日志里的统计数字并展示，不修改任何任务、脚本、变量或日志。
+
+## 图标规范（强制）
+
+1. 必须用**官方或图标库的真实图**（品牌官方 App 图标 / 公开图标库同款），禁止文字、字母、emoji 占位，禁止自己重绘。
+2. 图标文件随插件包分发，放 `plugins/<id>/<ver>/assets/icon.png`；`manifest.json` 的 `icon` 写包内实际路径（`"icon": "assets/icon.png"`），`plugins/<id>/meta.json` 与 `index.json` 条目保持同一个值。
+3. 按小尺寸压缩：卡片只显示 28–44 px，等比缩到 128×128（或 ≤96）后量化/无损压缩，保留透明通道、不裁主体；压缩前后字节数写进 `changelog.md`。
+4. 彩色 logo 不放 `icon.dark.png`（宿主会回落到同一张）；只有深色字标才补深色版。
+5. 发布前自检：`unzip -l dist/<id>-<ver>.zip | grep assets/icon` 必须在包里，且 `curl -s -o /dev/null -w '%{http_code}\n' <管家>/api/wool/icon/<id>` 返 200。

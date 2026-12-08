@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>深工会养号</title>
+<style>
+  :root{
+    --ink:#0f172a; --ink2:#334155; --muted:#7a8699; --line:#eceef2;
+    --soft:#f5f7fa; --soft2:#fafbfc; --solid:#fff;
+    --ok:#16a34a; --bad:#dc2626; --badbg:#fdeeec;
+    --accent:#b3261e; --accentbg:#fbf0ef;
+    --sk1:#eef0f3; --sk2:#f7f8fa;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:transparent}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    color:var(--ink);-webkit-font-smoothing:antialiased;font-size:12px;font-variant-numeric:tabular-nums}
+  .wrap{padding:10px 12px 11px}
+  .hd{display:flex;align-items:flex-end;gap:10px}
+  .hd .lb{font-size:10.5px;color:var(--muted);line-height:1.2}
+  .hd .vv{font-size:27px;font-weight:700;letter-spacing:-1px;line-height:1;margin-top:3px}
+  .hd .vv small{font-size:11px;font-weight:500;color:var(--muted);margin-left:2px;letter-spacing:0}
+  .hd .chg{margin-left:auto;padding:3px 8px;border-radius:999px;font-size:11px;font-weight:650;
+    background:var(--soft);color:var(--muted);white-space:nowrap}
+  .hd .chg.up{background:var(--accentbg);color:var(--accent)}
+  .figs{display:flex;align-items:baseline;gap:14px;margin-top:9px;flex-wrap:wrap}
+  .figs .f{display:flex;align-items:baseline;gap:4px}
+  .figs .f span{font-size:10.5px;color:var(--muted)}
+  .figs .f b{font-size:13px;font-weight:650}
+  .figs .sep{width:1px;height:11px;background:var(--line);align-self:center}
+  .acc{margin-top:10px;border-top:1px solid var(--line)}
+  .acc .a{padding:7px 0 6px;border-bottom:1px solid var(--line)}
+  .acc .a:last-child{border-bottom:0}
+  .acc .r1{display:flex;align-items:baseline;gap:8px}
+  .acc .r1 .nm{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+    color:var(--ink2);font-size:11.5px}
+  .acc .r1 .pv{font-weight:650;letter-spacing:-.2px}
+  .acc .r1 .g{font-size:11px;color:var(--muted);min-width:40px;text-align:right}
+  .acc .r1 .g.up{color:var(--ok)}
+  .acc .bar{margin-top:5px;height:4px;border-radius:2px;background:var(--line);overflow:hidden}
+  .acc .bar i{display:block;height:100%;border-radius:2px;background:var(--accent)}
+  .acc .r2{margin-top:3px;font-size:10.5px;color:var(--muted)}
+  .note{margin-top:9px;padding:7px 9px;border-radius:9px;background:var(--soft);color:var(--ink2);
+    font-size:11px;line-height:1.55}
+  .note.bad{background:var(--badbg);color:var(--bad)}
+  .sk{padding:12px}
+  .sk i{display:block;border-radius:6px;background:linear-gradient(90deg,var(--sk1),var(--sk2),var(--sk1));
+    background-size:200% 100%;animation:skm 1.3s linear infinite}
+  .sk .a{height:24px;width:42%;margin-bottom:8px}
+  .sk .c{height:18px;margin-bottom:7px}
+  @keyframes skm{from{background-position:200% 0}to{background-position:-200% 0}}
+  html[data-theme="dark"]{
+    --ink:#f3f6fa; --ink2:#c8d2e0; --muted:#8b95a6; --line:rgba(255,255,255,.10);
+    --soft:#1e232c; --soft2:#1b2028; --solid:#1c2028; --sk1:#242a34; --sk2:#2f3743;
+    --ok:#4ade80; --bad:#f87171; --badbg:rgba(248,113,113,.14);
+    --accent:#ff8a80; --accentbg:rgba(255,138,128,.13);
+  }
+  html[data-theme="dark"] .hd .vv{color:var(--accent)}
+</style>
+<link rel="icon" type="image/png" href="../assets/icon.png">
+</head>
+<body>
+<div class="sk" id="sk"><i class="a"></i><i class="c"></i><i class="c"></i></div>
+<div id="app" hidden></div>
+<script>
+(function(){
+  var $ = function(s){ return document.querySelector(s); };
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function post(m){ try{ parent.postMessage(m,'*'); }catch(e){} }
+  function num(v){ var n = (v==null?null:Number(v)); if(n==null||isNaN(n)) return '—';
+    return (Math.round(n*100)/100).toLocaleString('zh-CN'); }
+  function height(){
+    var h = document.documentElement.scrollHeight || document.body.scrollHeight;
+    post({ type:'wool:height', h: h });
+  }
+  function applyTheme(t){
+    try { document.documentElement.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light'); } catch(e){}
+  }
+  window.addEventListener('message', function(ev){
+    var m = ev.data || {};
+    if (m.theme) applyTheme(m.theme);
+    if (m.type === 'wool:data'){
+      try { render(m.payload || {}); } catch(e){ post({ type:'wool:error', message:String(e) }); }
+    }
+  });
+  window.addEventListener('resize', height);
+  try {
+    if (!document.documentElement.getAttribute('data-theme')){
+      applyTheme(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    }
+  } catch(e){}
+
+  function render(p){
+    var app = $('#app');
+    $('#sk').hidden = true; app.hidden = false;
+    var accs = (p.accounts || []).slice();
+    var st = p.status || 'ok';
+    if (!accs.length){
+      app.innerHTML = '<div class="wrap"><div class="note ' + ((st === 'parse_failed' || st === 'error') ? 'bad' : '')
+        + '">' + esc(p.message || '暂无数据') + (p.hint ? '<br>' + esc(p.hint) : '') + '</div></div>';
+      height(); return;
+    }
+    var M = {};
+    (p.stats || []).forEach(function(x){ if (x && x.key) M[x.key] = x.value; });
+    var gain = (M.gain_sum == null ? null : M.gain_sum);
+    var tot = 0, hasTot = false;
+    accs.forEach(function(a){ if (typeof a.total === 'number'){ tot += a.total; hasTot = true; } });
+
+    var html = '<div class="wrap"><div class="hd">'
+      + '<div><div class="lb">当前积分合计</div><div class="vv">'
+      + (M.points_sum == null ? '—' : num(M.points_sum)) + '<small>分</small></div></div>'
+      + '<span class="chg' + (gain > 0 ? ' up' : '') + '">今日 '
+      + (gain == null ? '—' : ((gain > 0 ? '+' : '') + num(gain))) + '</span></div>';
+
+    /* 一行数据带：累计 / 账号数 / 有今日收益的号数 —— 与 vivo 的方框信息带区分开 */
+    var upN = accs.filter(function(a){ return typeof a.gain === 'number' && a.gain > 0; }).length;
+    html += '<div class="figs">'
+      + '<div class="f"><span>累计</span><b>' + (hasTot ? num(tot) : '—') + '</b></div>'
+      + '<i class="sep"></i>'
+      + '<div class="f"><span>账号</span><b>' + accs.length + '</b></div>'
+      + '<i class="sep"></i>'
+      + '<div class="f"><span>今日有进账</span><b>' + upN + ' 个</b></div>'
+      + '</div>';
+
+    html += '<div class="acc">' + accs.slice(0, 8).map(function(a){
+      var g = (typeof a.gain === 'number') ? a.gain : null;
+      var done = (typeof a.tasks_done === 'number') ? a.tasks_done : null;
+      var all = (typeof a.tasks_total === 'number') ? a.tasks_total : null;
+      var pct = (done != null && all) ? Math.max(2, Math.min(100, Math.round(done / all * 100))) : 0;
+      return '<div class="a"><div class="r1">'
+        + '<span class="nm" title="' + esc(a.name) + '">' + esc(a.name) + '</span>'
+        + '<span class="pv">' + (a.points == null ? '—' : num(a.points)) + '</span>'
+        + '<span class="g' + (g > 0 ? ' up' : '') + '">' + (g == null ? '—' : ((g > 0 ? '+' : '') + num(g))) + '</span>'
+        + '</div>'
+        + (done != null && all ? '<div class="bar"><i style="width:' + pct + '%"></i></div>' : '')
+        + '<div class="r2">' + (done != null && all ? '任务 ' + done + '/' + all : '任务进度未打印')
+        + (typeof a.total === 'number' ? ' · 累计 ' + num(a.total) : '') + '</div></div>';
+    }).join('') + '</div>';
+
+    if (st === 'not_run_today' || st === 'running'){
+      html += '<div class="note">' + esc(p.message || '') + '</div>';
+    }
+    html += '</div>';
+    app.innerHTML = html;
+    height();
+  }
+
+  post({ type:'wool:ready' });
+})();
+</script>
+</body>
+</html>

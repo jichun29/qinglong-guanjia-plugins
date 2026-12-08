@@ -208,8 +208,17 @@
    "adapts": "jichun29/劲友家_我的礼品_yybgo.js",
    "installs": 0,
    "updated": "2026-12-08",
-   "minAppVersion": "1.0.29",
+   "minAppVersion": "1.2.3",
    "versions": [
+    {
+     "version": "1.0.10",
+     "url": "dist/jinyoujia-1.0.10.zip.b64",
+     "sha256": "2324cc4774aae4e3965ad36f8f5dc72d3a54ff857882676ab789aa4d28ac6300",
+     "size": 5911,
+     "encoding": "base64",
+     "minAppVersion": "1.2.3",
+     "changelog": "走势图改画「逐日新增收益」：某天有账号取码失败（429 熔断）没进日志时，累计合计会凭空掉一截，看着像亏损；改成只统计两天都在的账号的正增量。"
+    },
     {
      "version": "1.0.9",
      "url": "dist/jinyoujia-1.0.9.zip.b64",
@@ -904,9 +913,9 @@
    "id": "pinduoduo",
    "name": "拼多多果园",
    "summary": "水滴余额、当天浇水次数与签到结果，按 yyb-go 账号还原微信昵称。",
-   "description": "读取「拼多多果园·浇水任务」(pdd_manor_run.sh) 日志：账号块一次一行，取每个账号的「最终水滴」（余额）、「浇水 N 次」与签到结果；当天多次运行按账号取最新一次带数值的结果，不累加。登录被拦（43042）或没有任何数值的账号不出行，只在卡片底部给「已隐藏 N 个无有效数据的账号」。",
+   "description": "读取「拼多多果园·浇水任务」(pdd_manor_run.sh) 日志：账号块一次一行，取每个账号的「最终水滴」（余额）、「浇水 N 次」与签到结果；当天多次运行按账号取最新一次带数值的结果，不累加。登录被拦（43042）或没有任何数值的账号不出行，只在卡片底部给「已隐藏 N 个无有效数据的账号」。图标为拼多多官方 logo（128×128 压缩版，随包分发）。",
    "author": "无名氏",
-   "icon": "拼",
+   "icon": "assets/icon.png",
    "category": "农场",
    "official": true,
    "adapts": "pdd_manor_run.sh",
@@ -914,6 +923,15 @@
    "updated": "2026-12-08",
    "minAppVersion": "1.0.29",
    "versions": [
+    {
+     "version": "1.0.1",
+     "url": "dist/pinduoduo-1.0.1.zip.b64",
+     "sha256": "a173138ce91f7e179298aae42744fc2b961b1e11e3b15dfef4c9335bb3a96be4",
+     "size": 8829,
+     "encoding": "base64",
+     "minAppVersion": "1.0.29",
+     "changelog": "图标换成拼多多官方 logo（1024→128 等比缩放 + 量化压缩，522,864→2,986 字节），manifest 的 icon 指向包内 assets/icon.png，不再使用「拼」字占位图。"
+    },
     {
      "version": "1.0.0",
      "url": "dist/pinduoduo-1.0.0.zip.b64",
@@ -924,6 +942,56 @@
      "changelog": "首个版本：按 pdd_manor_run.sh 真实日志解析水滴余额 / 浇水次数 / 签到结果；无有效数据账号隐藏并计数。"
     }
    ]
+  },
+  {
+   "id": "vivo",
+   "installs": 0,
+   "versions": [
+    {
+     "version": "1.0.0",
+     "url": "dist/vivo-1.0.0.zip.b64",
+     "sha256": "f9615dec5ae6d6316a1afcda784298d8d1063efbd95933f4722fa58584c5bbef",
+     "size": 5937,
+     "encoding": "base64",
+     "minAppVersion": "1.0.38",
+     "changelog": "首个版本：按 vivo_jifen_yybgo.py 真实日志解析当前积分 / 今日新增 / 会员等级 / 主签到。"
+    }
+   ],
+   "name": "vivo 积分任务",
+   "summary": "当前积分 + 今日新增 + 会员等级 + 主签到结果，账号多时逐号列出。",
+   "description": "读取「vivo积分任务」（jichun29/vivo_jifen_yybgo.py）日志：当前积分取本次运行结束时的余额（[完成] 行的箭头右侧值），今日新增按当日基线做差，会员等级与主签到取日志原文。",
+   "author": "无名氏",
+   "icon": "v",
+   "category": "签到",
+   "official": true,
+   "adapts": "jichun29/vivo_jifen_yybgo.py",
+   "updated": "2026-12-08",
+   "minAppVersion": "1.0.38"
+  },
+  {
+   "id": "sgsg",
+   "installs": 0,
+   "versions": [
+    {
+     "version": "1.0.0",
+     "url": "dist/sgsg-1.0.0.zip.b64",
+     "sha256": "dd61038d1382d06415ba04fc59e175a5a65867e9d7b302518410181f5f9dc095",
+     "size": 5872,
+     "encoding": "base64",
+     "minAppVersion": "1.0.38",
+     "changelog": "首个版本：按 sgsg_yanghao.js 真实日志解析当前积分 / 今日获取 / 累计积分 / 任务完成。"
+    }
+   ],
+   "name": "深工会养号",
+   "summary": "每账号当前积分、今日获取积分、累计积分与 17 项任务完成进度。",
+   "description": "读取「深工会养号(yyb-go版)」（jichun29/sgsg_yanghao.js）日志：当前积分/累计积分取账号块最后一次打印值，今日获取积分取 [RESULT] 行，任务完成取「任务完成=16/17」。",
+   "author": "无名氏",
+   "icon": "工",
+   "category": "签到",
+   "official": true,
+   "adapts": "jichun29/sgsg_yanghao.js",
+   "updated": "2026-12-08",
+   "minAppVersion": "1.0.38"
   }
  ]
 }

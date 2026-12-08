@@ -1,0 +1,114 @@
+{
+  "id": "sgsg",
+  "name": "深工会养号",
+  "version": "1.0.0",
+  "minAppVersion": "1.0.38",
+  "description": "读取「深工会养号(yyb-go版)」（jichun29/sgsg_yanghao.js）日志：每账号当前积分、今日获取积分、累计积分与任务完成进度。",
+  "author": "无名氏",
+  "icon": "工",
+  "category": "签到",
+  "entry": "view/index.html",
+  "changelog": "首个版本：按 sgsg_yanghao.js 真实日志解析当前积分 / 今日获取 / 累计积分 / 任务完成。",
+  "dataProvider": {
+    "provider": "task-log-fields",
+    "script": "jichun29/sgsg_yanghao.js",
+    "timezone": "Asia/Shanghai",
+    "blockStart": "^\\[(\\S+?)#\\d+\\] 开始执行 @",
+    "fields": {
+      "points": {
+        "rx": "当前积分=(\\d+)",
+        "type": "int",
+        "pick": "last"
+      },
+      "total": {
+        "rx": "累计积分=(\\d+)",
+        "type": "int",
+        "pick": "last"
+      },
+      "tasks_done": {
+        "rx": "任务完成=(\\d+)/",
+        "type": "int",
+        "pick": "last"
+      },
+      "tasks_total": {
+        "rx": "任务完成=\\d+/(\\d+)",
+        "type": "int",
+        "pick": "last"
+      },
+      "phone": {
+        "rx": "手机号=(\\d{11})",
+        "type": "text"
+      }
+    },
+    "columns": [
+      {
+        "key": "name",
+        "label": "账号"
+      },
+      {
+        "key": "points",
+        "label": "当前积分"
+      },
+      {
+        "key": "gain",
+        "label": "今日"
+      },
+      {
+        "key": "total",
+        "label": "累计"
+      }
+    ],
+    "metrics": [
+      {
+        "key": "points_sum",
+        "label": "当前积分合计",
+        "field": "points",
+        "agg": "sum",
+        "unit": "分"
+      },
+      {
+        "key": "gain_sum",
+        "label": "今日积分",
+        "field": "gain",
+        "agg": "sum",
+        "unit": "分"
+      },
+      {
+        "key": "accounts",
+        "label": "账号数",
+        "agg": "count",
+        "unit": "个"
+      }
+    ],
+    "emptyReason": [
+      {
+        "rx": "(取数完成：可用 0 个[^\\n]*)"
+      }
+    ],
+    "todayGain": {
+      "field": "points",
+      "key": "gain"
+    },
+    "trend": {
+      "series": "daily-gain",
+      "field": "points",
+      "label": "今日积分",
+      "unit": "分"
+    }
+  },
+  "accountFields": [
+    "name",
+    "raw"
+  ],
+  "nicknameFields": [
+    "nickname",
+    "remark"
+  ],
+  "maskFields": [
+    "phone",
+    "email",
+    "openid",
+    "wxid",
+    "alias"
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "id": "vivo",
+  "name": "vivo 积分任务",
+  "version": "1.0.0",
+  "minAppVersion": "1.0.38",
+  "description": "读取「vivo积分任务」（jichun29/vivo_jifen_yybgo.py）日志：当前积分、今日新增、会员等级与主签到结果；任务中心完成数一并列出。",
+  "author": "无名氏",
+  "icon": "v",
+  "category": "签到",
+  "entry": "view/index.html",
+  "changelog": "首个版本：按 vivo_jifen_yybgo.py 真实日志解析当前积分 / 今日新增 / 会员等级 / 主签到。",
+  "dataProvider": {
+    "provider": "task-log-fields",
+    "script": "jichun29/vivo_jifen_yybgo.py",
+    "timezone": "Asia/Shanghai",
+    "blockStart": "^>>> \\[\\d+/\\d+\\] (\\S+)$",
+    "fields": {
+      "level": {
+        "rx": "\\[登录态\\] 等级=(\\S+?)\\s+积分=",
+        "type": "text"
+      },
+      "points": {
+        "rx": "\\[完成\\][^\\n]*?积分\\s*\\d+\\s*→\\s*(\\d+)",
+        "type": "int",
+        "pick": "last"
+      },
+      "sign": {
+        "rx": "SPA主签到：\\{'action': '([a-z]+)'",
+        "type": "text"
+      },
+      "tasks_done": {
+        "rx": "\\[任务中心\\] 汇总 \\{'completed': (\\d+)",
+        "type": "int"
+      },
+      "tasks_already": {
+        "rx": "\\[任务中心\\] 汇总 \\{[^}]*'already': (\\d+)",
+        "type": "int"
+      },
+      "answer_points": {
+        "rx": "\\[积分答题\\] \\{[^}]*'points': (\\d+)",
+        "type": "int"
+      },
+      "phone": {
+        "rx": "账号 \\S+?\\((\\d{3}\\*{4}\\d{4})\\)",
+        "type": "text"
+      }
+    },
+    "columns": [
+      {
+        "key": "name",
+        "label": "账号"
+      },
+      {
+        "key": "points",
+        "label": "当前积分"
+      },
+      {
+        "key": "gain",
+        "label": "今日"
+      },
+      {
+        "key": "level",
+        "label": "等级"
+      }
+    ],
+    "metrics": [
+      {
+        "key": "points_sum",
+        "label": "当前积分合计",
+        "field": "points",
+        "agg": "sum",
+        "unit": "分"
+      },
+      {
+        "key": "gain_sum",
+        "label": "今日新增",
+        "field": "gain",
+        "agg": "sum",
+        "unit": "分"
+      },
+      {
+        "key": "accounts",
+        "label": "账号数",
+        "agg": "count",
+        "unit": "个"
+      }
+    ],
+    "emptyReason": [
+      {
+        "rx": "(缺少 vivo 账号环境变量[^\\n]*)"
+      }
+    ],
+    "accountNameEnv": "VIVO_OPENIDS",
+    "todayGain": {
+      "field": "points",
+      "key": "gain"
+    }
+  },
+  "accountFields": [
+    "name",
+    "raw"
+  ],
+  "nicknameFields": [
+    "nickname",
+    "remark"
+  ],
+  "maskFields": [
+    "phone",
+    "email",
+    "openid",
+    "wxid",
+    "alias"
+  ]
+}

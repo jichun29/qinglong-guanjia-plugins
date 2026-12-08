@@ -1,0 +1,15 @@
+{
+ "id": "vivo",
+ "name": "vivo 积分任务",
+ "summary": "当前积分 + 今日新增 + 会员等级 + 主签到结果，账号多时逐号列出。",
+ "description": "读取「vivo积分任务」（jichun29/vivo_jifen_yybgo.py）日志：当前积分取本次运行结束时的余额（[完成] 行的箭头右侧值），今日新增按当日基线做差，会员等级与主签到取日志原文。",
+ "author": "无名氏",
+ "icon": "v",
+ "category": "签到",
+ "official": true,
+ "adapts": "jichun29/vivo_jifen_yybgo.py",
+ "updated": "2026-12-08",
+ "changelogs": {
+  "1.0.0": "首个版本：按 vivo_jifen_yybgo.py 真实日志解析当前积分 / 今日新增 / 会员等级 / 主签到。"
+ }
+}

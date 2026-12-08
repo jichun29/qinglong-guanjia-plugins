@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+  :root{
+    --ink:#0f172a; --ink2:#334155; --muted:#7a8699; --line:#eceef2;
+    --soft:#f6f8fb; --soft2:#fbfcfd; --tint:rgba(15,23,42,.05); --tint2:rgba(15,23,42,.07);
+    --sk1:#eef0f3; --sk2:#f7f8fa;
+    --ok:#15803d; --warn:#b45309; --bad:#b91c1c;
+    --water:#2f8fe0; --water2:#7cc4f8; --chip:#eef3f9;
+    --info-bg:#eef5ff; --info-ink:#1d4ed8;
+    --warn-bg:#fdf6e9; --warn-ink:#7c3f06;
+    --bad-bg:#fdeeec; --bad-ink:#8c1c1c;
+  }
+  html[data-theme="dark"]{
+    --ink:#f3f6fa; --ink2:#c8d2e0; --muted:#8b95a6; --line:rgba(255,255,255,.10);
+    --soft:#1e232c; --soft2:#1a1f27; --tint:rgba(255,255,255,.06); --tint2:rgba(255,255,255,.09);
+    --sk1:#242a34; --sk2:#2f3743;
+    --ok:#4ade80; --warn:#fbbf24; --bad:#f87171;
+    --water:#60a5fa; --water2:#93c5fd; --chip:rgba(255,255,255,.07);
+    --info-bg:rgba(96,165,250,.14); --info-ink:#93c5fd;
+    --warn-bg:rgba(251,191,36,.14); --warn-ink:#fbbf24;
+    --bad-bg:rgba(248,113,113,.14); --bad-ink:#fca5a5;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:transparent}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    color:var(--ink);-webkit-font-smoothing:antialiased;font-size:12px;font-variant-numeric:tabular-nums}
+  .w{padding:11px 12px 10px}
+
+  /* 头部：水滴主数字 + 两枚胶囊 */
+  .hd{display:flex;align-items:flex-end;gap:10px}
+  .kpi{min-width:0}
+  .kpi .k{display:block;font-size:11px;color:var(--muted);margin-bottom:2px}
+  .kpi b{font-size:28px;font-weight:750;letter-spacing:-1.2px;line-height:1}
+  .kpi i{font-style:normal;font-size:11.5px;color:var(--muted);margin-left:2px}
+  .side{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;align-items:center}
+  .pill{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:999px;
+    background:var(--chip);color:var(--ink2);font-size:10.5px;font-weight:600;white-space:nowrap}
+  .pill b{font-size:11.5px;font-weight:750;color:var(--ink)}
+  .meta{display:flex;gap:8px;align-items:center;margin-top:7px;color:var(--muted);font-size:10.5px;flex-wrap:wrap}
+  .meta .sep{width:3px;height:3px;border-radius:50%;background:var(--line)}
+
+  /* 账号行：状态点 + 名字 + 水位刻度 + 余额 + 浇水徽标 */
+  .list{margin-top:8px;border-top:1px solid var(--line)}
+  .ar{display:grid;grid-template-columns:minmax(0,1fr) 84px auto 40px;align-items:center;gap:8px;
+    padding:7px 0;border-bottom:1px solid var(--line)}
+  .ar:last-child{border-bottom:0}
+  .nm{display:flex;align-items:center;gap:6px;min-width:0}
+  .nm .dot{width:7px;height:7px;border-radius:50%;background:var(--water);flex:0 0 auto}
+  .nm .dot.zero{background:var(--line)}
+  .nm .tx{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink2);font-size:11.5px}
+  .meter{display:grid;grid-template-columns:repeat(10,1fr);gap:2px;height:9px}
+  .meter i{display:block;border-radius:2px;background:var(--tint2)}
+  .meter i.f{background:linear-gradient(180deg,var(--water2),var(--water))}
+  .bv{text-align:right;font-weight:700;font-size:12.5px;letter-spacing:-.3px}
+  .bv em{font-style:normal;font-size:10px;color:var(--muted);font-weight:500;margin-left:2px}
+  .wv{justify-self:end;font-size:10px;color:var(--muted);background:var(--tint);border-radius:6px;
+    padding:2px 5px;white-space:nowrap}
+  .wv.hot{color:var(--water);background:var(--chip);font-weight:650}
+
+  .more{margin-top:7px;width:100%;padding:5px 0;border:1px solid var(--line);border-radius:8px;
+    background:var(--soft2);color:var(--ink2);font-size:11px;cursor:pointer;font-family:inherit}
+  .more:hover{background:var(--soft)}
+
+  /* 底部：隐藏账号提示（只给数量，不列账号） */
+  .foot{margin-top:8px;display:flex;align-items:center;gap:6px;color:var(--muted);font-size:10.5px;
+    padding-top:7px;border-top:1px dashed var(--line)}
+  .foot .eye{width:11px;height:11px;border-radius:50%;border:1px solid var(--line);position:relative;flex:0 0 auto}
+  .foot .eye:after{content:"";position:absolute;left:5px;top:-2px;width:1px;height:14px;
+    background:var(--line);transform:rotate(45deg)}
+  .note{margin:9px 12px 11px;padding:8px 10px;border-radius:9px;font-size:11.5px;line-height:1.55;
+    background:var(--soft);color:var(--ink2)}
+  .note.warn{background:var(--warn-bg);color:var(--warn-ink)}
+  .note.bad{background:var(--bad-bg);color:var(--bad-ink)}
+  .note.blue{background:var(--info-bg);color:var(--info-ink)}
+  .note em{display:block;font-style:normal;color:var(--muted);font-size:10.5px;margin-top:2px}
+
+  .sk{padding:12px}
+  .sk i{display:block;border-radius:6px;background:linear-gradient(90deg,var(--sk1),var(--sk2),var(--sk1));
+    background-size:200% 100%;animation:sm 1.3s linear infinite}
+  .sk .a{height:26px;width:42%;margin-bottom:9px}
+  .sk .c{height:13px;margin-bottom:8px}
+  @keyframes sm{from{background-position:200% 0}to{background-position:-200% 0}}
+</style>
+</head>
+<body>
+<div class="sk" id="sk"><i class="a"></i><i class="c"></i><i class="c"></i><i class="c"></i></div>
+<div id="app" hidden></div>
+<script>
+(function(){
+  var $ = function(s){ return document.querySelector(s); };
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function post(m){ try{ parent.postMessage(m,'*'); }catch(e){} }
+  function num(v){ var n = (v==null?null:Number(v)); if(n==null||isNaN(n)) return '—';
+    return (Math.round(n*10)/10).toLocaleString('zh-CN'); }
+  function pickName(s){ s = String(s==null?'':s).replace(/^账号\s+/, ''); return s; }
+
+  function applyTheme(t){
+    try{ document.documentElement.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light'); }catch(e){}
+  }
+  window.addEventListener('message', function(ev){
+    var m = ev.data || {};
+    if (m.theme) applyTheme(m.theme);
+    if (m.type === 'wool:data'){
+      try{ render(m.payload || {}); }catch(e){ post({type:'wool:error', message:String(e)}); }
+    }
+  });
+  try{
+    if (!document.documentElement.getAttribute('data-theme')){
+      applyTheme(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    }
+  }catch(e){}
+
+  function height(){ post({type:'wool:height', h: document.documentElement.scrollHeight || document.body.scrollHeight}); }
+  window.addEventListener('resize', height);
+
+  var MAX = 4, open = false;
+
+  function showEmpty(app, p, st){
+    var cls = (st==='parse_failed'||st==='error') ? 'bad' : (st==='running' ? 'blue' : 'warn');
+    app.innerHTML = '<div class="note '+cls+'">' + esc(p.message || '暂无数据')
+      + (p.hint ? '<em>下一步：' + esc(p.hint) + '</em>' : '') + '</div>';
+    height();
+  }
+
+  function render(p){
+    var st = p.status || 'ok';
+    var accs = (p.accounts || []).slice();
+    var app = $('#app');
+    $('#sk').hidden = true; app.hidden = false;
+    if (st !== 'ok' && st !== 'not_run_today' && !accs.length){ showEmpty(app, p, st); return; }
+    if (!accs.length){ showEmpty(app, p, st === 'ok' ? 'no_data' : st); return; }
+
+    accs.sort(function(a,b){ return (Number(b.balance)||0) - (Number(a.balance)||0); });
+    var top = Math.max.apply(null, accs.map(function(a){ return Math.abs(Number(a.balance)||0); }).concat([1]));
+    var M = {};
+    (p.stats || []).forEach(function(x){ if (x && x.key) M[x.key] = x; });
+    var val = function(k){ var s = M[k]; return s && typeof s.value === 'number' ? s.value : null; };
+    var pr = p.primary || {};
+    var main = (pr.value == null ? val('balance_sum') : pr.value);
+
+    var watered = val('watered_sum'), cnt = val('accounts');
+    var h = '<div class="w"><div class="hd"><div class="kpi"><span class="k">' + esc(pr.label || '水滴余额合计') + '</span>'
+      + '<b>' + num(main) + '</b><i>' + esc(pr.unit || '滴') + '</i></div><div class="side">';
+    if (watered != null) h += '<span class="pill">浇水 <b>' + num(watered) + '</b> 次</span>';
+    h += '<span class="pill"><b>' + (cnt == null ? accs.length : num(cnt)) + '</b> 个账号</span>';
+    h += '</div></div>';
+
+    var meta = [];
+    if (p.date) meta.push(esc(p.date) + (p.weekday ? ' ' + esc(p.weekday) : ''));
+    if (p.runs_today) meta.push('今日运行 ' + p.runs_today + ' 次');
+    if (p.last_run && p.last_run.time) meta.push('最后 ' + esc(p.last_run.time));
+    if (meta.length){
+      h += '<div class="meta">' + meta.map(function(x){ return '<span>' + x + '</span>'; })
+        .join('<span class="sep"></span>') + '</div>';
+    }
+
+    h += '<div class="list">';
+    (open ? accs : accs.slice(0, MAX)).forEach(function(a){
+      var b = Number(a.balance)||0, w = Number(a.watered)||0;
+      var seg = Math.max(b > 0 ? 1 : 0, Math.round(Math.abs(b) / top * 10));
+      var cells = '';
+      for (var i = 0; i < 10; i++) cells += '<i class="' + (i < seg ? 'f' : '') + '"></i>';
+      var statTx = (a.status ? ('签到' + a.status) : '') + (a.failed ? ' 失败' : '');
+      h += '<div class="ar">'
+        + '<span class="nm"><span class="dot ' + (b > 0 ? '' : 'zero') + '"></span>'
+        + '<span class="tx" title="' + esc(pickName(a.name) + (statTx ? ' · ' + statTx : '')) + '">'
+        + esc(pickName(a.name)) + '</span></span>'
+        + '<span class="meter">' + cells + '</span>'
+        + '<span class="bv">' + num(b) + '<em>滴</em></span>'
+        + '<span class="wv ' + (w > 0 ? 'hot' : '') + '">' + (w > 0 ? ('浇' + w) : '未浇') + '</span>'
+        + '</div>';
+    });
+    h += '</div>';
+
+    if (accs.length > MAX){
+      h += '<button class="more" id="more">' + (open ? '收起，只看前 ' + MAX + ' 个账号'
+        : '展开全部 ' + accs.length + ' 个账号') + '</button>';
+    }
+
+    var hid = Number(p.hidden_accounts || 0);
+    if (hid > 0){
+      h += '<div class="foot"><span class="eye"></span>已隐藏 ' + hid + ' 个无有效数据的账号</div>';
+    }
+    h += '</div>';
+
+    if (st === 'not_run_today' || st === 'running'){
+      h += '<div class="note ' + (st === 'running' ? 'blue' : 'warn') + '">' + esc(p.message || '')
+        + (p.hint ? '<em>下一步：' + esc(p.hint) + '</em>' : '') + '</div>';
+    }
+    app.innerHTML = h;
+    var m = $('#more');
+    if (m) m.onclick = function(){ open = !open; render(p); };
+    height();
+  }
+
+  post({type:'wool:ready'});
+})();
+</script>
+</body>
+</html>
