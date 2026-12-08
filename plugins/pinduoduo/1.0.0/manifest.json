@@ -1,0 +1,97 @@
+{
+  "id": "pinduoduo",
+  "name": "拼多多果园",
+  "version": "1.0.0",
+  "minAppVersion": "1.0.29",
+  "description": "读取「拼多多果园·浇水任务」(pdd_manor_run.sh) 日志：按账号显示水滴余额、当天浇水次数与签到结果；登录被拦(43042)或没有任何数值的账号自动隐藏并计数。",
+  "author": "无名氏",
+  "icon": "拼",
+  "category": "农场",
+  "entry": "view/index.html",
+  "changelog": "首个版本：按 pdd_manor_run.sh 真实日志解析每个账号的「最终水滴」「浇水 N 次」「签到结果」，水滴余额合计作主指标；无有效数据的账号隐藏并给计数。",
+  "dataProvider": {
+    "provider": "task-log-fields",
+    "script": "pdd_manor_run.sh",
+    "timezone": "Asia/Shanghai",
+    "blockStart": "^\\[pdd\\] ===== 账号 (\\d+) =====",
+    "blockStop": "^\\[pdd\\] 汇总:",
+    "fields": {
+      "balance": {
+        "rx": "最终水滴:\\s*(-?\\d+)",
+        "type": "int",
+        "pick": "last"
+      },
+      "watered": {
+        "rx": "\\[浇水\\] 完成! 浇水(\\d+)次",
+        "type": "int",
+        "pick": "last"
+      },
+      "status": {
+        "rx": "\\[签到\\] (成功|失败)",
+        "type": "text"
+      }
+    },
+    "columns": [
+      {
+        "key": "name",
+        "label": "账号"
+      },
+      {
+        "key": "balance",
+        "label": "水滴余额"
+      },
+      {
+        "key": "watered",
+        "label": "浇水次数"
+      },
+      {
+        "key": "status",
+        "label": "签到"
+      }
+    ],
+    "metrics": [
+      {
+        "key": "balance_sum",
+        "label": "水滴余额合计",
+        "field": "balance",
+        "agg": "sum",
+        "unit": "滴"
+      },
+      {
+        "key": "watered_sum",
+        "label": "浇水次数",
+        "field": "watered",
+        "agg": "sum",
+        "unit": "次"
+      },
+      {
+        "key": "accounts",
+        "label": "有效账号",
+        "agg": "count",
+        "unit": "个"
+      }
+    ],
+    "accountSkip": [
+      {
+        "rx": "登录失败|43042",
+        "label": "登录失败（43042 账号被拦）"
+      }
+    ],
+    "hideEmptyAccounts": true
+  },
+  "accountFields": [
+    "name",
+    "raw"
+  ],
+  "nicknameFields": [
+    "nickname",
+    "remark"
+  ],
+  "maskFields": [
+    "phone",
+    "email",
+    "openid",
+    "wxid",
+    "alias"
+  ]
+}
