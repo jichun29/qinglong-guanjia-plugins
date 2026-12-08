@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+  :root{
+    --ink:#0f172a; --ink2:#334155; --muted:#7a8699; --line:#eceef2;
+    --ok:#16a34a; --bad:#dc2626; --warn:#b45309; --blue:#2563eb;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:transparent}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    color:var(--ink);-webkit-font-smoothing:antialiased;font-size:12px;font-variant-numeric:tabular-nums}
+  .np{padding:10px 12px 11px}
+  .top{display:flex;align-items:flex-end;gap:10px}
+  .big{min-width:0}
+  .big .k{display:block;font-size:11px;color:var(--muted);margin-bottom:2px}
+  .big b{font-size:27px;font-weight:700;letter-spacing:-1px;line-height:1}
+  .big i{font-style:normal;font-size:11.5px;color:var(--muted);margin-left:2px}
+  .tags{display:flex;gap:5px;align-items:center;margin-left:auto;flex-wrap:wrap;justify-content:flex-end}
+  .bdg{display:inline-flex;align-items:center;gap:3px;padding:2px 6px;border-radius:6px;font-size:10.5px;
+    font-weight:600;background:rgba(15,23,42,.05);color:var(--muted);white-space:nowrap}
+  .bdg.up{background:rgba(22,163,74,.1);color:#15803d}
+  .bdg.dn{background:rgba(220,38,38,.09);color:#b91c1c}
+  .bdg.info{background:rgba(37,99,235,.08);color:#1d4ed8}
+  .rows{margin-top:9px;border-top:1px solid var(--line)}
+  .r{display:grid;grid-template-columns:minmax(52px,1fr) minmax(46px,1.5fr) minmax(38px,auto) 14px;
+    align-items:center;gap:7px;padding:6px 0;border-bottom:1px solid var(--line)}
+  .r:last-child{border-bottom:0}
+  .r .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink2);font-size:11.5px}
+  .r .tk{height:6px;border-radius:3px;background:rgba(15,23,42,.06);overflow:hidden}
+  .r .tk i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#93c5fd,#2563eb)}
+  .r .pv{text-align:right;font-weight:650;letter-spacing:-.2px}
+  .r .sd{width:7px;height:7px;border-radius:50%;background:#cfd6e0;justify-self:center}
+  .r .sd.ok{background:var(--ok)}
+  .r .sd.bad{background:var(--bad)}
+  .more{margin-top:6px;width:100%;padding:5px 0;border:1px solid var(--line);border-radius:8px;background:#fafbfc;
+    color:var(--ink2);font-size:11px;cursor:pointer;font-family:inherit}
+  .more:hover{background:#f3f5f8}
+  .note{margin:9px 12px 11px;padding:8px 10px;border-radius:9px;font-size:11.5px;line-height:1.55;
+    background:#f4f6f9;color:var(--ink2)}
+  .note.warn{background:#fdf6e9;color:#7c3f06}
+  .note.bad{background:#fdeeec;color:#8c1c1c}
+  .note.blue{background:#eef5ff;color:#1d4ed8}
+  .note em{display:block;font-style:normal;color:var(--muted);font-size:10.5px;margin-top:2px}
+  .sk{padding:12px}
+  .sk i{display:block;border-radius:6px;background:linear-gradient(90deg,#eef0f3,#f7f8fa,#eef0f3);
+    background-size:200% 100%;animation:skm 1.3s linear infinite}
+  .sk .a{height:24px;width:38%;margin-bottom:8px}
+  .sk .c{height:14px;margin-bottom:8px}
+  @keyframes skm{from{background-position:200% 0}to{background-position:-200% 0}}
+</style>
+</head>
+<body>
+<div class="sk" id="sk"><i class="a"></i><i class="c"></i><i class="c"></i><i class="c"></i></div>
+<div id="app" hidden></div>
+<script>
+(function(){
+  var $ = function(s){ return document.querySelector(s); };
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function post(m){ try{ parent.postMessage(m,'*'); }catch(e){} }
+  function num(v){ return (Math.round((v||0)*10)/10).toLocaleString('zh-CN'); }
+  var MAX = 3, open = false;
+
+  function render(p){
+    var st = p.status || 'ok';
+    var accs = p.accounts || [];
+    var M = {};
+    (p.stats || []).forEach(function(x){ if (x && x.key) M[x.key] = x; });
+    var val = function(k){ var s = M[k]; return s && typeof s.value === 'number' ? s.value : null; };
+    var app = $('#app');
+    $('#sk').hidden = true; app.hidden = false;
+
+    if (st !== 'ok' && !accs.length){
+      var cls = st === 'parse_failed' || st === 'error' ? 'bad' : (st === 'running' ? 'blue' : 'warn');
+      app.innerHTML = '<div class="note ' + cls + '">' + esc(p.message || '暂无数据')
+        + (p.hint ? '<em>下一步：' + esc(p.hint) + '</em>' : '') + '</div>';
+      height(); return;
+    }
+
+    var total = val('points_sum'), gain = val('gain_sum'), max = val('points_max');
+    var top = Math.max.apply(null, accs.map(function(a){ return a.points || 0; }).concat([1]));
+    var gCls = gain > 0 ? 'up' : (gain < 0 ? 'dn' : '');
+    var rows = open ? accs : accs.slice(0, MAX);
+
+    var html = '<div class="np"><div class="top">'
+      + '<div class="big"><span class="k">总积分合计</span><b>' + (total == null ? '—' : num(total)) + '</b><i>分</i></div>'
+      + '<div class="tags">'
+      +   '<span class="bdg ' + gCls + '">今日 ' + (gain == null ? '—' : (gain > 0 ? '+' : '') + num(gain)) + ' 分</span>'
+      +   (max != null ? '<span class="bdg info">最高 ' + num(max) + ' 分</span>' : '')
+      +   '<span class="bdg">' + accs.length + ' 个账号</span>'
+      + '</div></div><div class="rows">';
+
+    rows.forEach(function(a){
+      var pv = a.points || 0, w = Math.max(2, Math.round(pv / top * 100));
+      var ok = /签到|成功/.test(String(a.status || '')) && !/失败/.test(String(a.status || ''));
+      var bad = /失败/.test(String(a.status || ''));
+      html += '<div class="r">'
+        + '<span class="nm" title="' + esc(a.name) + '">' + esc(a.name) + '</span>'
+        + '<span class="tk"><i style="width:' + w + '%"></i></span>'
+        + '<span class="pv">' + num(pv) + '</span>'
+        + '<span class="sd ' + (bad ? 'bad' : (ok ? 'ok' : '')) + '" title="' + esc(a.status || '未签到') + '"></span>'
+        + '</div>';
+    });
+    html += '</div>';
+    if (accs.length > MAX){
+      html += '<button class="more" id="more">' + (open ? '收起，只看前 ' + MAX + ' 个账号' : '展开全部 ' + accs.length + ' 个账号') + '</button>';
+    }
+    html += '</div>';
+    if (st === 'not_run_today' || st === 'running'){
+      html += '<div class="note ' + (st === 'running' ? 'blue' : 'warn') + '">' + esc(p.message || '') + '</div>';
+    }
+    app.innerHTML = html;
+    var m = $('#more');
+    if (m) m.onclick = function(){ open = !open; render(p); };
+    height();
+  }
+
+  function height(){
+    var h = document.documentElement.scrollHeight || document.body.scrollHeight;
+    post({ type:'wool:height', h: h });
+  }
+  window.addEventListener('message', function(ev){
+    var m = ev.data || {};
+    if (m.type === 'wool:data'){
+      try { render(m.payload || {}); } catch(e){ post({ type:'wool:error', message:String(e) }); }
+    }
+  });
+  window.addEventListener('resize', height);
+  post({ type:'wool:ready' });
+})();
+</script>
+</body>
+</html>

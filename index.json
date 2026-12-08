@@ -1,167 +1,212 @@
 {
-  "schema": 1,
-  "updated": "2026-12-08 00:36",
-  "plugins": [
+ "schema": 1,
+ "updated": "2026-12-08 09:10",
+ "plugins": [
+  {
+   "id": "xijiu",
+   "name": "习酒·酒谷之旅",
+   "summary": "每日收获 / 种植 / 出酒量一览，多账号自动汇总。",
+   "description": "读取「习酒酒谷之旅」脚本的运行日志，按天汇总每个账号的收获块数、种植块数、今日出酒量与本月累计酿酒。一天多次运行会合并计算，跨天按 Asia/Shanghai 切日；当天还没跑或日志格式变化时会明确提示，不会用 0 冒充成功。",
+   "author": "无名氏",
+   "icon": "酒",
+   "category": "农场",
+   "official": true,
+   "adapts": "jichun29/xijiu_plus_yybgo_v2.js",
+   "installs": 0,
+   "updated": "2026-12-08",
+   "minAppVersion": "1.0.23",
+   "versions": [
     {
-      "id": "jinyoujia",
-      "name": "劲友家 · 我的礼品",
-      "summary": "实物 / 红包条数与临期提醒，按账号统计。",
-      "description": "读取「劲友家·我的礼品」任务日志，按账号汇总实物与红包条数、本次新增与临期数量。只展示日志里真实存在的字段。",
-      "author": "无名氏",
-      "icon": "劲",
-      "category": "礼品",
-      "official": true,
-      "adapts": "jichun29/劲友家_我的礼品_yybgo.js",
-      "installs": 0,
-      "updated": "2026-12-07",
-      "minAppVersion": "1.0.29",
-      "versions": [
-        {
-          "version": "1.0.1",
-          "url": "dist/jinyoujia-1.0.1.zip.b64",
-          "sha256": "0acf96ddb4179e4ce9a37b5bc2889b593637fea42ec676b09bfe52a0569623b1",
-          "size": 4114,
-          "encoding": "base64",
-          "minAppVersion": "1.0.29",
-          "changelog": "概览指标补充单位与顺序，明细列宽自适应。"
-        },
-        {
-          "version": "1.0.0",
-          "url": "dist/jinyoujia-1.0.0.zip.b64",
-          "sha256": "4deed553a068f881b2f3db44491bec13d51a55de998ee5be941ea37f9a9a390f",
-          "size": 4181,
-          "encoding": "base64",
-          "minAppVersion": "1.0.29",
-          "changelog": "首个版本：按该脚本真实日志字段解析。"
-        }
-      ]
+     "version": "1.0.1",
+     "url": "dist/xijiu-1.0.1.zip.b64",
+     "sha256": "9da99662f56c376e66c9d6666d35560722aa8dba5688dc454cf5497654f35b05",
+     "size": 4475,
+     "encoding": "base64",
+     "minAppVersion": "1.0.23",
+     "changelog": "控制台卡改为「大数字 + 迷你条形」：今日出酒作主 KPI，本月累计带占比条，账号行默认 3 行可一键展开。"
     },
     {
-      "id": "maopu",
-      "name": "毛铺草本荟",
-      "summary": "多账号积分与签到状态一览，含本次新增积分。",
-      "description": "读取「毛铺草本荟签到」任务日志，按账号汇总今日总积分、本次新增积分与签到状态。一天多次运行按账号取最新一次（不重复累加）。",
-      "author": "无名氏",
-      "icon": "毛",
-      "category": "签到",
-      "official": true,
-      "adapts": "jichun29/毛铺草本荟签到.js",
-      "installs": 0,
-      "updated": "2026-12-07",
-      "minAppVersion": "1.0.29",
-      "versions": [
-        {
-          "version": "1.0.1",
-          "url": "dist/maopu-1.0.1.zip.b64",
-          "sha256": "21f8828797321b1000f5f33a80ec3530074ee358037909e6ed7c912f99d13561",
-          "size": 4099,
-          "encoding": "base64",
-          "minAppVersion": "1.0.29",
-          "changelog": "概览指标补充单位与顺序，明细列宽自适应。"
-        },
-        {
-          "version": "1.0.0",
-          "url": "dist/maopu-1.0.0.zip.b64",
-          "sha256": "5262a2ae6ee1345b4df218b77df46febf2d35872d212d2259a4223acff9a1aa0",
-          "size": 4177,
-          "encoding": "base64",
-          "minAppVersion": "1.0.29",
-          "changelog": "首个版本：按该脚本真实日志字段解析。"
-        }
-      ]
-    },
-    {
-      "id": "qiehuang",
-      "name": "茄皇 · 唐达人",
-      "summary": "账号未配置时明确提示，不显示假数据。",
-      "description": "读取「茄皇(合并版)」任务日志。该脚本当前没有读到 QH 环境变量，面板会显示「未配置账号」而不是 0 值；补上账号后自动出数。",
-      "author": "无名氏",
-      "icon": "茄",
-      "category": "农场",
-      "official": true,
-      "adapts": "jichun29/tyqh_v5_merged.py",
-      "installs": 0,
-      "updated": "2026-12-07",
-      "minAppVersion": "1.0.29",
-      "versions": [
-        {
-          "version": "1.0.1",
-          "url": "dist/qiehuang-1.0.1.zip.b64",
-          "sha256": "a157e873225d5f7ee927d73cc53c980c062fa423c2e16babd3ba284b36b0743a",
-          "size": 3914,
-          "encoding": "base64",
-          "minAppVersion": "1.0.29",
-          "changelog": "概览指标补充单位与顺序，明细列宽自适应。"
-        },
-        {
-          "version": "1.0.0",
-          "url": "dist/qiehuang-1.0.0.zip.b64",
-          "sha256": "400e90dc5a0203722e5e084252d1ac373cdba48fccea6e093e46a1c303c53e3d",
-          "size": 3989,
-          "encoding": "base64",
-          "minAppVersion": "1.0.29",
-          "changelog": "首个版本：按该脚本真实日志字段解析。"
-        }
-      ]
-    },
-    {
-      "id": "sf-express",
-      "name": "顺丰速运",
-      "summary": "当前积分、今日累计积分与成功/失败账号。",
-      "description": "读取「顺丰速运日常任务(yyb-go版)」日志，按账号汇总当前积分，并从脚本报表块取累计积分与成败账号数。",
-      "author": "无名氏",
-      "icon": "顺",
-      "category": "签到",
-      "official": true,
-      "adapts": "jichun29/shunfeng.py",
-      "installs": 0,
-      "updated": "2026-12-07",
-      "minAppVersion": "1.0.29",
-      "versions": [
-        {
-          "version": "1.0.1",
-          "url": "dist/sf-express-1.0.1.zip.b64",
-          "sha256": "90473723803ea7f319933881870c97965f06bea66a17929a611968ea866d1346",
-          "size": 4005,
-          "encoding": "base64",
-          "minAppVersion": "1.0.29",
-          "changelog": "概览指标补充单位与顺序，明细列宽自适应。"
-        },
-        {
-          "version": "1.0.0",
-          "url": "dist/sf-express-1.0.0.zip.b64",
-          "sha256": "b10cb76259fa8d3424bd1fe124ee9e171c13a3019e2440ec1b2901ba7d5b3298",
-          "size": 4076,
-          "encoding": "base64",
-          "minAppVersion": "1.0.29",
-          "changelog": "首个版本：按该脚本真实日志字段解析。"
-        }
-      ]
-    },
-    {
-      "id": "xijiu",
-      "name": "习酒·酒谷之旅",
-      "summary": "每日收获 / 种植 / 出酒量一览，多账号自动汇总。",
-      "description": "读取「习酒酒谷之旅」脚本的运行日志，按天汇总每个账号的收获块数、种植块数、今日出酒量与本月累计酿酒。一天多次运行会合并计算，跨天按 Asia/Shanghai 切日；当天还没跑或日志格式变化时会明确提示，不会用 0 冒充成功。",
-      "author": "无名氏",
-      "icon": "酒",
-      "category": "农场",
-      "official": true,
-      "adapts": "jichun29/xijiu_plus_yybgo_v2.js",
-      "installs": 0,
-      "updated": "2026-12-07",
-      "minAppVersion": "1.0.23",
-      "versions": [
-        {
-          "version": "1.0.0",
-          "url": "dist/xijiu-1.0.0.zip.b64",
-          "sha256": "46713acf5e7315a96977469c989ac1c64e00634785af73e8bccbf12d61a21982",
-          "size": 4715,
-          "encoding": "base64",
-          "minAppVersion": "1.0.23",
-          "changelog": "首个版本：今日收获 / 今日种植 / 在跑账号 / 今日酿酒四项概览，账号明细表，本月累计酿酒；支持日报优先与按运行记录汇总两种口径。"
-        }
-      ]
+     "version": "1.0.0",
+     "url": "dist/xijiu-1.0.0.zip.b64",
+     "sha256": "46713acf5e7315a96977469c989ac1c64e00634785af73e8bccbf12d61a21982",
+     "size": 4715,
+     "encoding": "base64",
+     "minAppVersion": "1.0.23",
+     "changelog": "首个版本：今日收获 / 今日种植 / 在跑账号 / 今日酿酒四项概览，账号明细表，本月累计酿酒；支持日报优先与按运行记录汇总两种口径。"
     }
-  ]
+   ]
+  },
+  {
+   "id": "maopu",
+   "name": "毛铺草本荟",
+   "summary": "多账号积分与签到状态一览，含本次新增积分。",
+   "description": "读取「毛铺草本荟签到」任务日志，按账号汇总今日总积分、本次新增积分与签到状态。一天多次运行按账号取最新一次（不重复累加）。",
+   "author": "无名氏",
+   "icon": "毛",
+   "category": "签到",
+   "official": true,
+   "adapts": "jichun29/毛铺草本荟签到.js",
+   "installs": 0,
+   "updated": "2026-12-08",
+   "minAppVersion": "1.0.29",
+   "versions": [
+    {
+     "version": "1.0.2",
+     "url": "dist/maopu-1.0.2.zip.b64",
+     "sha256": "a6d81a1a5b60dd2dac61af0d8244860b3c09d01a5d3af9806d613c75992110eb",
+     "size": 4302,
+     "encoding": "base64",
+     "minAppVersion": "1.0.29",
+     "changelog": "控制台卡改为「积分条形榜」：总积分主数字 + 今日新增徽标，每账号一条相对进度条与签到状态点，账号行默认 3 行可展开。"
+    },
+    {
+     "version": "1.0.1",
+     "url": "dist/maopu-1.0.1.zip.b64",
+     "sha256": "21f8828797321b1000f5f33a80ec3530074ee358037909e6ed7c912f99d13561",
+     "size": 4099,
+     "encoding": "base64",
+     "minAppVersion": "1.0.29",
+     "changelog": "概览指标补充单位与顺序，明细列宽自适应。"
+    },
+    {
+     "version": "1.0.0",
+     "url": "dist/maopu-1.0.0.zip.b64",
+     "sha256": "5262a2ae6ee1345b4df218b77df46febf2d35872d212d2259a4223acff9a1aa0",
+     "size": 4177,
+     "encoding": "base64",
+     "minAppVersion": "1.0.29",
+     "changelog": "首个版本：按该脚本真实日志字段解析。"
+    }
+   ]
+  },
+  {
+   "id": "jinyoujia",
+   "name": "劲友家 · 我的礼品",
+   "summary": "实物 / 红包条数与临期提醒，按账号统计。",
+   "description": "读取「劲友家·我的礼品」任务日志，按账号汇总实物与红包条数、本次新增与临期数量。只展示日志里真实存在的字段。",
+   "author": "无名氏",
+   "icon": "劲",
+   "category": "礼品",
+   "official": true,
+   "adapts": "jichun29/劲友家_我的礼品_yybgo.js",
+   "installs": 0,
+   "updated": "2026-12-08",
+   "minAppVersion": "1.0.29",
+   "versions": [
+    {
+     "version": "1.0.2",
+     "url": "dist/jinyoujia-1.0.2.zip.b64",
+     "sha256": "6f2c82726be50127e53536e7f9e7ac62a98ec09fd238d5d194254cd3ee120959",
+     "size": 4141,
+     "encoding": "base64",
+     "minAppVersion": "1.0.29",
+     "changelog": "控制台卡改为「双指标块 + 临期徽标」：实物/红包并排方卡，临期条数高亮，账号行紧凑 3 行可展开。"
+    },
+    {
+     "version": "1.0.1",
+     "url": "dist/jinyoujia-1.0.1.zip.b64",
+     "sha256": "0acf96ddb4179e4ce9a37b5bc2889b593637fea42ec676b09bfe52a0569623b1",
+     "size": 4114,
+     "encoding": "base64",
+     "minAppVersion": "1.0.29",
+     "changelog": "概览指标补充单位与顺序，明细列宽自适应。"
+    },
+    {
+     "version": "1.0.0",
+     "url": "dist/jinyoujia-1.0.0.zip.b64",
+     "sha256": "4deed553a068f881b2f3db44491bec13d51a55de998ee5be941ea37f9a9a390f",
+     "size": 4181,
+     "encoding": "base64",
+     "minAppVersion": "1.0.29",
+     "changelog": "首个版本：按该脚本真实日志字段解析。"
+    }
+   ]
+  },
+  {
+   "id": "sf-express",
+   "name": "顺丰速运",
+   "summary": "当前积分、今日累计积分与成功/失败账号。",
+   "description": "读取「顺丰速运日常任务(yyb-go版)」日志，按账号汇总当前积分，并从脚本报表块取累计积分与成败账号数。",
+   "author": "无名氏",
+   "icon": "顺",
+   "category": "签到",
+   "official": true,
+   "adapts": "jichun29/shunfeng.py",
+   "installs": 0,
+   "updated": "2026-12-08",
+   "minAppVersion": "1.0.29",
+   "versions": [
+    {
+     "version": "1.0.2",
+     "url": "dist/sf-express-1.0.2.zip.b64",
+     "sha256": "0ff538ae3970f50bc394b0816f0c2d93aa09edcbad6a01617d06d3096e2b9596",
+     "size": 4039,
+     "encoding": "base64",
+     "minAppVersion": "1.0.29",
+     "changelog": "控制台卡改为「状态点紧凑表」：当前积分主数字 + 成功/失败徽标，账号行带状态点，账号行默认 3 行可展开。"
+    },
+    {
+     "version": "1.0.1",
+     "url": "dist/sf-express-1.0.1.zip.b64",
+     "sha256": "90473723803ea7f319933881870c97965f06bea66a17929a611968ea866d1346",
+     "size": 4005,
+     "encoding": "base64",
+     "minAppVersion": "1.0.29",
+     "changelog": "概览指标补充单位与顺序，明细列宽自适应。"
+    },
+    {
+     "version": "1.0.0",
+     "url": "dist/sf-express-1.0.0.zip.b64",
+     "sha256": "b10cb76259fa8d3424bd1fe124ee9e171c13a3019e2440ec1b2901ba7d5b3298",
+     "size": 4076,
+     "encoding": "base64",
+     "minAppVersion": "1.0.29",
+     "changelog": "首个版本：按该脚本真实日志字段解析。"
+    }
+   ]
+  },
+  {
+   "id": "qiehuang",
+   "name": "茄皇 · 唐达人",
+   "summary": "账号未配置时明确提示，不显示假数据。",
+   "description": "读取「茄皇(合并版)」任务日志。该脚本当前没有读到 QH 环境变量，面板会显示「未配置账号」而不是 0 值；补上账号后自动出数。",
+   "author": "无名氏",
+   "icon": "茄",
+   "category": "农场",
+   "official": true,
+   "adapts": "jichun29/tyqh_v5_merged.py",
+   "installs": 0,
+   "updated": "2026-12-08",
+   "minAppVersion": "1.0.29",
+   "versions": [
+    {
+     "version": "1.0.2",
+     "url": "dist/qiehuang-1.0.2.zip.b64",
+     "sha256": "440a28e048d21a17c4e810fa75f323b21035751d8cf27e700b819f66fb5ba0bc",
+     "size": 3356,
+     "encoding": "base64",
+     "minAppVersion": "1.0.29",
+     "changelog": "控制台卡改为「空状态引导卡」：未配置账号时给出原因与下一步步骤，不再显示空表。"
+    },
+    {
+     "version": "1.0.1",
+     "url": "dist/qiehuang-1.0.1.zip.b64",
+     "sha256": "a157e873225d5f7ee927d73cc53c980c062fa423c2e16babd3ba284b36b0743a",
+     "size": 3914,
+     "encoding": "base64",
+     "minAppVersion": "1.0.29",
+     "changelog": "概览指标补充单位与顺序，明细列宽自适应。"
+    },
+    {
+     "version": "1.0.0",
+     "url": "dist/qiehuang-1.0.0.zip.b64",
+     "sha256": "400e90dc5a0203722e5e084252d1ac373cdba48fccea6e093e46a1c303c53e3d",
+     "size": 3989,
+     "encoding": "base64",
+     "minAppVersion": "1.0.29",
+     "changelog": "首个版本：按该脚本真实日志字段解析。"
+    }
+   ]
+  }
+ ]
 }

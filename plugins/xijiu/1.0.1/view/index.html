@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+  :root{
+    --ink:#0f172a; --ink2:#334155; --muted:#7a8699; --line:#eceef2;
+    --ok:#16a34a; --bad:#dc2626; --warn:#b45309; --blue:#2563eb;
+    --t1:11px; --t2:12px; --t3:13px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:transparent}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    color:var(--ink);-webkit-font-smoothing:antialiased;font-size:var(--t2);
+    font-variant-numeric:tabular-nums}
+  .np{padding:10px 12px 11px}
+  /* 头条 KPI */
+  .top{display:flex;align-items:flex-start;gap:14px}
+  .big{flex:0 0 auto;min-width:0}
+  .big .k{display:block;font-size:var(--t1);color:var(--muted);letter-spacing:.2px;margin-bottom:2px}
+  .big b{font-size:29px;font-weight:700;letter-spacing:-1px;line-height:1;color:var(--blue)}
+  .big i{font-style:normal;font-size:12.5px;font-weight:600;color:var(--muted);margin-left:2px}
+  .side{flex:1 1 auto;min-width:0;padding-top:2px}
+  .ml{display:flex;align-items:baseline;gap:5px;font-size:var(--t1);color:var(--muted)}
+  .ml b{font-size:var(--t3);font-weight:650;color:var(--ink2);letter-spacing:-.2px}
+  .ml i{font-style:normal;font-size:10px;color:var(--muted)}
+  .track{height:5px;border-radius:3px;background:rgba(15,23,42,.07);margin:5px 0 6px;overflow:hidden}
+  .track i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#60a5fa,#2563eb)}
+  .sub{font-size:10.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sub em{font-style:normal;color:var(--ink2);font-weight:600}
+  /* 账号行 */
+  .rows{margin-top:9px;border-top:1px solid var(--line)}
+  .r{display:grid;grid-template-columns:minmax(0,1fr) 44px 44px minmax(52px,auto);
+    align-items:center;gap:6px;padding:5px 0 4px;font-size:var(--t2);border-bottom:1px solid var(--line)}
+  .r:last-child{border-bottom:0}
+  .r .nm{display:flex;align-items:center;gap:5px;min-width:0}
+  .r .nm i{width:5px;height:5px;border-radius:50%;background:#c4ccd8;flex:0 0 5px}
+  .r .nm span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink2)}
+  .r .c{text-align:right;color:var(--muted);font-size:11px}
+  .r .v{text-align:right;font-weight:640;color:var(--blue);letter-spacing:-.2px}
+  .r .v.zero{color:#b9c0ca;font-weight:500}
+  .r.fail .nm span{color:var(--muted);text-decoration:line-through;text-decoration-color:#d5dae2}
+  .r .tag{font-size:9.5px;color:var(--blue);background:rgba(37,99,235,.08);border-radius:4px;padding:0 4px;margin-left:3px;white-space:nowrap}
+  .r .bar{grid-column:1/-1;height:2px;border-radius:2px;background:rgba(15,23,42,.05);overflow:hidden;margin:-2px 0 2px}
+  .r .bar i{display:block;height:100%;background:rgba(37,99,235,.45);border-radius:2px}
+  .more{margin-top:6px;width:100%;padding:5px 0;border:1px solid var(--line);border-radius:8px;background:#fafbfc;
+    color:var(--ink2);font-size:11px;cursor:pointer;font-family:inherit}
+  .more:hover{background:#f3f5f8}
+  /* 状态 */
+  .note{margin:9px 12px 11px;padding:8px 10px;border-radius:9px;font-size:11.5px;line-height:1.55;
+    background:#f4f6f9;color:var(--ink2)}
+  .note.warn{background:#fdf6e9;color:#7c3f06}
+  .note.bad{background:#fdeeec;color:#8c1c1c}
+  .note.blue{background:#eef5ff;color:#1d4ed8}
+  .note b{font-weight:650}
+  .note em{display:block;font-style:normal;color:var(--muted);font-size:10.5px;margin-top:2px}
+  .empty{padding:16px 12px;text-align:center;color:var(--muted);font-size:11.5px;line-height:1.6}
+  /* 骨架 */
+  .sk{padding:12px}
+  .sk i{display:block;border-radius:6px;background:linear-gradient(90deg,#eef0f3,#f7f8fa,#eef0f3);
+    background-size:200% 100%;animation:skm 1.3s linear infinite}
+  .sk .a{height:26px;width:44%;margin-bottom:7px}
+  .sk .b{height:9px;width:60%;margin-bottom:12px}
+  .sk .c{height:15px;margin-bottom:7px}
+  @keyframes skm{from{background-position:200% 0}to{background-position:-200% 0}}
+</style>
+</head>
+<body>
+<div class="sk" id="sk"><i class="a"></i><i class="b"></i><i class="c"></i><i class="c"></i><i class="c"></i></div>
+<div id="app" hidden></div>
+<script>
+(function(){
+  var $ = function(s){ return document.querySelector(s); };
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function post(m){ try{ parent.postMessage(m,'*'); }catch(e){} }
+  function hm(ts){ if(!ts) return '—'; var d=new Date(ts*1000), p=function(n){return (n<10?'0':'')+n;};
+    return p(d.getHours())+':'+p(d.getMinutes()); }
+  function num(v){ return (Math.round((v||0)*10)/10).toLocaleString('zh-CN'); }
+  var MAX = 3, open = false;
+
+  function render(p){
+    var st = p.status || 'ok';
+    var s = p.stats || {};
+    var accs = p.accounts || [];
+    var app = $('#app');
+    $('#sk').hidden = true; app.hidden = false;
+
+    if (st !== 'ok' && !accs.length){
+      var cls = st === 'parse_failed' || st === 'error' ? 'bad' : (st === 'running' ? 'blue' : 'warn');
+      app.innerHTML = '<div class="note ' + cls + '"><b>' + esc(p.message || '暂无数据') + '</b>'
+        + (p.hint ? '<em>下一步：' + esc(p.hint) + '</em>' : '') + '</div>';
+      height(); return;
+    }
+
+    var brewT = s.brew_today || 0, brewM = s.brew_month || 0;
+    var pct = brewM > 0 ? Math.min(100, Math.round(brewT / brewM * 1000) / 10) : 0;
+    var maxB = Math.max.apply(null, accs.map(function(a){ return a.brew || 0; }).concat([1]));
+    var rows = open ? accs : accs.slice(0, MAX);
+
+    var html = '<div class="np">'
+      + '<div class="top">'
+      +   '<div class="big"><span class="k">今日出酒</span><b>' + num(brewT) + '</b><i>L</i></div>'
+      +   '<div class="side">'
+      +     '<div class="ml"><span>本月累计</span><b>' + num(brewM) + '</b><i>L</i>'
+      +       '<span style="margin-left:auto">今日占 ' + pct + '%</span></div>'
+      +     '<div class="track"><i style="width:' + Math.max(pct, 1.5) + '%"></i></div>'
+      +     '<div class="sub">收 <em>' + (s.harvest || 0) + '</em> 块 · 种 <em>' + (s.plant || 0)
+      +       '</em> 块 · 账号 <em>' + (s.accounts_running || accs.length) + '/' + (s.accounts_total || accs.length) + '</em></div>'
+      +   '</div>'
+      + '</div><div class="rows">';
+
+    rows.forEach(function(a){
+      var b = a.brew || 0, w = maxB > 0 ? Math.max(2, Math.round(b / maxB * 100)) : 0;
+      html += '<div class="r' + (a.failed ? ' fail' : '') + '">'
+        + '<span class="nm"><i></i><span title="' + esc(a.name) + '">' + esc(a.name) + '</span>'
+        + (a.brewing_at ? '<span class="tag">' + esc(a.brewing_at) + '</span>' : '') + '</span>'
+        + '<span class="c">收 ' + (a.harvest || 0) + '</span>'
+        + '<span class="c">种 ' + (a.plant || 0) + '</span>'
+        + '<span class="v' + (b ? '' : ' zero') + '">' + num(b) + ' L</span>'
+        + '<span class="bar"><i style="width:' + w + '%"></i></span>'
+        + '</div>';
+    });
+    html += '</div>';
+    if (accs.length > MAX){
+      html += '<button class="more" id="more">' + (open ? '收起，只看前 ' + MAX + ' 个账号' : '展开全部 ' + accs.length + ' 个账号') + '</button>';
+    }
+    html += '</div>';
+    if (st === 'not_run_today' || st === 'running'){
+      html += '<div class="note ' + (st === 'running' ? 'blue' : 'warn') + '"><b>' + esc(p.message || '') + '</b></div>';
+    }
+    app.innerHTML = html;
+    var m = $('#more');
+    if (m) m.onclick = function(){ open = !open; render(p); };
+    height();
+  }
+
+  function height(){
+    var h = document.documentElement.scrollHeight || document.body.scrollHeight;
+    post({ type:'wool:height', h: h });
+  }
+  window.addEventListener('message', function(ev){
+    var m = ev.data || {};
+    if (m.type === 'wool:data'){
+      try { render(m.payload || {}); } catch(e){ post({ type:'wool:error', message:String(e) }); }
+    }
+  });
+  window.addEventListener('resize', height);
+  post({ type:'wool:ready' });
+})();
+</script>
+</body>
+</html>

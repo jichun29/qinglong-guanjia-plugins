@@ -1,0 +1,32 @@
+{
+  "id": "xijiu",
+  "name": "习酒·酒谷之旅",
+  "version": "1.0.1",
+  "minAppVersion": "1.0.23",
+  "description": "读取习酒酒谷之旅脚本的运行日志，汇总每账号今日收获、种植、出酒量与本月累计酿酒。",
+  "author": "无名氏",
+  "icon": "酒",
+  "category": "农场",
+  "entry": "view/index.html",
+  "changelog": "控制台卡改为「大数字 + 迷你条形」：今日出酒作主 KPI，本月累计带占比条，账号行默认 3 行可一键展开。",
+  "dataProvider": {
+    "provider": "task-log",
+    "script": "jichun29/xijiu_plus_yybgo_v2.js",
+    "timezone": "Asia/Shanghai",
+    "brewUnit": "L",
+    "rules": {
+      "accountStart": "^==========\\s+(.+?)\\s+手机号：.*==========$",
+      "harvest": "收获：(\\d+)块",
+      "plant": "^\\S+ 种植：地块\\d+",
+      "plotLine": "地块(\\d+)块｜",
+      "brewMonth": "本月酿酒（本号）：([\\d.]+)L",
+      "runSummary": "^ {2}(\\S+?)：收(\\d+)块 / 种(\\d+)块",
+      "runSummaryBrew": "^ {2}(\\S+?) 酿酒：今日 ([\\d.]+)L · 本周 [\\d.]+L · 本月 ([\\d.]+)L",
+      "reportTotal": "今日合计：收 (\\d+) 块 · 种 (\\d+) 块",
+      "reportAccount": "^(\\S+?)（(\\d+) 块地）$",
+      "reportBrew": "酿酒 今日 ([\\d.]+)L · 本周 [\\d.]+L · 本月 ([\\d.]+)L",
+      "brewing": "酿酒中，今天 ([\\d:]+\\s*出酒)",
+      "runError": "执行失败|登录失败"
+    }
+  }
+}
