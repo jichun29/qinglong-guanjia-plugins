@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-08 09:10",
+ "updated": "2026-12-08 10:00",
  "plugins": [
   {
    "id": "xijiu",
@@ -16,6 +16,15 @@
    "updated": "2026-12-08",
    "minAppVersion": "1.0.23",
    "versions": [
+    {
+     "version": "1.0.2",
+     "url": "dist/xijiu-1.0.2.zip.b64",
+     "sha256": "daa2c72942d0ffd90c3bfbf93c68406bb2c174a668f53c5b31a948ce38905902",
+     "size": 4909,
+     "encoding": "base64",
+     "minAppVersion": "1.0.23",
+     "changelog": "加品牌图标（控制台卡片 + 插件页 favicon）；卡片支持折线/柱状/数字/明细模板。"
+    },
     {
      "version": "1.0.1",
      "url": "dist/xijiu-1.0.1.zip.b64",
@@ -50,6 +59,15 @@
    "updated": "2026-12-08",
    "minAppVersion": "1.0.29",
    "versions": [
+    {
+     "version": "1.0.3",
+     "url": "dist/maopu-1.0.3.zip.b64",
+     "sha256": "66dcb39ec741d5e22c8b35eadbba3c39afb77dc78d74c79bbedfc3c8e46357d5",
+     "size": 4751,
+     "encoding": "base64",
+     "minAppVersion": "1.0.29",
+     "changelog": "加品牌图标（控制台卡片 + 插件页 favicon）；卡片支持折线/柱状/数字/明细模板。"
+    },
     {
      "version": "1.0.2",
      "url": "dist/maopu-1.0.2.zip.b64",
@@ -94,6 +112,15 @@
    "minAppVersion": "1.0.29",
    "versions": [
     {
+     "version": "1.0.3",
+     "url": "dist/jinyoujia-1.0.3.zip.b64",
+     "sha256": "1934685d40fe50e44fbe6f0c8587f562ee1e845f36f72c31956cfedceb04853a",
+     "size": 4604,
+     "encoding": "base64",
+     "minAppVersion": "1.0.29",
+     "changelog": "加品牌图标（控制台卡片 + 插件页 favicon）；账号名优先显示备注/昵称。"
+    },
+    {
      "version": "1.0.2",
      "url": "dist/jinyoujia-1.0.2.zip.b64",
      "sha256": "6f2c82726be50127e53536e7f9e7ac62a98ec09fd238d5d194254cd3ee120959",
@@ -137,6 +164,15 @@
    "minAppVersion": "1.0.29",
    "versions": [
     {
+     "version": "1.0.3",
+     "url": "dist/sf-express-1.0.3.zip.b64",
+     "sha256": "357a6a83e9bfda508d4f19373a5f1c5a008192aede3f9a773e066a3d14d02b33",
+     "size": 299010,
+     "encoding": "base64",
+     "minAppVersion": "1.0.29",
+     "changelog": "加顺丰品牌图标（PNG/ICO）；无账号时给出上次成功时间与失败原因。"
+    },
+    {
      "version": "1.0.2",
      "url": "dist/sf-express-1.0.2.zip.b64",
      "sha256": "0ff538ae3970f50bc394b0816f0c2d93aa09edcbad6a01617d06d3096e2b9596",
@@ -179,6 +215,15 @@
    "updated": "2026-12-08",
    "minAppVersion": "1.0.29",
    "versions": [
+    {
+     "version": "1.0.3",
+     "url": "dist/qiehuang-1.0.3.zip.b64",
+     "sha256": "8b71fee83403e258aad8f3eece4fdf838eafc4044d5ed8b3220213ba849ed04c",
+     "size": 3837,
+     "encoding": "base64",
+     "minAppVersion": "1.0.29",
+     "changelog": "加品牌图标（控制台卡片 + 插件页 favicon）；空状态给原因与下一步。"
+    },
     {
      "version": "1.0.2",
      "url": "dist/qiehuang-1.0.2.zip.b64",
