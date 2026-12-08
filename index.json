@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-08 13:25",
+ "updated": "2026-12-08 13:07",
  "plugins": [
   {
    "id": "xijiu",
@@ -204,7 +204,7 @@
     {
      "version": "1.0.8",
      "url": "dist/jinyoujia-1.0.8.zip.b64",
-     "sha256": "04c92901ffd306c3aa15b6434465d710ee2fa299083ba5b7161e514650f255eb",
+     "sha256": "ab184d0fae63a8c42e4d52a81e7de29dafb4b0804f2739ea4ffc2c8e2c3b1a02",
      "size": 5349,
      "encoding": "base64",
      "minAppVersion": "1.0.29",
@@ -298,6 +298,15 @@
    "updated": "2026-12-08",
    "minAppVersion": "1.0.29",
    "versions": [
+    {
+     "version": "1.0.9",
+     "url": "dist/sf-express-1.0.9.zip.b64",
+     "sha256": "6cbb24f146c188cc0b72883b041b917503c5f129b30018dc11c949b65bb56a09",
+     "size": 285018,
+     "encoding": "base64",
+     "minAppVersion": "1.0.29",
+     "changelog": "图标改为透明底（不再有白底方块），深色主题用 icon.dark.png（透明底 + 浅色主体），黑字标在深色卡片上依然清晰。"
+    },
     {
      "version": "1.0.8",
      "url": "dist/sf-express-1.0.8.zip.b64",
@@ -398,7 +407,7 @@
     {
      "version": "1.0.10",
      "url": "dist/qiehuang-1.0.10.zip.b64",
-     "sha256": "a6b24b087f27f7a288eb7bc8c76b21d76fb7c267f3b09ecd128ad1ccf5c33647",
+     "sha256": "8c70704889a071c3d83671e8f4291ffaeed4a5129b03c78fe84b13c4c0b3d0a8",
      "size": 4773,
      "encoding": "base64",
      "minAppVersion": "1.0.29",
@@ -610,7 +619,7 @@
     {
      "version": "1.0.5",
      "url": "dist/jd-bean-report-1.0.5.zip.b64",
-     "sha256": "b9d7998d150219bf2f5c4f0b9e7344168e73efb6048be034cdb52143c63154a4",
+     "sha256": "8fe2d2cd07c67a6c4528a60d8488f3d34e6fea5f640c58c4b67ad775f6cffa41",
      "size": 22775,
      "encoding": "base64",
      "minAppVersion": "1.0.29",
@@ -680,7 +689,7 @@
     {
      "version": "1.0.3",
      "url": "dist/unicom-1.0.3.zip.b64",
-     "sha256": "41af0303f25301aba9cf0db9fa7f7d208c81575c14fd4b31950012d3b611b4a9",
+     "sha256": "df7805497814bfbde437395ceda275c9238af2cca833bc9dc1051b3c5b198379",
      "size": 16684,
      "encoding": "base64",
      "minAppVersion": "1.0.29",
@@ -732,7 +741,7 @@
     {
      "version": "1.0.3",
      "url": "dist/eleme-1.0.3.zip.b64",
-     "sha256": "bf6c1c78d5b952da589a74ce5a6a092fddb442405d0f09e785f501b2b4595875",
+     "sha256": "7b7d0ba1c3ee947d1ffef5c02ab904ee199e4eda30e4e9d748c569e79c6537b5",
      "size": 18744,
      "encoding": "base64",
      "minAppVersion": "1.0.29",
