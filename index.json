@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-08 11:26",
+ "updated": "2026-12-08 11:34",
  "plugins": [
   {
    "id": "xijiu",
@@ -385,6 +385,15 @@
    "minAppVersion": "1.0.29",
    "versions": [
     {
+     "version": "1.0.3",
+     "url": "dist/mmy-1.0.3.zip.b64",
+     "sha256": "e1ab7cb218a9e816454d57bd28c86184876e7fc37de222138417c4b11ca3651d",
+     "size": 36111,
+     "encoding": "base64",
+     "minAppVersion": "1.0.29",
+     "changelog": "账号行补 status 文本（金币 · 现金），控制台卡片直接显示余额。"
+    },
+    {
      "version": "1.0.2",
      "url": "dist/mmy-1.0.2.zip.b64",
      "sha256": "1f1b35b168bb61ba410134fa4b6890bc0fd8cdd9f1468fb5275135fc9796eeff",
@@ -427,6 +436,15 @@
    "updated": "2026-12-08",
    "minAppVersion": "1.0.29",
    "versions": [
+    {
+     "version": "1.0.1",
+     "url": "dist/jd-bean-report-1.0.1.zip.b64",
+     "sha256": "ccc5731fb6af84175e89ddfaa5badd59c723fc93d57e1c9ddf6770822889f9b7",
+     "size": 21873,
+     "encoding": "base64",
+     "minAppVersion": "1.0.29",
+     "changelog": "账号行补 status（本月京豆/红包/水滴行原文），控制台卡片直接显示数字。"
+    },
     {
      "version": "1.0.0",
      "url": "dist/jd-bean-report-1.0.0.zip.b64",
