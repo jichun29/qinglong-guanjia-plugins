@@ -1,0 +1,96 @@
+{
+  "id": "eleme",
+  "name": "饿了么 · 幸运星",
+  "version": "1.0.5",
+  "minAppVersion": "1.2.4",
+  "description": "读取「饿了管家 · 幸运星任务」（eleme/幸运星任务.py）日志：按账号显示幸运星余额与本轮新增星数；签到已在脚本层关闭，不再显示签到状态。",
+  "author": "无名氏",
+  "icon": "饿",
+  "category": "签到",
+  "entry": "view/index.html",
+  "changelog": "签到功能已按用户要求在脚本层关闭：去掉「签到」列与 sign 字段，卡片只报幸运星余额与今日新增。",
+  "dataProvider": {
+    "provider": "task-log-fields",
+    "script": "eleme/幸运星任务.py",
+    "timezone": "Asia/Shanghai",
+    "blockStart": "【([^】]+)】💰 现有幸运星：",
+    "fields": {
+      "star_before": {
+        "rx": "💰 幸运星 (\\d+) →",
+        "type": "int"
+      },
+      "star_after": {
+        "rx": "💰 幸运星 ?(?:\\d+ → |余额：)(\\d+)",
+        "type": "int"
+      },
+      "gain": {
+        "rx": "(?:本轮 \\+|资产:今日 \\+)(\\d+)",
+        "type": "int"
+      }
+    },
+    "columns": [
+      {
+        "key": "name",
+        "label": "账号"
+      },
+      {
+        "key": "star_after",
+        "label": "幸运星余额"
+      },
+      {
+        "key": "gain",
+        "label": "今日新增"
+      }
+    ],
+    "metrics": [
+      {
+        "key": "star_sum",
+        "label": "幸运星余额",
+        "field": "star_after",
+        "agg": "sum",
+        "unit": "星"
+      },
+      {
+        "key": "gain_sum",
+        "label": "今日新增",
+        "field": "gain",
+        "agg": "sum",
+        "unit": "星"
+      },
+      {
+        "key": "accounts",
+        "label": "账号数",
+        "agg": "count",
+        "unit": "个"
+      }
+    ],
+    "emptyReason": [
+      {
+        "rx": "(没有读到账号[^\\n]*)"
+      }
+    ],
+    "todayGain": {
+      "field": "star_after",
+      "key": "gain",
+      "todayField": "gain"
+    },
+    "nickCookieEnv": [
+      "elmck"
+    ]
+  },
+  "accountFields": [
+    "name",
+    "raw"
+  ],
+  "nicknameFields": [
+    "nickname",
+    "remark"
+  ],
+  "maskFields": [
+    "phone",
+    "email",
+    "openid",
+    "wxid",
+    "alias"
+  ]
+}
